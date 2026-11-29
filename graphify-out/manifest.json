@@ -1914,15 +1914,15 @@
     "semantic_hash": ""
   },
   "FE_RStudy/src/pages/payment/PaymentPage.jsx": {
-    "mtime": 1795803691.3658311,
-    "seen": 1795862745.7157974,
-    "ast_hash": "e171f3dcc6cc8564048703aed0d87b06",
+    "mtime": 1795977931.7311857,
+    "seen": 1795978050.0608702,
+    "ast_hash": "0031ee8c1b4833fca843f1c549121a71",
     "semantic_hash": ""
   },
   "FE_RStudy/src/pages/payment/PaymentSummary.jsx": {
-    "mtime": 1795803691.3668325,
-    "seen": 1795862745.7158008,
-    "ast_hash": "0f651bf0d6036e4e2f79c08b825a0788",
+    "mtime": 1795978010.0659542,
+    "seen": 1795978050.0608754,
+    "ast_hash": "f0ef20e5aa51c1c634c05754a0aa091f",
     "semantic_hash": ""
   },
   "FE_RStudy/src/pages/payment/ProofSection.jsx": {

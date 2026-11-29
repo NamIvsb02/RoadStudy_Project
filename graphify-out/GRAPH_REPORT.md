@@ -1,17 +1,17 @@
-# Graph Report - RoadStudy  (2026-11-29)
+# Graph Report - RoadStudy  (2026-11-30)
 
 ## Corpus Check
-- 451 files · ~206,927 words
+- 451 files · ~206,966 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: (none) 17, .example 2, .css 2)
 
 ## Summary
-- 2436 nodes · 7581 edges · 109 communities (101 shown, 8 thin omitted)
+- 2436 nodes · 7573 edges · 106 communities (98 shown, 8 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 441 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a7ea8f94`
+- Built from commit: `ff987984`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,20 +32,20 @@
 - invoiceRepository.js
 - prisma
 - reviewRepository.js
-- ConfirmDialog
+- navItems.js
 - Comment Repository
 - react
 - commentController.js
 - ExamForm.jsx
 - couponService.js
-- categoryService.js
+- AppError
 - reportService.js
 - notificationService.js
 - storage.js
 - courseRepository.js
 - SoftLogoCanvas.jsx
 - EmptyState
-- ProfileForm.jsx
+- react
 - permissionMiddleware.js
 - useAuth
 - adminService.js
@@ -77,7 +77,7 @@
 - AppRoutes.jsx
 - backend
 - useFetch.js
-- hardening.p2.test.js
+- invoice.test.js
 - invoiceService.js
 - invoiceRoutes.js
 - course.public.test.js
@@ -86,23 +86,21 @@
 - BE_RStudy/package.json
 - reviewController.js
 - swagger.test.js
-- review.test.js
-- list
+- security.p0.test.js
+- ToastContext.jsx
 - couponController.js
 - exam.test.js
 - dependencies
-- resourceService.js
 - ResourceBrowser.jsx
 - Test Auth Helpers
 - package.json
 - permissions
 - @tanstack/react-query
 - generateJson
-- listManage
-- Button
-- react-router-dom
+- PaymentDetailDialog.jsx
+- AdminCourseEditPage.jsx
 - CouponForm.jsx
-- hash.js
+- seed-courses.js
 - cancelRegistrationTx
 - authMiddleware.js
 - reportRoutes.js
@@ -110,13 +108,12 @@
 - vite.config.js
 - comment.test.js
 - resourceRoutes.js
-- TextField
 - scripts
 - App.jsx
 - dotenv
 - scripts
-- react
-- examRepository.js
+- ref_zod
+- listByExam
 - vercel.json
 
 ## God Nodes (most connected - your core abstractions)
@@ -132,21 +129,21 @@
 10. `AppRoutes()` - 53 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `getProof()` --calls--> `getProof()`  [EXTRACTED]
+  BE_RStudy/src/controllers/invoiceController.js → BE_RStudy/src/services/invoiceService.js
 - `recommend()` --calls--> `findStudentEnrolledCourses()`  [EXTRACTED]
   BE_RStudy/src/services/recommendationService.js → BE_RStudy/src/repositories/recommendationRepository.js
-- `create()` --calls--> `createExam()`  [EXTRACTED]
-  BE_RStudy/src/services/examService.js → BE_RStudy/src/repositories/examRepository.js
-- `remove()` --calls--> `deleteExam()`  [EXTRACTED]
-  BE_RStudy/src/services/examService.js → BE_RStudy/src/repositories/examRepository.js
-- `loadExam()` --calls--> `findExamById()`  [EXTRACTED]
-  BE_RStudy/src/services/examService.js → BE_RStudy/src/repositories/examRepository.js
-- `listByCourse()` --calls--> `findManyByCourse()`  [EXTRACTED]
-  BE_RStudy/src/services/examService.js → BE_RStudy/src/repositories/examRepository.js
+- `PaymentPage()` --calls--> `BackButton()`  [EXTRACTED]
+  FE_RStudy/src/pages/payment/PaymentPage.jsx → FE_RStudy/src/components/common/BackButton.jsx
+- `PaymentPage()` --calls--> `ErrorState()`  [EXTRACTED]
+  FE_RStudy/src/pages/payment/PaymentPage.jsx → FE_RStudy/src/components/common/ErrorState.jsx
+- `PaymentPage()` --calls--> `PageSkeleton()`  [EXTRACTED]
+  FE_RStudy/src/pages/payment/PaymentPage.jsx → FE_RStudy/src/components/common/PageSkeleton.jsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (109 total, 8 thin omitted)
+## Communities (106 total, 8 thin omitted)
 
 ### Community 0 - "buildPaginationMeta"
 Cohesion: 0.10
@@ -157,8 +154,8 @@ Cohesion: 0.05
 Nodes (68): "Account", Account_email_key, "Administrator", Administrator_accountId_key, "AiConversation", "AiMessage", AiMessage_conversationId_idx, "AnswerOption" (+60 more)
 
 ### Community 2 - "axiosClient.js"
-Cohesion: 0.15
-Nodes (11): AUTH_LOGOUT_EVENT, axiosClient, NO_REFRESH_URLS, couponApi, enrollmentApi, notificationApi, reportApi, AuthContext (+3 more)
+Cohesion: 0.12
+Nodes (16): AUTH_LOGOUT_EVENT, axiosClient, NO_REFRESH_URLS, categoryApi, couponApi, notificationApi, resourceApi, reviewApi (+8 more)
 
 ### Community 3 - "FE_RStudy/package.json"
 Cohesion: 0.15
@@ -181,8 +178,8 @@ Cohesion: 0.22
 Nodes (21): answerSchema, extractionSchema, extractNeed(), formatDate(), formatHistory(), formatVnd(), handleCompare(), handleQuestion() (+13 more)
 
 ### Community 8 - "ExamReviewPage.jsx"
-Cohesion: 0.22
-Nodes (18): examApi, PageSkeleton(), ResultBadge(), AttemptHistory(), ExamDetailPage(), InfoItem(), durationBetween(), formatDuration() (+10 more)
+Cohesion: 0.15
+Nodes (24): submissionApi, PageSkeleton(), ResultBadge(), secondsLeft(), useCountdown(), AttemptHistory(), ExamDetailPage(), InfoItem() (+16 more)
 
 ### Community 9 - "courseService.js"
 Cohesion: 0.10
@@ -205,24 +202,24 @@ Cohesion: 0.24
 Nodes (16): countPendingRefundByRegistration(), createSupportRequest(), db(), findInvoiceById(), invoiceInclude, lockStudent(), studentSelect, supportInclude (+8 more)
 
 ### Community 14 - "prisma"
-Cohesion: 0.07
-Nodes (46): prisma, consumeCoupon(), sha256(), jwt, signAccessToken(), signRefreshToken(), call(), callBoth() (+38 more)
+Cohesion: 0.10
+Nodes (33): prisma, consumeCoupon(), jwt, signAccessToken(), call(), callBoth(), check(), expectAllowed() (+25 more)
 
 ### Community 15 - "reviewRepository.js"
 Cohesion: 0.09
 Nodes (36): { ContentStatus, ReviewStatus, RegistrationStatus }, COUNTED_REGISTRATION, courseGuardSelect, createResponse(), createReview(), findActiveRegistration(), findAnyReviewByStudentAndCourse(), findCourseForReview() (+28 more)
 
-### Community 16 - "ConfirmDialog"
-Cohesion: 0.31
-Nodes (8): submissionApi, ConfirmDialog(), secondsLeft(), useCountdown(), ExamTakePage(), ExamRoom(), toList(), QuestionCard()
+### Community 16 - "navItems.js"
+Cohesion: 0.13
+Nodes (18): AuthLayout(), BottomNav(), Footer(), Header(), COURSES_ITEM, examPathFor(), getMenuItems(), getNavItems() (+10 more)
 
 ### Community 17 - "Comment Repository"
 Cohesion: 0.11
 Nodes (32): authorSelect, commentSelect, { ContentStatus, RegistrationStatus }, COUNTED_REGISTRATION, courseGuardSelect, createComment(), createReply(), findActiveRegistration() (+24 more)
 
 ### Community 18 - "react"
-Cohesion: 0.14
-Nodes (25): authApi, AuthIllustration(), AuthShell(), FormAlert(), useToast(), commonShape, forgotPasswordSchema, GENDERS (+17 more)
+Cohesion: 0.10
+Nodes (39): authApi, AuthIllustration(), AuthShell(), CourseForm(), toCourseBody(), loadImage(), toCoverFile(), ALLOWED (+31 more)
 
 ### Community 19 - "commentController.js"
 Cohesion: 0.42
@@ -236,21 +233,21 @@ Nodes (9): ExamForm(), EMPTY_QUESTION(), examSchema, isNumber(), numberField(), 
 Cohesion: 0.13
 Nodes (28): countInvoices(), countStudentUsage(), create(), db(), decrementUsedCount(), findByCode(), findById(), findCourseById() (+20 more)
 
-### Community 22 - "categoryService.js"
-Cohesion: 0.18
-Nodes (20): buildWhere(), countRelations(), create(), findAndCount(), findByName(), remove(), update(), assertNameAvailable() (+12 more)
+### Community 22 - "AppError"
+Cohesion: 0.09
+Nodes (38): create(), getById(), remove(), buildWhere(), countRelations(), create(), findAndCount(), findById() (+30 more)
 
 ### Community 23 - "reportService.js"
 Cohesion: 0.17
 Nodes (19): create(), findAndCount(), findById(), findOpenDuplicate(), findTarget(), include, OPEN_STATUSES, resolveViolation() (+11 more)
 
 ### Community 24 - "notificationService.js"
-Cohesion: 0.20
-Nodes (19): markAllRead, create(), createMany(), findAccountIdByStudentId(), findAccountIdByTeacherId(), findAdminAccountIds(), findCourseStudentAccountIds(), findCourseTeacherAccountId() (+11 more)
+Cohesion: 0.13
+Nodes (28): list, markAllRead, markRead, unreadCount, countUnread(), create(), createMany(), findAccountIdByStudentId() (+20 more)
 
 ### Community 25 - "storage.js"
-Cohesion: 0.13
-Nodes (25): getProof(), baseFolder(), crypto, driver(), EXTENSIONS, fs, getCloudinary(), isUrl() (+17 more)
+Cohesion: 0.09
+Nodes (36): getProof(), baseFolder(), crypto, driver(), EXTENSIONS, fs, getCloudinary(), isUrl() (+28 more)
 
 ### Community 26 - "courseRepository.js"
 Cohesion: 0.12
@@ -261,20 +258,20 @@ Cohesion: 0.27
 Nodes (11): OverlayContent(), drawShadow(), easeInOutCubic(), easeInQuad(), easeOutCubic(), easeOutQuad(), getSource(), placement() (+3 more)
 
 ### Community 28 - "EmptyState"
-Cohesion: 0.13
-Nodes (36): ChatHistory(), Card(), COURSE_GRID_CLASS, CourseCardSkeleton(), CourseGrid(), EmptyState(), ErrorState(), ListSkeleton() (+28 more)
-
-### Community 29 - "ProfileForm.jsx"
 Cohesion: 0.14
-Nodes (15): GENDER_LABELS, ROLE_LABELS, ProfileForm(), buildRows(), ProfileInfo(), toFormValues(), toNull(), toPayload() (+7 more)
+Nodes (31): examApi, ChatHistory(), Card(), COURSE_GRID_CLASS, CourseCardSkeleton(), CourseGrid(), EmptyState(), ErrorState() (+23 more)
+
+### Community 29 - "react"
+Cohesion: 0.27
+Nodes (14): commentApi, ContentForm(), InlineConfirmDelete(), ReportButton(), REPORTERS, Avatar(), SIZES, fadeUp (+6 more)
 
 ### Community 30 - "permissionMiddleware.js"
 Cohesion: 0.16
 Nodes (12): PERMISSIONS, router, express, router, base, changeStatusSchema, createCouponSchema, updateCouponSchema (+4 more)
 
 ### Community 31 - "useAuth"
-Cohesion: 0.08
-Nodes (41): accountApi, ChatWidget(), GuestPrompt(), MainNav(), NotificationBell(), SHAKE, NotificationItem(), getMenuItems() (+33 more)
+Cohesion: 0.07
+Nodes (50): accountApi, ChatWidget(), GuestPrompt(), MainNav(), NotificationBell(), SHAKE, NotificationItem(), getMenuItems() (+42 more)
 
 ### Community 32 - "adminService.js"
 Cohesion: 0.10
@@ -286,15 +283,15 @@ Nodes (21): getMyStats(), getPublic(), listForAdmin(), listPublic(), setApproval
 
 ### Community 34 - "CourseExamTable.jsx"
 Cohesion: 0.21
-Nodes (22): DashboardPanel(), StatusBadge(), TONES, fetchPendingTeachers(), TeachersTable(), ACTION_DANGER, ACTION_LINK, ACTIONS (+14 more)
+Nodes (23): DashboardPanel(), StatusBadge(), TONES, TABS, fetchPendingTeachers(), TeachersTable(), ACTION_DANGER, ACTION_LINK (+15 more)
 
 ### Community 35 - "database.js"
 Cohesion: 0.11
 Nodes (21): buildDatasourceUrl(), client, { PrismaClient }, PUBLIC_ACCOUNT_FIELDS, PUBLIC_MODELS, setParam(), WRITE_OPERATIONS, { Prisma } (+13 more)
 
 ### Community 36 - "CourseLearningPage.jsx"
-Cohesion: 0.23
-Nodes (11): learningApi, Switch(), fromInputValue(), toInputValue(), CourseLearningPage(), ShowAnswersSwitch(), LinksForm(), schema (+3 more)
+Cohesion: 0.19
+Nodes (13): learningApi, Switch(), fromInputValue(), toInputValue(), CourseLearningPage(), ShowAnswersSwitch(), httpsOrEmpty, LinksForm() (+5 more)
 
 ### Community 37 - "recommendationRepository.js"
 Cohesion: 0.18
@@ -305,12 +302,12 @@ Cohesion: 0.18
 Nodes (19): createSession(), deleteSession(), findCourse(), findLearning(), findSession(), findSessions(), findStudentIdByAccountId(), hasPaidRegistration() (+11 more)
 
 ### Community 39 - "Exam Submission Grading"
-Cohesion: 0.16
-Nodes (32): attemptInclude, closeAttempt(), countAttempts(), createAttempt(), db(), findAttemptById(), findExamForStart(), findInProgress() (+24 more)
+Cohesion: 0.14
+Nodes (35): findTeacherByAccountId(), attemptInclude, closeAttempt(), countAttempts(), createAttempt(), db(), findAttemptById(), findExamForStart() (+27 more)
 
 ### Community 40 - "motion.js"
-Cohesion: 0.05
-Nodes (54): recommendationApi, AuthLayout(), BottomNav(), Footer(), Header(), COURSES_ITEM, examPathFor(), getMenuItems() (+46 more)
+Cohesion: 0.07
+Nodes (45): recommendationApi, Reveal(), RevealGroup(), RoadPath(), SHAPES, ScrollProgress(), SectionHeader(), UPCOMING_EXAMS (+37 more)
 
 ### Community 41 - "Course Routes & Validation"
 Cohesion: 0.10
@@ -321,8 +318,8 @@ Cohesion: 0.14
 Nodes (18): adminNeedsPermission(), ALL, checkAdminPermission, MANAGER, router, changeStatusSchema, createExamSchema, createQuestionSchema (+10 more)
 
 ### Community 43 - "PermissionsPage.jsx"
-Cohesion: 0.24
-Nodes (10): adminApi, AdminList(), CreateAdminDialog(), CreateAdminForm(), DEFAULT_VALUES, createAdminSchema, PermissionEditor(), fetchAdmins() (+2 more)
+Cohesion: 0.14
+Nodes (19): adminApi, reportApi, ReportDialog(), ReportForm(), schema, Button(), SIZES, VARIANTS (+11 more)
 
 ### Community 44 - "completeRefund"
 Cohesion: 0.27
@@ -337,24 +334,24 @@ Cohesion: 0.16
 Nodes (13): adminNeedsPermission(), checkAdminPermission, router, teacherOnly, courseIdParamSchema, createSessionSchema, httpsUrl, optionalUrl (+5 more)
 
 ### Community 47 - "AppError"
-Cohesion: 0.08
-Nodes (48): hasSmtpConfig, nodemailer, sendMail(), logout(), ACCOUNT_SAFE_SELECT, consumeOtp(), createOtp(), createRefreshToken() (+40 more)
+Cohesion: 0.06
+Nodes (55): main(), prisma, { PrismaClient }, hasSmtpConfig, nodemailer, sendMail(), logout(), crypto (+47 more)
 
 ### Community 48 - "steps"
 Cohesion: 0.08
 Nodes (30): defaults, env, runs-on, steps, run, DATABASE_URL, DIRECT_URL, VITE_API_URL (+22 more)
 
 ### Community 49 - "accountService.js"
-Cohesion: 0.10
-Nodes (28): changeStatus(), findByIdSafe(), LIST_SELECT, revokeAllRefreshTokens(), SAFE_SELECT, updateAvatarIfCurrent(), updateProfile(), updateStatus() (+20 more)
+Cohesion: 0.14
+Nodes (17): changeStatus(), findByIdSafe(), LIST_SELECT, revokeAllRefreshTokens(), SAFE_SELECT, updateAvatarIfCurrent(), updateProfile(), updateStatus() (+9 more)
 
 ### Community 50 - "Review Routes & Validation"
 Cohesion: 0.17
 Nodes (13): router, studentOnly, teacherOnly, courseIdParamSchema, createReviewSchema, idParamSchema, listQuerySchema, ratingValue (+5 more)
 
 ### Community 51 - "examService.js"
-Cohesion: 0.21
-Nodes (20): countAttemptsByExams(), findCourseById(), findStudentIdByAccountId(), hasConfirmedRegistration(), updateExam(), assertCanManageCourse(), assertStudentCanAccess(), BOTH (+12 more)
+Cohesion: 0.11
+Nodes (37): CONFIRMED_REGISTRATION, countAttemptsByExams(), createExam(), createQuestion(), deleteExam(), deleteQuestion(), findCourseById(), findExamById() (+29 more)
 
 ### Community 52 - "dependencies"
 Cohesion: 0.10
@@ -365,8 +362,8 @@ Cohesion: 0.11
 Nodes (21): authCredentialLimiter, authIpLimiter, buildLimiter(), contentWriteLimiter, { rateLimit, ipKeyGenerator }, express, router, { MemoryStore } (+13 more)
 
 ### Community 54 - "TeacherExamsPage.jsx"
-Cohesion: 0.30
-Nodes (10): CourseSelect(), TableSkeleton(), AdminExamsPage(), fetchCourses(), byNewest(), CourseExamTable(), fetchMyCourses(), TeacherExamsPage() (+2 more)
+Cohesion: 0.24
+Nodes (12): CourseSelect(), TableSkeleton(), Skeleton(), AdminExamsPage(), fetchCourses(), LatestCourseCard(), byNewest(), CourseExamTable() (+4 more)
 
 ### Community 55 - "categoryRoutes.js"
 Cohesion: 0.21
@@ -389,12 +386,12 @@ Cohesion: 0.06
 Nodes (33): VITE_API_URL, VITE_ASSET_URL, build, container_name, env_file, environment, ports, restart (+25 more)
 
 ### Community 60 - "useFetch.js"
-Cohesion: 0.09
-Nodes (41): getPages(), Pagination(), STATUS_MAPS, AccountsFilterBar(), AccountsTable(), AccountsPage(), TOGGLEABLE, toParams() (+33 more)
+Cohesion: 0.10
+Nodes (40): ConfirmDialog(), NoteDialog(), getPages(), Pagination(), STATUS_MAPS, AccountsFilterBar(), AccountsTable(), AccountsPage() (+32 more)
 
-### Community 61 - "hardening.p2.test.js"
-Cohesion: 0.25
-Nodes (9): AVATAR_DIR, avatarForm(), BASE, call(), check(), countBy(), fs, main() (+1 more)
+### Community 61 - "invoice.test.js"
+Cohesion: 0.13
+Nodes (19): AVATAR_DIR, avatarForm(), BASE, call(), check(), countBy(), fs, main() (+11 more)
 
 ### Community 62 - "invoiceService.js"
 Cohesion: 0.20
@@ -413,8 +410,8 @@ Cohesion: 0.31
 Nodes (9): ADMIN, call(), check(), ids(), main(), makeTeacher(), stamp, STUDENT (+1 more)
 
 ### Community 66 - "format.js"
-Cohesion: 0.11
-Nodes (25): ChatCourseCard(), CourseCard(), CourseCover(), SearchSuggestions(), StatusRow(), UPCOMING_EXAMS, CourseEnrollBox(), CourseHero() (+17 more)
+Cohesion: 0.08
+Nodes (38): ChatCourseCard(), CourseCard(), CourseCover(), LoadingState(), SearchSuggestions(), StatusRow(), PermissionRoute(), ProtectedRoute() (+30 more)
 
 ### Community 67 - "BE_RStudy/package.json"
 Cohesion: 0.11
@@ -428,13 +425,13 @@ Nodes (9): create(), currentUser(), getMine(), listByCourse(), parseListQuery(),
 Cohesion: 0.38
 Nodes (10): buildOpenApi(), listRoutes(), parseSpec(), routeKey(), check(), main(), path, sleep() (+2 more)
 
-### Community 70 - "review.test.js"
-Cohesion: 0.39
-Nodes (8): authHeaders(), call(), check(), ids(), main(), sameOrder(), sleep(), stamp
+### Community 70 - "security.p0.test.js"
+Cohesion: 0.26
+Nodes (11): sha256(), signRefreshToken(), bcrypt, call(), check(), countBy(), fs, main() (+3 more)
 
-### Community 71 - "list"
-Cohesion: 0.22
-Nodes (9): list, markRead, unreadCount, countUnread(), findAndCount(), markRead(), list(), markRead() (+1 more)
+### Community 71 - "ToastContext.jsx"
+Cohesion: 0.38
+Nodes (4): Toast(), TYPES, slideInRight, ToastContext
 
 ### Community 72 - "couponController.js"
 Cohesion: 0.25
@@ -447,10 +444,6 @@ Nodes (7): call(), check(), correctOf(), leaksAnswer(), main(), makeQ(), wrongOf
 ### Community 74 - "dependencies"
 Cohesion: 0.13
 Nodes (15): dependencies, axios@^1.20.0, dayjs@^1.11.23, framer-motion@^14.9.1, @hookform/resolvers@^6.0.2, lucide-react@^1.68.0, react@^19.2.8, react-hook-form@^7.91.0 (+7 more)
-
-### Community 75 - "resourceService.js"
-Cohesion: 0.15
-Nodes (17): create(), getById(), remove(), findById(), create(), findAndCount(), findById(), findTeacherByAccountId() (+9 more)
 
 ### Community 76 - "ResourceBrowser.jsx"
 Cohesion: 0.18
@@ -476,25 +469,21 @@ Nodes (5): react-dom@^19.2.8, @tanstack/react-query@^5.107.1, queryClient, react
 Cohesion: 0.31
 Nodes (11): AiError, buildOpenAiBody(), callGemini(), callOpenAiCompatible(), describeConfig(), failIfNotOk(), generateJson(), getConfig() (+3 more)
 
-### Community 89 - "listManage"
-Cohesion: 0.67
-Nodes (3): findTeacherByAccountId(), findManyForManage(), listManage()
+### Community 90 - "PaymentDetailDialog.jsx"
+Cohesion: 0.20
+Nodes (11): enrollmentApi, invoiceApi, ProofImage(), LoadingContext, useGlobalLoading(), useProofImage(), EnrollForm(), PaymentActions() (+3 more)
 
-### Community 90 - "Button"
-Cohesion: 0.11
-Nodes (28): invoiceApi, NoteDialog(), NoteForm(), ProofImage(), ReportDialog(), ReportForm(), schema, Button() (+20 more)
-
-### Community 91 - "react-router-dom"
-Cohesion: 0.11
-Nodes (27): courseApi, BackButton(), courseSchema, EDITABLE_STATUSES, EMPTY_COURSE, isNumber(), toFormValues(), ProtectedRoute() (+19 more)
+### Community 91 - "AdminCourseEditPage.jsx"
+Cohesion: 0.18
+Nodes (15): courseApi, BackButton(), courseSchema, EDITABLE_STATUSES, EMPTY_COURSE, isNumber(), toFormValues(), AdminCourseEditPage() (+7 more)
 
 ### Community 92 - "CouponForm.jsx"
-Cohesion: 0.32
-Nodes (9): CouponDialog(), CouponForm(), couponSchema, EMPTY_COUPON, isNumber(), toBody(), toFormValues(), toIso() (+1 more)
+Cohesion: 0.16
+Nodes (16): fadeIn, scaleIn, CategoryDialog(), CategoryForm(), toBody(), CouponDialog(), CouponForm(), couponSchema (+8 more)
 
-### Community 93 - "hash.js"
-Cohesion: 0.13
-Nodes (14): CATEGORIES, getDates(), main(), prisma, { PrismaClient }, TEACHERS, main(), prisma (+6 more)
+### Community 93 - "seed-courses.js"
+Cohesion: 0.33
+Nodes (6): CATEGORIES, getDates(), main(), prisma, { PrismaClient }, TEACHERS
 
 ### Community 94 - "cancelRegistrationTx"
 Cohesion: 0.67
@@ -510,7 +499,7 @@ Nodes (11): validate(), router, adminOnly, router, idParamSchema, { z }, createR
 
 ### Community 100 - "AdminDashboardPage.jsx"
 Cohesion: 0.14
-Nodes (19): teacherApi, StatCard(), LeaderRoute(), ADMIN_NAV, getManageNav(), TEACHER_NAV, PermissionRoute(), PERMISSIONS (+11 more)
+Nodes (17): teacherApi, StatCard(), LeaderRoute(), ADMIN_NAV, getManageNav(), TEACHER_NAV, PERMISSIONS, AdminDashboardPage() (+9 more)
 
 ### Community 101 - "vite.config.js"
 Cohesion: 0.29
@@ -523,10 +512,6 @@ Nodes (6): call(), check(), ids(), main(), sleep(), stamp
 ### Community 104 - "resourceRoutes.js"
 Cohesion: 0.20
 Nodes (11): loadAdmin(), requireAdmin(), requireLeader(), requirePermission(), router, adminNeedsPermission(), checkAdminPermission, router (+3 more)
-
-### Community 106 - "TextField"
-Cohesion: 0.11
-Nodes (26): categoryApi, resourceApi, CourseForm(), toCourseBody(), loadImage(), toCoverFile(), ALLOWED, CoverUploader() (+18 more)
 
 ### Community 107 - "scripts"
 Cohesion: 0.25
@@ -544,13 +529,13 @@ Nodes (4): dotenv@^18.0.3, prisma@^6.19.3, dotenv, prisma
 Cohesion: 0.40
 Nodes (5): scripts, build, dev, lint, preview
 
-### Community 112 - "react"
-Cohesion: 0.16
-Nodes (21): commentApi, reviewApi, ContentForm(), schema, InlineConfirmDelete(), ReportButton(), REPORTERS, StarRating() (+13 more)
+### Community 112 - "ref_zod"
+Cohesion: 0.19
+Nodes (12): schema, StarRating(), STARS, FieldError(), schema, MyReviewBox(), ReviewForm(), schema (+4 more)
 
-### Community 113 - "examRepository.js"
-Cohesion: 0.12
-Nodes (20): CONFIRMED_REGISTRATION, createExam(), createQuestion(), deleteExam(), deleteQuestion(), findExamBasic(), findExamById(), findManyByCourse() (+12 more)
+### Community 113 - "listByExam"
+Cohesion: 0.67
+Nodes (3): findExamBasic(), findManyByExam(), listByExam()
 
 ## Knowledge Gaps
 - **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -558,17 +543,17 @@ Nodes (20): CONFIRMED_REGISTRATION, createExam(), createQuestion(), deleteExam()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `axiosClient.js`, `FE_RStudy/package.json`, `ExamReviewPage.jsx`, `ChatPanel.jsx`, `ConfirmDialog`, `react`, `ExamForm.jsx`, `SoftLogoCanvas.jsx`, `EmptyState`, `ProfileForm.jsx`, `useAuth`, `CourseExamTable.jsx`, `CourseLearningPage.jsx`, `motion.js`, `PermissionsPage.jsx`, `sessionFormat.js`, `TeacherExamsPage.jsx`, `AppRoutes.jsx`, `useFetch.js`, `format.js`, `dependencies`, `ResourceBrowser.jsx`, `@tanstack/react-query`, `Button`, `react-router-dom`, `CouponForm.jsx`, `TextField`, `App.jsx`?**
-  _High betweenness centrality (0.205) - this node is a cross-community bridge._
+- **Why does `AppError` connect `AppError` to `buildPaginationMeta`, `chatbotRepository.js`, `courseService.js`, `@prisma/client`, `invoiceRepository.js`, `prisma`, `reviewRepository.js`, `Comment Repository`, `couponService.js`, `reportService.js`, `notificationService.js`, `storage.js`, `adminService.js`, `teacherService.js`, `database.js`, `recommendationRepository.js`, `Learning Sessions Backend`, `Exam Submission Grading`, `completeRefund`, `AppError`, `accountService.js`, `examService.js`, `invoiceService.js`, `invoiceRoutes.js`, `reviewController.js`, `cancelRegistrationTx`, `authMiddleware.js`, `reportRoutes.js`, `resourceRoutes.js`, `listByExam`?**
+  _High betweenness centrality (0.206) - this node is a cross-community bridge._
 - **Should `buildPaginationMeta` be split into smaller, more focused modules?**
   _Cohesion score 0.09743589743589744 - nodes in this community are weakly interconnected._
-- **Why does `AppError` connect `AppError` to `buildPaginationMeta`, `chatbotRepository.js`, `courseService.js`, `@prisma/client`, `invoiceRepository.js`, `prisma`, `reviewRepository.js`, `Comment Repository`, `couponService.js`, `categoryService.js`, `reportService.js`, `notificationService.js`, `storage.js`, `adminService.js`, `teacherService.js`, `database.js`, `recommendationRepository.js`, `Learning Sessions Backend`, `Exam Submission Grading`, `completeRefund`, `accountService.js`, `examService.js`, `invoiceService.js`, `invoiceRoutes.js`, `reviewController.js`, `list`, `resourceService.js`, `listManage`, `cancelRegistrationTx`, `authMiddleware.js`, `reportRoutes.js`, `resourceRoutes.js`, `examRepository.js`?**
-  _High betweenness centrality (0.193) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `axiosClient.js`, `FE_RStudy/package.json`, `ExamReviewPage.jsx`, `ChatPanel.jsx`, `navItems.js`, `react`, `ExamForm.jsx`, `SoftLogoCanvas.jsx`, `EmptyState`, `useAuth`, `CourseExamTable.jsx`, `CourseLearningPage.jsx`, `motion.js`, `PermissionsPage.jsx`, `sessionFormat.js`, `TeacherExamsPage.jsx`, `AppRoutes.jsx`, `useFetch.js`, `format.js`, `ToastContext.jsx`, `dependencies`, `ResourceBrowser.jsx`, `@tanstack/react-query`, `PaymentDetailDialog.jsx`, `AdminCourseEditPage.jsx`, `CouponForm.jsx`, `App.jsx`, `ref_zod`?**
+  _High betweenness centrality (0.160) - this node is a cross-community bridge._
 - **Should `Initial Database Migration` be split into smaller, more focused modules?**
   _Cohesion score 0.05263157894736842 - nodes in this community are weakly interconnected._
-- **Why does `@prisma/client` connect `database.js` to `BE_RStudy/package.json`, `Exam Submission Grading`, `courseService.js`, `Course Routes & Validation`, `@prisma/client`, `resourceService.js`, `reviewRepository.js`, `Comment Repository`, `examService.js`, `dependencies`, `couponService.js`, `categoryService.js`, `reportService.js`, `categoryRoutes.js`, `hash.js`, `invoiceService.js`?**
-  _High betweenness centrality (0.075) - this node is a cross-community bridge._
+- **Why does `@prisma/client` connect `database.js` to `BE_RStudy/package.json`, `Exam Submission Grading`, `courseService.js`, `Course Routes & Validation`, `@prisma/client`, `AppError`, `reviewRepository.js`, `Comment Repository`, `examService.js`, `dependencies`, `couponService.js`, `AppError`, `reportService.js`, `categoryRoutes.js`, `seed-courses.js`, `invoiceService.js`?**
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **Should `axiosClient.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.1471861471861472 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11822660098522167 - nodes in this community are weakly interconnected._
 - **Should `FE_RStudy/package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.14761904761904762 - nodes in this community are weakly interconnected._
