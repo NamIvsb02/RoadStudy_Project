@@ -117,7 +117,8 @@ Tên module khác tên bảng:
 
 - `AI_PROVIDER=gemini` dùng `GEMINI_API_KEY`, `GEMINI_MODEL`. `AI_PROVIDER=openai` dùng mọi API tương thích OpenAI (mặc định Groq) với `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`. Không đặt `AI_PROVIDER` thì tự chọn `gemini` khi chỉ có `GEMINI_API_KEY`. `AI_TIMEOUT_MS` mặc định 20000.
 - Chỉ chatbot gọi AI (`generateJson` trong `recommendationService.recommend`). `GET /recommendation/me` không gọi AI.
-- Mọi lời gọi LLM đi qua `config/ai.js`, có timeout và câu trả lời dự phòng khi lỗi.
+- Mọi lời gọi LLM đi qua `config/ai.js`, có timeout và câu trả lời dự phòng khi lỗi. Lỗi quá tải tạm thời (HTTP 502, 503, 504) được thử lại một lần trong cùng thời gian chờ.
+- Chatbot nhận diện 4 ý định (gợi ý, so sánh, hỏi về một khóa, lộ trình) ngay ở bước trích xuất, nên mỗi tin nhắn vẫn gọi AI tối đa 2 lần.
 
 ## Cache (Redis)
 

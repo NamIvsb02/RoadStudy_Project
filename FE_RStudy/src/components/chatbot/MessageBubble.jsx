@@ -3,7 +3,11 @@ import { TriangleAlert } from "lucide-react";
 import { messageIn } from "../../constants/motion";
 import ChatCourseCard from "./ChatCourseCard";
 
+// BE không lưu thứ tự gợi ý; các bước lộ trình mang số trong lý do ("Bước 2: ...") nên sắp lại theo số đó
+const stepOf = (item) => Number(/^Bước (\d+):/.exec(item.recommendationReason ?? "")?.[1] ?? 0);
+
 export default function MessageBubble({ message, animate = true }) {
+  const recommendations = [...(message.recommendations ?? [])].sort((a, b) => stepOf(a) - stepOf(b));
   const mine = message.senderType === "STUDENT";
   const tone = mine
     ? "self-end rounded-br-sm bg-primary text-white"
@@ -18,7 +22,7 @@ export default function MessageBubble({ message, animate = true }) {
         </p>
       )}
       <p className="whitespace-pre-line">{message.content}</p>
-      {(message.recommendations ?? []).map((item) => (
+      {recommendations.map((item) => (
         <ChatCourseCard key={item.courseId} recommendation={item} />
       ))}
     </motion.div>

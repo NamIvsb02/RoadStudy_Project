@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/config/ai.js": {
-    "mtime": 1795803691.1320324,
-    "seen": 1795862745.7150972,
-    "ast_hash": "94683358832479a0894f9cb28e5efcc9",
+    "mtime": 1795945421.1243844,
+    "seen": 1795945503.6607063,
+    "ast_hash": "7b57f5b1661d46febe5033bed230b22f",
     "semantic_hash": ""
   },
   "BE_RStudy/src/config/database.js": {
@@ -240,9 +240,9 @@
     "semantic_hash": "c61d91798d4516725199494cd08fce74"
   },
   "BE_RStudy/src/repositories/chatbotRepository.js": {
-    "mtime": 1795803691.1499505,
-    "seen": 1795862745.7151668,
-    "ast_hash": "6eff787587722f341c004f9001f60045",
+    "mtime": 1795944864.962662,
+    "seen": 1795945503.660819,
+    "ast_hash": "cfe68d150a410ee3b468da9d8e597075",
     "semantic_hash": ""
   },
   "BE_RStudy/src/repositories/commentRepository.js": {
@@ -294,9 +294,9 @@
     "semantic_hash": "f6ec25738a2e005929d11999afd6b7a4"
   },
   "BE_RStudy/src/repositories/recommendationRepository.js": {
-    "mtime": 1795803691.1564715,
-    "seen": 1795862745.7151823,
-    "ast_hash": "f00525594d4a2dfb7d2ad468be9cd940",
+    "mtime": 1795944851.5496497,
+    "seen": 1795945503.6608498,
+    "ast_hash": "a3c8986fa10819610669fe9fc14422a7",
     "semantic_hash": ""
   },
   "BE_RStudy/src/repositories/reportRepository.js": {
@@ -468,9 +468,9 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/services/chatbotService.js": {
-    "mtime": 1795803691.1719494,
-    "seen": 1795862745.715235,
-    "ast_hash": "b926ac4e6cc9f2b9dc3b555eb8a5ace4",
+    "mtime": 1795944865.1087446,
+    "seen": 1795945503.6609356,
+    "ast_hash": "744bffdf1ad4e24d0beb15bc3f226863",
     "semantic_hash": ""
   },
   "BE_RStudy/src/services/commentService.js": {
@@ -522,10 +522,10 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/services/recommendationService.js": {
-    "mtime": 1795803691.1801393,
-    "seen": 1795862745.7152503,
-    "ast_hash": "63f51cbd078d11b391c610d2cb1a7ca8",
-    "semantic_hash": "63f51cbd078d11b391c610d2cb1a7ca8"
+    "mtime": 1795945227.7443395,
+    "seen": 1795945503.6609654,
+    "ast_hash": "6326175467908d2e430abfb66fda894c",
+    "semantic_hash": ""
   },
   "BE_RStudy/src/services/reportService.js": {
     "mtime": 1795803691.1801393,
@@ -732,9 +732,9 @@
     "semantic_hash": "55dc5c05fd09e37738693cb43cafef57"
   },
   "BE_RStudy/tests/chatbot.test.js": {
-    "mtime": 1795803691.1911564,
-    "seen": 1795862745.7153203,
-    "ast_hash": "c8e79f8af7895cf8745545f1fa31a6df",
+    "mtime": 1795945026.9290257,
+    "seen": 1795945503.6610856,
+    "ast_hash": "e0cb45b9d4353c4d4bfb861b8db4b6af",
     "semantic_hash": ""
   },
   "BE_RStudy/tests/comment.test.js": {
@@ -990,9 +990,9 @@
     "semantic_hash": ""
   },
   "FE_RStudy/src/components/chatbot/ChatPanel.jsx": {
-    "mtime": 1795803691.2584703,
-    "seen": 1795862745.7154155,
-    "ast_hash": "666a64987b2502d052786c72a38031da",
+    "mtime": 1795944968.6194675,
+    "seen": 1795945503.6612427,
+    "ast_hash": "11be24d37c8fb01da033e30c568d1ce0",
     "semantic_hash": ""
   },
   "FE_RStudy/src/components/chatbot/ChatWidget.jsx": {
@@ -1002,9 +1002,9 @@
     "semantic_hash": ""
   },
   "FE_RStudy/src/components/chatbot/MessageBubble.jsx": {
-    "mtime": 1795803691.2594686,
-    "seen": 1795862745.7154188,
-    "ast_hash": "415aba1bd8c4f2016e0bcb86ba5b9d6f",
+    "mtime": 1795945009.0263083,
+    "seen": 1795945503.66125,
+    "ast_hash": "d93e9603d360dda3a78c3c703a647fa5",
     "semantic_hash": ""
   },
   "FE_RStudy/src/components/common/AuthShell.jsx": {
@@ -2280,9 +2280,9 @@
     "semantic_hash": ""
   },
   "BE_RStudy/docs/api-spec.md": {
-    "mtime": 1795869056.6801345,
-    "seen": 1795869302.2068124,
-    "ast_hash": "cdb24076d6b7513369ce99a360732142",
+    "mtime": 1795945312.2755628,
+    "seen": 1795945503.6619759,
+    "ast_hash": "6d0cdb719385e5d3f4fdb7cfe3140681",
     "semantic_hash": ""
   },
   "BE_RStudy/docs/enum.md": {
@@ -2352,9 +2352,9 @@
     "semantic_hash": ""
   },
   ".claude/rules/backend.md": {
-    "mtime": 1795803691.0642593,
-    "seen": 1795862745.7159028,
-    "ast_hash": "c77629bb793a3094a7b29e427572829f",
+    "mtime": 1795945492.915532,
+    "seen": 1795945503.6617935,
+    "ast_hash": "b05d67ae600cf25319453ba753a9429c",
     "semantic_hash": ""
   },
   ".claude/rules/business.md": {
@@ -3351,6 +3351,12 @@
     "mtime": 1795872029.6429508,
     "seen": 1795872284.1461923,
     "ast_hash": "009516f3d8ca52ee501130953f028dda",
+    "semantic_hash": ""
+  },
+  "FE_RStudy/src/components/chatbot/ChatSuggestions.jsx": {
+    "mtime": 1795944968.22319,
+    "seen": 1795945503.6612453,
+    "ast_hash": "4b3257286e73b142dcd85b11c41ba431",
     "semantic_hash": ""
   },
   "BE_RStudy/package-lock.json": {

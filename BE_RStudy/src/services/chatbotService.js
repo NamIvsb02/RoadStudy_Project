@@ -58,7 +58,7 @@ async function processMessage(studentId, { conversationId, content }) {
     let reply;
     let degraded = false;
     try {
-        reply = await recommendationService.recommend({ content, history });
+        reply = await recommendationService.recommend({ studentId, content, history });
     } catch (err) {
         console.error("Chatbot AI lỗi:", err.message);
         reply = { text: AI_UNAVAILABLE_TEXT, items: [] };

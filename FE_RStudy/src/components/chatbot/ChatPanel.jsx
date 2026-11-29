@@ -6,10 +6,26 @@ import { typingDot } from "../../constants/motion";
 import { useOpenConversation, useSendMessage } from "../../hooks/useChatbot";
 import ChatHistory from "./ChatHistory";
 import ChatInput from "./ChatInput";
+import ChatSuggestions from "./ChatSuggestions";
 import MessageBubble from "./MessageBubble";
 
-const GREETING = "Chào bạn! Mình có thể gợi ý khóa học phù hợp với nhu cầu của bạn. Bạn đang muốn học gì?";
-const SUGGESTIONS = ["Gợi ý khóa học miễn phí", "Khóa học cho người mới bắt đầu", "Khóa học sắp khai giảng"];
+const GREETING = "Chào bạn! Mình có thể gợi ý khóa học, so sánh các khóa, trả lời câu hỏi về một khóa cụ thể hoặc xây dựng lộ trình học cho bạn. Bạn đang muốn học gì?";
+const SUGGESTIONS = [
+  "Gợi ý khóa Tiếng Anh lớp 11 dưới 1,5 triệu",
+  "Lộ trình từ mất gốc đến IELTS 6.5",
+  "So sánh khóa IELTS 4.0 – 5.0 và IELTS 5.0 – 6.5",
+  "Có khóa nào của cô Phương Linh không?",
+];
+
+// Sau câu trả lời có thẻ khóa học, gợi ý hỏi tiếp về chính các khóa vừa nêu
+const followUpsFor = (message) => {
+  const names = (message?.recommendations ?? []).map((item) => item.course.courseName);
+  if (message?.senderType !== "AI" || names.length === 0) return [];
+  return [
+    ...(names.length >= 2 ? [`So sánh khóa "${names[0]}" và "${names[1]}"`] : []),
+    `Khóa "${names[0]}" khai giảng khi nào, học bao lâu?`,
+  ];
+};
 const headerButton =
   "inline-flex size-11 items-center justify-center rounded-lg transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
@@ -134,23 +150,13 @@ export default function ChatPanel({ onClose }) {
             {messages.length === 0 && (
               <>
                 <div className="max-w-[85%] self-start rounded-xl rounded-bl-sm bg-white px-3 py-2 text-sm text-ink shadow-card">{GREETING}</div>
-                <div className="flex flex-wrap gap-2">
-                  {SUGGESTIONS.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => send(item)}
-                      className="min-h-11 rounded-full border border-primary-200 bg-primary-50 px-4 py-2 text-left text-sm font-semibold text-primary transition-colors hover:bg-primary-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>
+                <ChatSuggestions items={SUGGESTIONS} disabled={sender.isPending} onPick={send} />
               </>
             )}
             {messages.map((message, index) => (
               <MessageBubble key={message.clientKey ?? message.id} message={message} animate={index >= settledCount} />
             ))}
+            {!sender.isPending && <ChatSuggestions items={followUpsFor(messages.at(-1))} disabled={sender.isPending} onPick={send} />}
             {sender.isPending && <TypingIndicator reduceMotion={reduceMotion} />}
             <FormAlert message={error} />
             <div ref={endRef} />

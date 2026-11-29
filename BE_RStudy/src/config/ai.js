@@ -1,4 +1,6 @@
 const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models";
+const TRANSIENT_STATUSES = new Set([502, 503, 504]);
+const RETRY_DELAY_MS = 1000;
 
 class AiError extends Error {
     constructor(message, status = null) {
@@ -122,8 +124,19 @@ const generateJson = async ({ system, prompt, temperature = 0.2 }) => {
     const request = { system, prompt, temperature, signal: controller.signal };
     const startedAt = Date.now();
 
+    const call = () => (config.provider === "gemini" ? callGemini(request, config.gemini) : callOpenAiCompatible(request, config.openai));
+
     try {
-        const { text, usage } = config.provider === "gemini" ? await callGemini(request, config.gemini) : await callOpenAiCompatible(request, config.openai);
+        let result;
+        try {
+            result = await call();
+        } catch (err) {
+            // Lỗi quá tải tạm thời (vd Gemini 503 "high demand"): thử lại một lần, vẫn trong cùng thời gian chờ
+            if (!(err instanceof AiError) || !TRANSIENT_STATUSES.has(err.status)) throw err;
+            await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+            result = await call();
+        }
+        const { text, usage } = result;
         // Theo dõi chi phí: chỉ ghi số token và thời gian, không ghi nội dung prompt
         console.log(`[AI] provider=${config.provider} model=${(config.provider === "gemini" ? config.gemini : config.openai).model} in=${usage.input ?? "?"} out=${usage.output ?? "?"} ms=${Date.now() - startedAt}`);
         if (!text) throw new AiError("AI không trả về nội dung");

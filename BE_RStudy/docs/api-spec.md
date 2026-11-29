@@ -1933,7 +1933,16 @@ stateDiagram-v2
 
 Chỉ dành cho `STUDENT`. Mỗi tin tối đa **500 ký tự**, mỗi học viên tối đa **6 tin mỗi phút** (tính trên mọi cuộc trò chuyện). Lịch sử được lưu.
 
-AI chỉ gợi ý trong các khóa `DANG_MO` có thật (tối đa 5 khóa, mỗi khóa kèm lý do), có tính ngân sách nếu học viên nêu. Nhu cầu chưa rõ thì AI hỏi lại thay vì gợi ý. Dịch vụ AI lỗi hoặc hết thời gian chờ thì vẫn trả 201 với câu dự phòng và `degraded: true`.
+AI chỉ làm việc trên các khóa `DANG_MO` có thật thuộc danh mục đang hiển thị. Mỗi tin nhắn AI xác định một trong bốn ý định rồi trả lời tương ứng:
+
+| Ý định           | Ví dụ                                                              | Kết quả trong `aiMessage`                                                                                                                                                                                                |
+| ---------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Gợi ý khóa học   | "Khóa tiếng Anh lớp 11 dưới 1,5 triệu", "Khóa của cô Linh"         | Tối đa 5 khóa kèm lý do, trong ngân sách nếu học viên nêu. Tìm theo tên khóa, mô tả, danh mục và tên giáo viên. Bỏ các khóa học viên đã đăng ký (`CHO_THANH_TOAN`, `DA_THANH_TOAN`, `HOAN_THANH`), ưu tiên khóa nối tiếp |
+| So sánh khóa học | "So sánh IELTS 4.0 – 5.0 và IELTS 5.0 – 6.5", "so sánh 2 khóa đầu" | 2 đến 3 khóa, mỗi khóa kèm điểm mạnh và điểm cần cân nhắc; `content` là kết luận                                                                                                                                         |
+| Hỏi về một khóa  | "Khóa Toán 12 khai giảng khi nào?"                                 | `content` là câu trả lời chỉ dựa trên dữ liệu khóa (học phí, ngày bắt đầu và kết thúc, số buổi, giáo viên, đánh giá, số học viên, mô tả), kèm 1 thẻ khóa học có `recommendationReason: null`                             |
+| Lộ trình học     | "Lộ trình từ mất gốc đến IELTS 6.5"                                | Tối đa 5 khóa theo thứ tự học, `recommendationReason` bắt đầu bằng `Bước n:`; `content` có dòng tổng học phí do server tính                                                                                              |
+
+Học viên được nhắc tới khóa đã gợi ý ở các tin trước ("khóa này", "2 khóa đầu") vì AI đọc kèm tên các khóa đó trong lịch sử. Nhu cầu chưa rõ hoặc không tìm thấy khóa được nhắc tên thì AI hỏi lại thay vì trả lời. Mỗi tin nhắn gọi AI tối đa 2 lần. Dịch vụ AI lỗi hoặc hết thời gian chờ thì vẫn trả 201 với câu dự phòng và `degraded: true`.
 
 Đối tượng `Message`:
 
@@ -1956,6 +1965,8 @@ AI chỉ gợi ý trong các khóa `DANG_MO` có thật (tối đa 5 khóa, mỗ
         "description": "",
         "price": "499000.00",
         "coverImageUrl": null,
+        "startDate": "",
+        "endDate": "",
         "category": { "id": "", "categoryName": "" },
         "teacher": {
           "id": "",
@@ -1968,7 +1979,7 @@ AI chỉ gợi ý trong các khóa `DANG_MO` có thật (tối đa 5 khóa, mỗ
 }
 ```
 
-`senderType`: `STUDENT` hoặc `AI`. Tin của học viên có `recommendations: []`.
+`senderType`: `STUDENT` hoặc `AI`. Tin của học viên có `recommendations: []`. `recommendationReason` có thể là `null` (thẻ khóa học đi kèm câu trả lời cho câu hỏi về một khóa). Bảng không lưu thứ tự nên thứ tự `recommendations` không được bảo đảm; với lộ trình, FE sắp theo số trong `Bước n:`.
 
 Đối tượng `Conversation`: `id, startTime, endTime (luôn null), studentId`.
 

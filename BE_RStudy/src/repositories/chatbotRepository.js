@@ -52,7 +52,7 @@ const findRecentMessages = async (conversationId, take) => {
         where: { conversationId },
         orderBy: { sentAt: "desc" },
         take,
-        select: { senderType: true, content: true },
+        select: { senderType: true, content: true, recommendations: { select: { course: { select: { courseName: true } } } } },
     });
     return rows.reverse();
 };

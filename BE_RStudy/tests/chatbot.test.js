@@ -144,6 +144,41 @@ async function main() {
         r = await call('GET', '/conversations', { actor: S2 });
         check('Học viên khác không thấy cuộc trò chuyện của mình', r.status === 200 && !(r.json?.data?.items || []).some((c) => c.id === conversationId));
 
+        // Chức năng mở rộng: dùng học viên riêng để không chạm hạn mức 6 tin/phút của học viên trên
+        console.log('\n[Chức năng mở rộng]');
+        const thirdAcc = await mkAccount('HV Chatbot Ba', 'STUDENT');
+        const third = await prisma.student.create({ data: { accountId: thirdAcc.id } });
+        fx.students.push(third.id);
+        const S3 = { role: 'STUDENT', userId: thirdAcc.id };
+        const owned = await prisma.courseRegistration.create({ data: { studentId: third.id, courseId: open1.id, status: 'DA_THANH_TOAN', amountPaid: 300000 } });
+        fx.registrations = [owned.id];
+        const ask = async (content) => {
+            const res = await call('POST', '/messages', { actor: S3, body: { content } });
+            const data = res.json?.data;
+            return { status: res.status, degraded: data?.degraded, text: data?.aiMessage?.content || '', recs: data?.aiMessage?.recommendations || [] };
+        };
+        const aiCheck = (name, result, condition, detail) => {
+            if (result.degraded) console.log(`  (bỏ qua "${name}": AI đang lỗi)`);
+            else check(name, condition, detail);
+        };
+
+        let a = await ask(`So sánh khóa "${open1.courseName}" và "${open2.courseName}"`);
+        aiCheck('So sánh 2 khóa -> trả đúng 2 khóa được nhắc tên', a, a.status === 201 && a.recs.length === 2 && a.recs.every((x) => [open1.id, open2.id].includes(x.course.id)), `${a.status} ${a.recs.map((x) => x.course.courseName).join(', ')} | ${a.text}`);
+
+        a = await ask(`Khóa "${open2.courseName}" khai giảng khi nào, học phí bao nhiêu?`);
+        aiCheck('Hỏi về một khóa -> có câu trả lời và đúng 1 thẻ khóa đó', a, a.status === 201 && a.text.length > 0 && a.recs.length === 1 && a.recs[0].course.id === open2.id, `${a.status} ${a.recs.length} | ${a.text}`);
+
+        a = await ask('Có khóa nào của thầy GV Chatbot không?');
+        aiCheck('Tìm theo tên giáo viên -> chỉ gợi ý khóa đang mở của giáo viên đó', a, a.status === 201 && a.recs.length > 0 && a.recs.every((x) => x.course.id === open2.id), `${a.status} ${a.recs.map((x) => x.course.courseName).join(', ')} | ${a.text}`);
+
+        a = await ask('Gợi ý khóa lập trình Python cho mình');
+        aiCheck('Không gợi ý lại khóa học viên đã đăng ký', a, a.status === 201 && !a.recs.some((x) => x.course.id === open1.id), `${a.status} ${a.recs.map((x) => x.course.courseName).join(', ')}`);
+
+        a = await ask('Cho mình lộ trình học Toán từ cơ bản đến nâng cao');
+        aiCheck('Lộ trình -> các bước đánh số "Bước n:" và có tổng học phí (hoặc báo chưa đủ khóa)', a,
+            a.status === 201 && (a.recs.length === 0 || (a.recs.every((x) => /^Bước \d+:/.test(x.recommendationReason || '')) && /Tổng học phí/.test(a.text))),
+            `${a.status} ${a.recs.map((x) => x.recommendationReason).join(' | ')} | ${a.text}`);
+
         // Giới hạn tốc độ
         console.log('\n[Giới hạn tốc độ]');
         const conv = await prisma.aiConversation.create({ data: { studentId: other.id } });
@@ -159,6 +194,7 @@ async function main() {
         await safe(() => prisma.courseRecommendation.deleteMany({ where: { message: { conversation: convs } } }));
         await safe(() => prisma.aiMessage.deleteMany({ where: { conversation: convs } }));
         await safe(() => prisma.aiConversation.deleteMany({ where: convs }));
+        await safe(() => prisma.courseRegistration.deleteMany({ where: { id: { in: fx.registrations || [] } } }));
         await safe(() => prisma.student.deleteMany({ where: { id: { in: studentIds } } }));
         await safe(() => prisma.course.deleteMany({ where: { category: { categoryName: { startsWith: 'Chatbot test' }, courses: { some: { courseName: { endsWith: String(stamp) } } } } } }));
         await safe(() => prisma.category.deleteMany({ where: { categoryName: `Chatbot test ${stamp}` } }));
