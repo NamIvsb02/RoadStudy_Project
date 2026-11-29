@@ -3,8 +3,9 @@ name: CI
 on:
   pull_request:
     branches: [main]
+  # Chạy cả trên main: Render bật "Auto-Deploy: After CI Checks Pass" sẽ chờ CI này đạt rồi mới deploy
   push:
-    branches: ["feature/**"]
+    branches: [main, "feature/**"]
 
 jobs:
   frontend:
