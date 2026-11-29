@@ -212,7 +212,7 @@ Chỉ tin `AI` mới có `recommendations` (khóa được gợi ý kèm `recomm
 
 ### Notification.type
 
-Trong schema, `type` là chuỗi (`VarChar(50)`), **không phải enum Prisma**. Bảng dưới là các giá trị BE đang tạo; thêm loại mới thì cập nhật bảng này.
+Trong schema, `type` là chuỗi (`VarChar(50)`), **không phải enum Prisma**. Bảng dưới là 23 giá trị BE đang tạo; thêm loại mới thì cập nhật bảng này (và số lượng ở câu này).
 
 | Giá trị                 | Người nhận                             | Khi nào                                 |
 | ----------------------- | -------------------------------------- | --------------------------------------- |
