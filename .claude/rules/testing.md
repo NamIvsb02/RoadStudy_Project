@@ -35,8 +35,6 @@ Nếu `.env` đặt `STORAGE_DRIVER=cloudinary`, mọi test có upload (`invoice
 
 - `tests/cloudinary.integration.test.js` tự dừng nếu `CLOUDINARY_FOLDER` không bắt đầu bằng `roadstudy/test-`, và xóa mọi file trong thư mục đó khi kết thúc.
 - Chạy server ở cổng riêng (ví dụ 5055) để không gọi nhầm vào server khác hoặc container Docker đang giữ cổng 5000.
-- `node tests/scripts.test.js` kiểm tra hai script `migrate-uploads-to-cloudinary` và `cleanup-orphan-files` bằng DB và Cloudinary giả, không cần server, không đụng dữ liệu thật.
-- Không chạy `migrate-uploads-to-cloudinary.js --apply` hay `cleanup-orphan-files.js --apply` trên môi trường dùng chung khi chưa được Nam đồng ý.
 
 ### Tài liệu API
 

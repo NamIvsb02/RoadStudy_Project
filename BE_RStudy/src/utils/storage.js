@@ -6,7 +6,7 @@
 //   cloudinary       : URL https://res.cloudinary.com/... (riêng tư dùng type "authenticated", URL không mở được nếu không ký)
 //
 // Thứ tự xử lý ở nơi gọi: LƯU file mới -> cập nhật DB -> XÓA file cũ.
-// Nhờ vậy sự cố ở giữa chỉ để lại file mồ côi (xóa bằng scripts/cleanup-orphan-files.js), không bao giờ làm DB trỏ vào file không có.
+// Nhờ vậy sự cố ở giữa chỉ để lại file mồ côi (vô hại, chỉ tốn dung lượng), không bao giờ làm DB trỏ vào file không có.
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
