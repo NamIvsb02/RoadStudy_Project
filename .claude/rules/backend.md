@@ -110,7 +110,7 @@ Tên module khác tên bảng:
 - Giá trị lưu trong DB: local công khai `/uploads/<folder>/<tên>`, local riêng tư `proofs/<tên>`, Cloudinary là URL `https://res.cloudinary.com/...`. Minh chứng trên Cloudinary dùng `type: authenticated`, chỉ xem qua `GET /invoice/:id/proof`.
 - Thứ tự bắt buộc khi thay file: **lưu file mới → cập nhật DB → xóa file cũ**. DB lỗi thì xóa file mới vừa lưu. Cập nhật DB kiểu compare-and-set (`updateMany` có điều kiện giá trị cũ, ví dụ `updateAvatarIfCurrent`): request thua xóa file của mình và trả 409. Làm vậy sự cố giữa chừng (server sập, mất mạng) chỉ để lại file thừa, không bao giờ làm DB trỏ vào file không tồn tại.
 - Gọi `storage.save` **sau** khi đã kiểm tra quyền và dữ liệu, không lưu trong middleware.
-- File thừa dọn bằng `node scripts/cleanup-orphan-files.js` (mặc định chỉ liệt kê, `--apply` mới xóa; chỉ xóa file cũ hơn 24 giờ). Chuyển file local sang Cloudinary: `node scripts/migrate-uploads-to-cloudinary.js` (xem trước, `--apply` để ghi; ghi vào DB dùng chung nên cần Nam đồng ý).
+- File mồ côi (đã lưu nhưng DB không trỏ tới, ví dụ ảnh bìa tải lên rồi bỏ form) hiện chưa có công cụ dọn tự động; chúng vô hại, chỉ tốn dung lượng.
 - Thư mục tĩnh `avatars`, `covers`, `resources` (trong `app.js`) chỉ còn phục vụ file local cũ.
 
 ## AI

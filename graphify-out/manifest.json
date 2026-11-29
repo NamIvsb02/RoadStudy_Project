@@ -486,9 +486,9 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/services/courseService.js": {
-    "mtime": 1795869039.4727035,
-    "seen": 1795869302.2059603,
-    "ast_hash": "1d59a40e9fbe84682d8a2056f648ce60",
+    "mtime": 1795951722.8596694,
+    "seen": 1795951745.6212847,
+    "ast_hash": "6b5740a4e7f750625bb65995fe803cae",
     "semantic_hash": ""
   },
   "BE_RStudy/src/services/enrollmentService.js": {
@@ -2280,15 +2280,15 @@
     "semantic_hash": ""
   },
   "BE_RStudy/docs/api-spec.md": {
-    "mtime": 1795945312.2755628,
-    "seen": 1795945503.6619759,
-    "ast_hash": "6d0cdb719385e5d3f4fdb7cfe3140681",
+    "mtime": 1795947814.0691242,
+    "seen": 1795951745.6222882,
+    "ast_hash": "b55faeca5a5f70103451bf2db7703db6",
     "semantic_hash": ""
   },
   "BE_RStudy/docs/enum.md": {
-    "mtime": 1795869203.1419199,
-    "seen": 1795869302.2068143,
-    "ast_hash": "39057a0e27065e64067abe3d1cda5cbc",
+    "mtime": 1795948997.5474267,
+    "seen": 1795951745.6222901,
+    "ast_hash": "b650036f34bbc6a043b05356e46d1079",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -2352,9 +2352,9 @@
     "semantic_hash": ""
   },
   ".claude/rules/backend.md": {
-    "mtime": 1795945492.915532,
-    "seen": 1795945503.6617935,
-    "ast_hash": "b05d67ae600cf25319453ba753a9429c",
+    "mtime": 1795951723.1377246,
+    "seen": 1795951745.6220875,
+    "ast_hash": "e47b092ae6f879b50df558d2328a227d",
     "semantic_hash": ""
   },
   ".claude/rules/business.md": {
@@ -2388,9 +2388,9 @@
     "semantic_hash": ""
   },
   ".claude/rules/testing.md": {
-    "mtime": 1795803691.0666955,
-    "seen": 1795862745.715912,
-    "ast_hash": "fcefa0cdbb454b0eb67f25ae7ae5cd1b",
+    "mtime": 1795951729.0209365,
+    "seen": 1795951745.6220999,
+    "ast_hash": "b92121078edf64adf2ad156c46979043",
     "semantic_hash": ""
   },
   ".claude/rules/workflow.md": {
@@ -2454,9 +2454,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1795803691.113742,
-    "seen": 1795862745.7150486,
-    "ast_hash": "049cb8cebec59c7c31504da4fa0d94cd",
+    "mtime": 1795947425.0775537,
+    "seen": 1795951745.6209865,
+    "ast_hash": "06985e955d296b56c86b9d4700b1c723",
     "semantic_hash": ""
   },
   "BE_RStudy/src/middlewares/requestId.js": {
@@ -2472,9 +2472,9 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/utils/storage.js": {
-    "mtime": 1795803691.1878662,
-    "seen": 1795862745.7152777,
-    "ast_hash": "928118fddcb1a7775c64f6880e12fbcf",
+    "mtime": 1795951723.0248044,
+    "seen": 1795951745.6213312,
+    "ast_hash": "9e435fd255d499d1737c41c26d3baf8d",
     "semantic_hash": ""
   },
   "BE_RStudy/tests/storage.test.js": {
@@ -2487,12 +2487,6 @@
     "mtime": 1795803691.192163,
     "seen": 1795862745.715322,
     "ast_hash": "58befedb6a868a6ab3196c080b6b72b5",
-    "semantic_hash": ""
-  },
-  "BE_RStudy/tests/scripts.test.js": {
-    "mtime": 1795803691.2062097,
-    "seen": 1795862745.7153478,
-    "ast_hash": "e487287504438daa29364373269cdae4",
     "semantic_hash": ""
   },
   "BE_RStudy/tests/resilience.test.js": {
@@ -3357,6 +3351,12 @@
     "mtime": 1795944968.22319,
     "seen": 1795945503.6612453,
     "ast_hash": "4b3257286e73b142dcd85b11c41ba431",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795950691.483773,
+    "seen": 1795951745.6223035,
+    "ast_hash": "38efb8980bf643c3974a05aa7c75b9af",
     "semantic_hash": ""
   },
   "BE_RStudy/package-lock.json": {

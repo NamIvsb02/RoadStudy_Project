@@ -166,7 +166,6 @@ RoadStudy/
 │   │   ├── utils/             # AppError, response, pagination, storage, cache, jwt
 │   │   ├── docs/              # sinh OpenAPI cho Swagger
 │   │   └── app.js
-│   ├── scripts/               # dọn file thừa, chuyển file sang Cloudinary, seed dữ liệu demo
 │   ├── tests/                 # script Node gọi HTTP vào server thật
 │   └── docs/                  # api-spec.md, enum.md
 ├── FE_RStudy/                 # Frontend (React + Vite)

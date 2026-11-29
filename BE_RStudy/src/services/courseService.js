@@ -239,7 +239,7 @@ const loadPublicById = async (id) => {
 const approve = (id) => changeStatusByAdmin(id, CourseStatus.DA_PHE_DUYET);
 const reject = (id, reason) => changeStatusByAdmin(id, CourseStatus.BAN_NHAP, reason);
 
-// Ảnh bìa được lưu ngay khi tải lên; nếu giáo viên bỏ form không lưu khóa học thì ảnh thừa được dọn bằng scripts/cleanup-orphan-files.js
+// Ảnh bìa được lưu ngay khi tải lên; nếu giáo viên bỏ form không lưu khóa học thì ảnh trở thành file thừa (chưa có công cụ dọn tự động)
 const uploadCover = (file) => storage.save(file, "covers");
 
 module.exports = {
