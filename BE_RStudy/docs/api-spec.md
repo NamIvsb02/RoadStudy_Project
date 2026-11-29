@@ -1492,7 +1492,7 @@ Lỗi chung của API giáo viên: 403 `Tài khoản này không phải giáo vi
 
 ## 14. Recommendation, gợi ý khóa học (`/api/recommendation`)
 
-Gợi ý khi chat với trợ lý AI đi qua module Chatbot (mục 20). Mục này chỉ gồm khối "Dành cho bạn" trên trang chủ, **không gọi AI**.
+Gợi ý, so sánh khóa học, hỏi đáp về một khóa và tư vấn lộ trình khi chat với trợ lý AI đi qua module Chatbot (mục 20). Mục này chỉ gồm khối "Dành cho bạn" trên trang chủ, **không gọi AI**.
 
 ### GET /recommendation/me
 
