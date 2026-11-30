@@ -1308,10 +1308,10 @@
     "semantic_hash": ""
   },
   "FE_RStudy/src/constants/siteInfo.js": {
-    "mtime": 1793967871.6473286,
-    "seen": 1795430802.4181674,
-    "ast_hash": "66339c0b2457fdc03009899dfcc6ae08",
-    "semantic_hash": "66339c0b2457fdc03009899dfcc6ae08"
+    "mtime": 1796069856.3203144,
+    "seen": 1796069891.0172002,
+    "ast_hash": "2a8ea54d44b702790c051b6bd8b70e68",
+    "semantic_hash": ""
   },
   "FE_RStudy/src/constants/statuses.js": {
     "mtime": 1795863438.3244758,
@@ -1422,9 +1422,9 @@
     "semantic_hash": "a0a9fb65b38fe98aed2deec65c8b96af"
   },
   "FE_RStudy/src/pages/HomePage.jsx": {
-    "mtime": 1795803691.299215,
-    "seen": 1795862745.71557,
-    "ast_hash": "d377abb5d3dde73c8c753443687b52e8",
+    "mtime": 1796069856.3223214,
+    "seen": 1796069891.0172434,
+    "ast_hash": "cd0858bf880c64728dd28546940bb985",
     "semantic_hash": ""
   },
   "FE_RStudy/src/pages/ProfilePage.jsx": {
@@ -2322,9 +2322,9 @@
     "semantic_hash": ""
   },
   "SETUP.md": {
-    "mtime": 1795803691.4056203,
-    "seen": 1795862745.7160773,
-    "ast_hash": "7ac084944b094762ead466ef69980279",
+    "mtime": 1796069484.0000863,
+    "seen": 1796069891.0176878,
+    "ast_hash": "5ccca540b7518bd48cfc3e355a7d6183",
     "semantic_hash": ""
   },
   "FE_RStudy/src/assets/images/logo_notext-blue.png": {
@@ -2358,9 +2358,9 @@
     "semantic_hash": ""
   },
   ".claude/rules/business.md": {
-    "mtime": 1795803691.0642593,
-    "seen": 1795862745.7159042,
-    "ast_hash": "6e289377c5700953f4c5cd6be2cf4ecd",
+    "mtime": 1796069484.065099,
+    "seen": 1796069891.0175064,
+    "ast_hash": "69ebffd596fef9c127765a1a317bf250",
     "semantic_hash": ""
   },
   ".claude/rules/database.md": {

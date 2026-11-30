@@ -14,6 +14,7 @@ Giá trị trạng thái và loại thông báo: `BE_RStudy/docs/enum.md`. Bối
 
 - Đăng ký xong là dùng, không quản lý tuổi, không cần phụ huynh đồng ý. Phải xác minh email (`CHO_XAC_MINH`) mới đăng nhập được.
 - Giáo viên tự đăng ký, chờ admin duyệt (`CHO_DUYET`). Admin duyệt lại được giáo viên đã `TU_CHOI`.
+- Admin chỉ duyệt hoặc từ chối được giáo viên đã xác minh email. Tài khoản `CHO_XAC_MINH` không có trong danh sách duyệt, gọi thẳng `PATCH /teacher/:id/approval` trả 409.
 - Admin gồm Leader (toàn quyền, tạo bằng seed) và admin thường (chỉ chức năng được Leader cấp).
 - Chỉ Leader quản lý admin khác: tạo, khóa/mở khóa, gán lại quyền. **Không xóa tài khoản admin**, chỉ khóa. Không khóa và không gán quyền cho Leader.
 

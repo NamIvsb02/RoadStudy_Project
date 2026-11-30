@@ -10,3 +10,6 @@ export const SITE_INFO = {
     { label: "TikTok", href: "#" },
   ],
 };
+
+// Giáo viên luôn hiện trong khối "Giáo viên tiêu biểu" ở trang chủ (teacher.id trên DB dùng chung), đứng trước các giáo viên còn lại
+export const FEATURED_TEACHER_IDS = ["2b611013-ea38-489c-99ac-b3a9bf641bd2"];
