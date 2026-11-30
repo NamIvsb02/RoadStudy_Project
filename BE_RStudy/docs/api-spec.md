@@ -376,6 +376,7 @@ Giáo viên `CHO_DUYET` hoặc `TU_CHOI` không đăng nhập được (xem `POS
 ```
 
 - Lỗi: 400 `approvalStatus không hợp lệ`
+- Ghi chú: không trả giáo viên có tài khoản `CHO_XAC_MINH` (chưa nhập OTP xác minh email).
 
 ### PATCH /teacher/:id/approval
 
@@ -391,7 +392,7 @@ Giáo viên `CHO_DUYET` hoặc `TU_CHOI` không đăng nhập được (xem `POS
 }
 ```
 
-- Lỗi: 400 sai dữ liệu | 404 giáo viên không tồn tại
+- Lỗi: 400 sai dữ liệu | 404 giáo viên không tồn tại | 409 `Giáo viên chưa xác minh email, chưa thể duyệt` (tài khoản còn `CHO_XAC_MINH`)
 - Ghi chú: `:id` là `teacher.id`, không phải `account.id`. Giáo viên nhận thông báo chuông `TEACHER_APPROVED` hoặc `TEACHER_REJECTED`.
 
 ### GET /teacher/me/stats

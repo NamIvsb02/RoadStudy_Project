@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/config/mail.js": {
-    "mtime": 1795803691.1330323,
-    "seen": 1795862745.7151005,
-    "ast_hash": "a716529e6febf6826b9bd4c18cc32a97",
+    "mtime": 1796055729.067431,
+    "seen": 1796064243.1314836,
+    "ast_hash": "a94bf93398ee24ce762dc85aa10a261b",
     "semantic_hash": ""
   },
   "BE_RStudy/src/constants/errorCodes.js": {
@@ -324,10 +324,10 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/repositories/teacherRepository.js": {
-    "mtime": 1795060178.562804,
-    "seen": 1795430802.4025176,
-    "ast_hash": "8d635704890538ccc80c34cd49edc42f",
-    "semantic_hash": "8d635704890538ccc80c34cd49edc42f"
+    "mtime": 1796063995.116746,
+    "seen": 1796064243.1317115,
+    "ast_hash": "73b131e673090197cd632426b04e9690",
+    "semantic_hash": ""
   },
   "BE_RStudy/src/routes/accountRoutes.js": {
     "mtime": 1795803691.15919,
@@ -552,9 +552,9 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/services/teacherService.js": {
-    "mtime": 1795803691.1847017,
-    "seen": 1795862745.7152586,
-    "ast_hash": "2ec3989410ae3b543d48acb827d0ce1a",
+    "mtime": 1796063995.1177585,
+    "seen": 1796064243.1318626,
+    "ast_hash": "13305d414a698b06f9f853f7e8b02085",
     "semantic_hash": ""
   },
   "BE_RStudy/src/utils/AppError.js": {
@@ -2280,9 +2280,9 @@
     "semantic_hash": ""
   },
   "BE_RStudy/docs/api-spec.md": {
-    "mtime": 1795947814.0691242,
-    "seen": 1795951745.6222882,
-    "ast_hash": "b55faeca5a5f70103451bf2db7703db6",
+    "mtime": 1796063995.119745,
+    "seen": 1796064243.133547,
+    "ast_hash": "5c1f4143525ac3d20dd0be816dec34d9",
     "semantic_hash": ""
   },
   "BE_RStudy/docs/enum.md": {
@@ -3357,6 +3357,12 @@
     "mtime": 1795950691.483773,
     "seen": 1795951745.6223035,
     "ast_hash": "38efb8980bf643c3974a05aa7c75b9af",
+    "semantic_hash": ""
+  },
+  "BE_RStudy/tests/teacher.approval.test.js": {
+    "mtime": 1796064205.9462247,
+    "seen": 1796064243.132085,
+    "ast_hash": "dfa663cece61a181478b036eb37cad86",
     "semantic_hash": ""
   },
   "BE_RStudy/package-lock.json": {
