@@ -38,27 +38,39 @@ export default function PaymentPage() {
   };
 
   return (
-    <div className="flex max-w-3xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
       <BackButton fallback={ROUTES.MY_COURSES}>Quay lại khóa học của tôi</BackButton>
-      <h1 className="text-2xl font-bold text-ink">Thanh toán khóa học</h1>
-      <PaymentSteps stage={stage} />
-      <PaymentSummary registration={data} />
-      <p role="status" className={`rounded-lg px-4 py-3 text-sm ${TONES[notice.tone]}`}>
-        {notice.text}
-      </p>
-      {stage === "PAID" && (
-        <div className="flex flex-wrap gap-x-4 text-sm font-semibold">
-          <Link to={ROUTES.EXAMS} className="inline-flex h-11 items-center text-primary hover:underline">
-            Đi tới bài thi
-          </Link>
-          <Link to={ROUTES.MY_COURSES} className="inline-flex h-11 items-center text-primary hover:underline">
-            Khóa học của tôi
-          </Link>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <h1 className="text-2xl font-bold text-ink">Thanh toán khóa học</h1>
+        <div className="lg:w-[30rem]">
+          <PaymentSteps stage={stage} />
         </div>
-      )}
-      {awaiting && data.paymentInfo && <TransferInfo info={data.paymentInfo} />}
-      {awaiting && <ProofSection invoice={data.invoice} version={version} onUploaded={handleUploaded} />}
-      <PaymentActions registration={data} stage={stage} onChanged={refresh} />
+      </div>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[auto_1fr] lg:items-start">
+        <div className="lg:col-start-2 lg:row-start-1">
+          <PaymentSummary registration={data} />
+        </div>
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <p role="status" className={`rounded-lg px-4 py-3 text-sm ${TONES[notice.tone]}`}>
+            {notice.text}
+          </p>
+          {stage === "PAID" && (
+            <div className="flex flex-wrap gap-x-4 text-sm font-semibold">
+              <Link to={ROUTES.EXAMS} className="inline-flex h-11 items-center text-primary hover:underline">
+                Đi tới bài thi
+              </Link>
+              <Link to={ROUTES.MY_COURSES} className="inline-flex h-11 items-center text-primary hover:underline">
+                Khóa học của tôi
+              </Link>
+            </div>
+          )}
+          {awaiting && data.paymentInfo && <TransferInfo info={data.paymentInfo} />}
+          {awaiting && <ProofSection invoice={data.invoice} version={version} onUploaded={handleUploaded} />}
+        </div>
+        <div className="lg:col-start-2 lg:row-start-2">
+          <PaymentActions registration={data} stage={stage} onChanged={refresh} />
+        </div>
+      </div>
     </div>
   );
 }

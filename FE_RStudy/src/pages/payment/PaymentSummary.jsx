@@ -29,7 +29,7 @@ export default function PaymentSummary({ registration }) {
             <dd className="text-success-strong">-{formatVND(discount)}</dd>
           </div>
         )}
-        <div className="flex justify-between mt-1 border-t border-line pt-3 font-semibold">
+        <div className="mt-1 flex items-baseline justify-between gap-3 border-t border-line pt-3 font-semibold">
           <dt>Cần thanh toán</dt>
           <dd className="text-lg text-primary">{formatVND(invoice?.totalAmount)}</dd>
         </div>

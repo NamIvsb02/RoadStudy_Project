@@ -51,8 +51,9 @@ const findPublicById = (id) =>
     },
   });
 
+// Giáo viên chưa xác minh email (CHO_XAC_MINH) chưa đến lượt admin duyệt nên không đưa vào danh sách
 const listForAdmin = ({ approvalStatus, search, skip, take }) => {
-  const where = {};
+  const where = { account: { status: { not: "CHO_XAC_MINH" } } };
   if (approvalStatus) where.approvalStatus = approvalStatus;
   if (search) {
     where.OR = [
@@ -86,6 +87,9 @@ const updateApproval = (id, approvalStatus) =>
     data: { approvalStatus },
     select: { id: true, approvalStatus: true, account: { select: { id: true, fullName: true, email: true } } },
   });
+const findApprovalTarget = (id) =>
+  prisma.teacher.findUnique({ where: { id }, select: { id: true, account: { select: { status: true } } } });
+
 const findByAccountId = (accountId) => prisma.teacher.findUnique({ where: { accountId }, select: { id: true } });
 
 const getStats = (teacherId, since) => {
@@ -116,4 +120,4 @@ const getStats = (teacherId, since) => {
   ]);
 };
 
-module.exports = { listPublic, findPublicById, listForAdmin, updateApproval, findByAccountId, getStats };
+module.exports = { listPublic, findPublicById, listForAdmin, findApprovalTarget, updateApproval, findByAccountId, getStats };

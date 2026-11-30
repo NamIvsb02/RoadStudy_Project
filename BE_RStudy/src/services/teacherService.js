@@ -36,6 +36,12 @@ const listForAdmin = async (query) => {
 };
 
 const setApproval = async (id, approvalStatus) => {
+  const target = await teacherRepository.findApprovalTarget(id);
+  if (!target) throw new AppError("Không tìm thấy giáo viên", 404);
+  // Chặn ở backend vì danh sách chỉ ẩn giáo viên chưa xác minh, admin vẫn gọi thẳng API được
+  if (target.account.status === "CHO_XAC_MINH") {
+    throw new AppError("Giáo viên chưa xác minh email, chưa thể duyệt", 409);
+  }
   const teacher = await teacherRepository.updateApproval(id, approvalStatus);
   const approved = approvalStatus === "DA_DUYET";
   await notificationService.notify(teacher.account.id, {
