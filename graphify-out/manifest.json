@@ -48,8 +48,8 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/config/mail.js": {
-    "mtime": 1796055729.067431,
-    "seen": 1796064243.1314836,
+    "mtime": 1796379717.7217314,
+    "seen": 1796485059.5814245,
     "ast_hash": "a94bf93398ee24ce762dc85aa10a261b",
     "semantic_hash": ""
   },
@@ -108,9 +108,9 @@
     "semantic_hash": "95aa8b6ad45bbe1ad258c8288c6e3852"
   },
   "BE_RStudy/src/controllers/courseController.js": {
-    "mtime": 1795869039.7307045,
-    "seen": 1795869302.2057366,
-    "ast_hash": "7ad15bbb743e4f94d9e01c9ae44e1f52",
+    "mtime": 1796485019.482209,
+    "seen": 1796485059.58146,
+    "ast_hash": "c2a34991fddfc869c9ee45d5bb3478f1",
     "semantic_hash": ""
   },
   "BE_RStudy/src/controllers/enrollmentController.js": {
@@ -258,9 +258,9 @@
     "semantic_hash": "efc9073e45a9adaa94aa29fad73d56cc"
   },
   "BE_RStudy/src/repositories/courseRepository.js": {
-    "mtime": 1795864477.954575,
-    "seen": 1795864621.9080703,
-    "ast_hash": "fbf7183d22f0632c1a7aa401d89dc9bc",
+    "mtime": 1796485019.482209,
+    "seen": 1796485059.5815272,
+    "ast_hash": "780af5426a176b58fed9e656d4d8fedb",
     "semantic_hash": ""
   },
   "BE_RStudy/src/repositories/enrollmentRepository.js": {
@@ -324,8 +324,8 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/repositories/teacherRepository.js": {
-    "mtime": 1796063995.116746,
-    "seen": 1796064243.1317115,
+    "mtime": 1796379717.7227242,
+    "seen": 1796485059.58155,
     "ast_hash": "73b131e673090197cd632426b04e9690",
     "semantic_hash": ""
   },
@@ -372,9 +372,9 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/routes/courseRoutes.js": {
-    "mtime": 1795869040.1320183,
-    "seen": 1795869302.2058964,
-    "ast_hash": "91d4f8613d30bb1a75d0401fc5802a63",
+    "mtime": 1796485019.483336,
+    "seen": 1796485059.581566,
+    "ast_hash": "8060b08c0570ce7517b40fa4b59754cd",
     "semantic_hash": ""
   },
   "BE_RStudy/src/routes/enrollmentRoutes.js": {
@@ -486,9 +486,9 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/services/courseService.js": {
-    "mtime": 1795951722.8596694,
-    "seen": 1795951745.6212847,
-    "ast_hash": "6b5740a4e7f750625bb65995fe803cae",
+    "mtime": 1796485019.4850445,
+    "seen": 1796485059.5816035,
+    "ast_hash": "1d1f808ebc52f2a5125b372de64feaf8",
     "semantic_hash": ""
   },
   "BE_RStudy/src/services/enrollmentService.js": {
@@ -552,8 +552,8 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/services/teacherService.js": {
-    "mtime": 1796063995.1177585,
-    "seen": 1796064243.1318626,
+    "mtime": 1796379717.7248423,
+    "seen": 1796485059.5816247,
     "ast_hash": "13305d414a698b06f9f853f7e8b02085",
     "semantic_hash": ""
   },
@@ -858,9 +858,9 @@
     "semantic_hash": "7c28d63af4fe1b3eb67762a712a5f2a8"
   },
   "FE_RStudy/src/api/courseApi.js": {
-    "mtime": 1795869081.4911914,
-    "seen": 1795869302.2062244,
-    "ast_hash": "92d66bafeab774ff8c1822c3a3039155",
+    "mtime": 1796485019.4860551,
+    "seen": 1796485059.5817611,
+    "ast_hash": "5bd72451fa9cc33c20b02c1e19cd4c6f",
     "semantic_hash": ""
   },
   "FE_RStudy/src/api/enrollmentApi.js": {
@@ -1302,14 +1302,14 @@
     "semantic_hash": "ed75dd054ba1e0a9ce00d06adabc845a"
   },
   "FE_RStudy/src/constants/routes.js": {
-    "mtime": 1795869081.5988488,
-    "seen": 1795869302.2063677,
-    "ast_hash": "d7b0c70071071bcd835a6263bc223c58",
+    "mtime": 1796485019.4860551,
+    "seen": 1796485059.581957,
+    "ast_hash": "93270de721580698f47b884ac4eaca2b",
     "semantic_hash": ""
   },
   "FE_RStudy/src/constants/siteInfo.js": {
-    "mtime": 1796069856.3203144,
-    "seen": 1796069891.0172002,
+    "mtime": 1796379717.728256,
+    "seen": 1796485059.581959,
     "ast_hash": "2a8ea54d44b702790c051b6bd8b70e68",
     "semantic_hash": ""
   },
@@ -1422,8 +1422,8 @@
     "semantic_hash": "a0a9fb65b38fe98aed2deec65c8b96af"
   },
   "FE_RStudy/src/pages/HomePage.jsx": {
-    "mtime": 1796069856.3223214,
-    "seen": 1796069891.0172434,
+    "mtime": 1796379717.7302556,
+    "seen": 1796485059.5820084,
     "ast_hash": "cd0858bf880c64728dd28546940bb985",
     "semantic_hash": ""
   },
@@ -1914,14 +1914,14 @@
     "semantic_hash": ""
   },
   "FE_RStudy/src/pages/payment/PaymentPage.jsx": {
-    "mtime": 1795977931.7311857,
-    "seen": 1795978050.0608702,
+    "mtime": 1796379717.7313545,
+    "seen": 1796485059.5821998,
     "ast_hash": "0031ee8c1b4833fca843f1c549121a71",
     "semantic_hash": ""
   },
   "FE_RStudy/src/pages/payment/PaymentSummary.jsx": {
-    "mtime": 1795978010.0659542,
-    "seen": 1795978050.0608754,
+    "mtime": 1796379717.7313545,
+    "seen": 1796485059.5822036,
     "ast_hash": "f0ef20e5aa51c1c634c05754a0aa091f",
     "semantic_hash": ""
   },
@@ -2076,9 +2076,9 @@
     "semantic_hash": ""
   },
   "FE_RStudy/src/pages/teacher/course/CourseActions.jsx": {
-    "mtime": 1795869435.3155055,
-    "seen": 1795869496.8610916,
-    "ast_hash": "c40478a6934f637cb933241330595094",
+    "mtime": 1796485019.4873433,
+    "seen": 1796485059.5822597,
+    "ast_hash": "a1ed3bf6e1bbef759acbc034310c16ed",
     "semantic_hash": ""
   },
   "FE_RStudy/src/pages/teacher/dashboard/MyCoursesPanel.jsx": {
@@ -2172,9 +2172,9 @@
     "semantic_hash": ""
   },
   "FE_RStudy/src/routes/AppRoutes.jsx": {
-    "mtime": 1795869101.0627818,
-    "seen": 1795869302.2066438,
-    "ast_hash": "f61c7cedc74463b1438f029c13df6310",
+    "mtime": 1796485019.4873433,
+    "seen": 1796485059.5822911,
+    "ast_hash": "936829bd965d05bd68b9ed11724be60b",
     "semantic_hash": ""
   },
   "FE_RStudy/src/utils/format.js": {
@@ -2280,15 +2280,15 @@
     "semantic_hash": ""
   },
   "BE_RStudy/docs/api-spec.md": {
-    "mtime": 1796063995.119745,
-    "seen": 1796064243.133547,
-    "ast_hash": "5c1f4143525ac3d20dd0be816dec34d9",
+    "mtime": 1796485019.482209,
+    "seen": 1796485059.5826805,
+    "ast_hash": "b53d9b14d9c65c3a1e2aaffe17ef3b10",
     "semantic_hash": ""
   },
   "BE_RStudy/docs/enum.md": {
-    "mtime": 1795948997.5474267,
-    "seen": 1795951745.6222901,
-    "ast_hash": "b650036f34bbc6a043b05356e46d1079",
+    "mtime": 1796379693.2712047,
+    "seen": 1796485059.5826845,
+    "ast_hash": "30fa18a5c00d98c9e3f8f09b826dc31e",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -2322,9 +2322,9 @@
     "semantic_hash": ""
   },
   "SETUP.md": {
-    "mtime": 1796069484.0000863,
-    "seen": 1796069891.0176878,
-    "ast_hash": "5ccca540b7518bd48cfc3e355a7d6183",
+    "mtime": 1796379717.734869,
+    "seen": 1796485059.582709,
+    "ast_hash": "85af9f55a6f610187b76f94046e8c5ad",
     "semantic_hash": ""
   },
   "FE_RStudy/src/assets/images/logo_notext-blue.png": {
@@ -2352,15 +2352,15 @@
     "semantic_hash": ""
   },
   ".claude/rules/backend.md": {
-    "mtime": 1795951723.1377246,
-    "seen": 1795951745.6220875,
-    "ast_hash": "e47b092ae6f879b50df558d2328a227d",
+    "mtime": 1796379717.7137246,
+    "seen": 1796485059.582317,
+    "ast_hash": "7b4e5d1523b82b1b9d7403a766c30b23",
     "semantic_hash": ""
   },
   ".claude/rules/business.md": {
-    "mtime": 1796069484.065099,
-    "seen": 1796069891.0175064,
-    "ast_hash": "69ebffd596fef9c127765a1a317bf250",
+    "mtime": 1796379717.714725,
+    "seen": 1796485059.5823188,
+    "ast_hash": "b887ab42e1759408635d1b8524d23b7d",
     "semantic_hash": ""
   },
   ".claude/rules/database.md": {
@@ -2388,9 +2388,9 @@
     "semantic_hash": ""
   },
   ".claude/rules/testing.md": {
-    "mtime": 1795951729.0209365,
-    "seen": 1795951745.6220999,
-    "ast_hash": "b92121078edf64adf2ad156c46979043",
+    "mtime": 1796379717.715725,
+    "seen": 1796485059.5823283,
+    "ast_hash": "7d8efa4d4728eec66b5f65f659d7d814",
     "semantic_hash": ""
   },
   ".claude/rules/workflow.md": {
@@ -2472,8 +2472,8 @@
     "semantic_hash": ""
   },
   "BE_RStudy/src/utils/storage.js": {
-    "mtime": 1795951723.0248044,
-    "seen": 1795951745.6213312,
+    "mtime": 1796379717.7272651,
+    "seen": 1796485059.5816453,
     "ast_hash": "9e435fd255d499d1737c41c26d3baf8d",
     "semantic_hash": ""
   },
@@ -3354,15 +3354,27 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795950691.483773,
-    "seen": 1795951745.6223035,
-    "ast_hash": "38efb8980bf643c3974a05aa7c75b9af",
+    "mtime": 1796379717.733456,
+    "seen": 1796485059.5827048,
+    "ast_hash": "644e745d7984c6b41f9df633005b54ad",
     "semantic_hash": ""
   },
   "BE_RStudy/tests/teacher.approval.test.js": {
-    "mtime": 1796064205.9462247,
-    "seen": 1796064243.132085,
-    "ast_hash": "dfa663cece61a181478b036eb37cad86",
+    "mtime": 1796379717.728256,
+    "seen": 1796485059.5817378,
+    "ast_hash": "98e5f1bf9f5bb50cf2f1cfd6a0dcf26a",
+    "semantic_hash": ""
+  },
+  "BE_RStudy/tests/course.students.test.js": {
+    "mtime": 1796485046.3736897,
+    "seen": 1796485059.5817041,
+    "ast_hash": "689f16c238b2d6c9919119388cd1ac4a",
+    "semantic_hash": ""
+  },
+  "FE_RStudy/src/pages/teacher/TeacherCourseStudentsPage.jsx": {
+    "mtime": 1796484973.4260437,
+    "seen": 1796485059.582248,
+    "ast_hash": "bd3023dd3d04f15edd884f5d6c9f9562",
     "semantic_hash": ""
   },
   "BE_RStudy/package-lock.json": {

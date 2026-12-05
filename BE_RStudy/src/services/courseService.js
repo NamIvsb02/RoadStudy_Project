@@ -1,4 +1,4 @@
-const { CourseStatus, CategoryStatus, ApprovalStatus, Prisma } = require("@prisma/client");
+const { CourseStatus, CategoryStatus, ApprovalStatus, RegistrationStatus, Prisma } = require("@prisma/client");
 const AppError = require("../utils/AppError");
 const storage = require("../utils/storage");
 const cache = require("../utils/cache");
@@ -75,6 +75,26 @@ const getMyList = async (accountId, { q, status, ...pg }) => {
 const getMyById = async (accountId, id) => {
   const teacher = await getTeacherOrThrow(accountId);
   return getOwnCourseOrThrow(id, teacher.id);
+};
+
+// Cùng tập trạng thái được tính là "đang học" như bình luận và đánh giá
+const LEARNING_REGISTRATION = [RegistrationStatus.DA_THANH_TOAN, RegistrationStatus.HOAN_THANH];
+
+const getMyStudents = async (accountId, id, { q, ...pg }) => {
+  const teacher = await getTeacherOrThrow(accountId);
+  const course = await getOwnCourseOrThrow(id, teacher.id);
+  const { items, total } = await courseRepository.findStudentsAndCount({
+    courseId: course.id,
+    statuses: LEARNING_REGISTRATION,
+    q: q?.trim() || undefined,
+    skip: pg.skip,
+    take: pg.take,
+  });
+  return {
+    course: { id: course.id, courseName: course.courseName },
+    items,
+    pagination: buildPagination(pg, total),
+  };
 };
 
 // Quy tắc chung khi sửa khóa học, áp dụng cho cả giáo viên và admin
@@ -246,6 +266,7 @@ module.exports = {
   createByTeacher,
   getMyList,
   getMyById,
+  getMyStudents,
   updateByTeacher,
   updateByAdmin,
   submitForApproval,
