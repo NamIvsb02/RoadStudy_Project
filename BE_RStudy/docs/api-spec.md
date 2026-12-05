@@ -1381,6 +1381,37 @@ Lỗi chung của API giáo viên: 403 `Tài khoản này không phải giáo vi
 - 200: message `Lấy thông tin khóa học thành công`, `data` là `Course`
 - Lỗi: 404 `Khóa học không tồn tại` (kể cả khóa của giáo viên khác)
 
+### GET /course/mine/:id/students
+
+- Quyền: `TEACHER` (khóa của mình)
+- Query: `page`, `limit`, `q` (tìm theo họ tên hoặc email học viên)
+- 200: message `Lấy danh sách học viên thành công`
+
+```json
+{
+  "course": { "id": "uuid", "courseName": "IELTS 6.5" },
+  "items": [
+    {
+      "id": "uuid-don-dang-ky",
+      "registeredAt": "2026-12-01T08:00:00.000Z",
+      "status": "DA_THANH_TOAN",
+      "student": {
+        "id": "uuid-hoc-vien",
+        "account": {
+          "fullName": "Nguyễn Văn A",
+          "email": "a@example.com",
+          "avatarUrl": null
+        }
+      }
+    }
+  ],
+  "pagination": { "page": 1, "limit": 10, "total": 1, "totalPages": 1 }
+}
+```
+
+- Lỗi: 404 `Khóa học không tồn tại` (kể cả khóa của giáo viên khác)
+- Ghi chú: chỉ liệt kê học viên có đơn `DA_THANH_TOAN` hoặc `HOAN_THANH` (cùng điều kiện được bình luận, đánh giá). Đơn chờ thanh toán, đã hủy, đã hoàn tiền không có trong danh sách. Mới đăng ký trước. Chỉ trả họ tên, email, ảnh đại diện, không trả số điện thoại, địa chỉ hay thông tin thanh toán.
+
 ### PUT /course/:id
 
 - Quyền: `TEACHER` (khóa của mình), hoặc `ADMINISTRATOR` có quyền `QUAN_LY_KHOA_HOC` (mọi khóa)

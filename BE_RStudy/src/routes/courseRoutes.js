@@ -18,6 +18,7 @@ router.post("/", ...teacherOnly, validate(createCourseSchema), courseController.
 router.post("/cover", ...courseEditor, contentWriteLimiter, uploadCover, courseController.uploadCover);
 router.get("/mine", ...teacherOnly, courseController.getMyList);
 router.get("/mine/:id", ...teacherOnly, validate(idParamSchema, "params"), courseController.getMyById);
+router.get("/mine/:id/students", ...teacherOnly, validate(idParamSchema, "params"), courseController.getMyStudents);
 router.put("/:id", ...courseEditor, validate(idParamSchema, "params"), validate(updateCourseSchema), courseController.update);
 router.post("/:id/submit", ...teacherOnly, validate(idParamSchema, "params"), courseController.submit);
 

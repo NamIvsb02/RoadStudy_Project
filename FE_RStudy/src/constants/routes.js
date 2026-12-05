@@ -31,6 +31,7 @@ export const ROUTES = {
     COURSE_NEW: "/teacher/courses/new",
     COURSE_EDIT: "/teacher/courses/:id/edit",
     COURSE_LEARNING: "/teacher/courses/:id/learning",
+    COURSE_STUDENTS: "/teacher/courses/:id/students",
   },
   ADMIN: {
     ROOT: "/admin",

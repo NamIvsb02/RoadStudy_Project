@@ -43,6 +43,14 @@ exports.getMyById = async (req, res) => {
   res.json(formatResponse(true, data, "Lấy thông tin khóa học thành công"));
 };
 
+exports.getMyStudents = async (req, res) => {
+  const data = await courseService.getMyStudents(req.user.id, req.params.id, {
+    ...getPagination(req.query),
+    q: typeof req.query.q === "string" ? req.query.q : undefined,
+  });
+  res.json(formatResponse(true, data, "Lấy danh sách học viên thành công"));
+};
+
 exports.update = async (req, res) => {
   const fields = pickCourseFields(req.body);
   const data =

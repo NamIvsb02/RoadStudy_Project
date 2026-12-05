@@ -76,6 +76,7 @@ const TeacherSubmissionsPage = lazy(
   () => import("../pages/teacher/TeacherSubmissionsPage"),
 );
 const LearnPage = lazy(() => import("../pages/learn/LearnPage"));
+const TeacherCourseStudentsPage = lazy(() => import("../pages/teacher/TeacherCourseStudentsPage"));
 const CourseLearningPage = lazy(
   () => import("../pages/teacher/CourseLearningPage"),
 );
@@ -156,6 +157,7 @@ export default function AppRoutes() {
               path={ROUTES.TEACHER.COURSE_LEARNING}
               element={<CourseLearningPage />}
             />
+            <Route path={ROUTES.TEACHER.COURSE_STUDENTS} element={<TeacherCourseStudentsPage />} />
             <Route path="*" element={<ComingSoonPage />} />
           </Route>
         </Route>

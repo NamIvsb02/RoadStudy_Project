@@ -51,6 +51,45 @@ const findById = (id) => prisma.course.findUnique({ where: { id }, include: cour
 const findOwnById = (id, teacherId) =>
   prisma.course.findFirst({ where: { id, teacherId }, include: courseInclude });
 
+// Học viên đang học: đơn đã thanh toán của khóa, tìm theo họ tên hoặc email
+const findStudentsAndCount = async ({ courseId, statuses, q, skip, take }) => {
+  const where = {
+    courseId,
+    status: { in: statuses },
+    ...(q && {
+      student: {
+        account: {
+          OR: [
+            { fullName: { contains: q, mode: 'insensitive' } },
+            { email: { contains: q, mode: 'insensitive' } },
+          ],
+        },
+      },
+    }),
+  };
+  const [items, total] = await Promise.all([
+    prisma.courseRegistration.findMany({
+      where,
+      skip,
+      take,
+      orderBy: [{ registeredAt: 'desc' }, { id: 'asc' }],
+      select: {
+        id: true,
+        registeredAt: true,
+        status: true,
+        student: {
+          select: {
+            id: true,
+            account: { select: { fullName: true, email: true, avatarUrl: true } },
+          },
+        },
+      },
+    }),
+    prisma.courseRegistration.count({ where }),
+  ]);
+  return { items, total };
+};
+
 const create = (data) => prisma.course.create({ data, include: courseInclude });
 
 const update = (id, data) => prisma.course.update({ where: { id }, data, include: courseInclude });
@@ -171,6 +210,7 @@ module.exports = {
   findById,
   findOwnById,
   countActiveRegistrations,
+  findStudentsAndCount,
   create,
   update,
   transition,
