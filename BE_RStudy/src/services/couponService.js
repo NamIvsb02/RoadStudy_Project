@@ -6,7 +6,6 @@ const { Decimal } = Prisma;
 const STATUSES = ["HOAT_DONG", "TAM_NGUNG", "HET_HAN"];
 const normalize = (code) => String(code).trim().toUpperCase();
 
-// Ràng buộc chéo giữa các trường (dùng cho cả tạo và sửa)
 function assertRules(d) {
     const hasAmount = d.discountAmount != null;
     const hasPercent = d.discountPercentage != null;
@@ -50,7 +49,6 @@ async function update(id, data) {
             if (await repo.findByCode(patch.code)) throw new AppError("Mã giảm giá đã tồn tại", 409);
         }
     }
-    // Đổi loại giảm: tự xóa giá trị của loại còn lại
     if (patch.discountAmount != null) patch.discountPercentage = null;
     if (patch.discountPercentage != null) patch.discountAmount = null;
 
@@ -82,11 +80,6 @@ function getUsabilityError(coupon, now = new Date()) {
     return null;
 }
 
-/**
- * Lấy mã và kiểm tra dùng được: tồn tại, trạng thái, thời hạn, lượt dùng,
- * và (nếu có studentId) học viên chưa dùng mã này.
- * Module enrollment gọi hàm này BÊN TRONG transaction (truyền tx).
- */
 async function getUsableCoupon(code, studentId, tx) {
     const coupon = await repo.findByCode(normalize(code), tx);
     if (!coupon) throw new AppError("Mã giảm giá không tồn tại", 404);
@@ -106,25 +99,21 @@ function calculateDiscount(coupon, subtotal) {
         coupon.discountPercentage != null
             ? price.mul(coupon.discountPercentage).div(100)
             : new Decimal(coupon.discountAmount);
-    // Không giảm quá giá gốc để totalAmount không âm
     const discountAmountApplied = Decimal.min(raw.toDecimalPlaces(2, Decimal.ROUND_DOWN), price);
     return { discountAmountApplied, totalAmount: price.sub(discountAmountApplied) };
 }
 
-// Gọi trong prisma.$transaction, cùng lúc tạo đăng ký + hóa đơn
 async function consumeCoupon(tx, coupon) {
     const ok = await repo.incrementUsedCount(coupon.id, coupon.usageLimit, tx);
     if (!ok) throw new AppError("Mã giảm giá đã hết lượt sử dụng", 400);
 }
 
-// Gọi TRONG transaction khi hủy đăng ký/hóa đơn: trả lại lượt dùng
 async function releaseCoupon(tx, discountCodeId) {
     await repo.decrementUsedCount(discountCodeId, tx);
 }
 
-// API xem trước giá khi học viên nhập mã (chưa tăng usedCount)
 async function validateCoupon({ code, courseId }, accountId) {
-    const studentId = await repo.findStudentIdByAccountId(accountId); // admin test: null -> bỏ qua kiểm tra theo học viên
+    const studentId = await repo.findStudentIdByAccountId(accountId);
     const coupon = await getUsableCoupon(code, studentId);
 
     const result = {

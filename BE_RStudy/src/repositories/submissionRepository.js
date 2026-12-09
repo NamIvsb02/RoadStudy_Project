@@ -7,7 +7,6 @@ const attemptInclude = {
   details: { select: { questionId: true, answerOptionId: true } },
 };
 
-// Đề cho học viên: KHÔNG lấy isCorrect
 const findExamForStart = (id) =>
   prisma.exam.findUnique({
     where: { id },
@@ -26,7 +25,6 @@ const findExamForStart = (id) =>
     },
   });
 
-// Dùng cho chấm điểm, kiểm tra đáp án hợp lệ và xem kết quả (có isCorrect, KHÔNG gửi thẳng cho học viên)
 const findQuestionsWithOptions = (examId) =>
   prisma.examQuestion.findMany({
     where: { examId },
@@ -43,12 +41,10 @@ const findInProgress = (studentId, examId) =>
     include: attemptInclude,
   });
 
-// Các lần làm đã tính vào giới hạn (bỏ qua bài bị hủy)
 const countAttempts = (studentId, examId) => prisma.examAttempt.count({ where: { studentId, examId, status: { not: "HUY" } } });
 
 const createAttempt = (studentId, examId) => prisma.examAttempt.create({ data: { studentId, examId }, include: attemptInclude });
 
-// Có tx thì ghi trong transaction của người gọi (đã khóa bài làm); không thì tự mở transaction
 const upsertAnswers = (attemptId, answers, tx) => {
   const ops = (client) =>
     answers.map((a) =>
@@ -61,8 +57,6 @@ const upsertAnswers = (attemptId, answers, tx) => {
   return tx ? Promise.all(ops(tx)) : prisma.$transaction(ops(prisma));
 };
 
-// Khóa dòng bài làm đang DANG_LAM rồi mới chạy work(tx): lưu đáp án và chấm điểm không chạy xen nhau.
-// Bài đã được đóng bởi request khác thì không chạy work và trả null.
 const withActiveAttempt = (attemptId, work) =>
   prisma.$transaction(
     async (tx) => {
@@ -72,7 +66,6 @@ const withActiveAttempt = (attemptId, work) =>
     { maxWait: 10000, timeout: 10000 },
   );
 
-// Chỉ đóng được bài đang làm: tránh chấm hai lần khi nộp trùng
 const closeAttempt = async (id, score, endTime, tx) => {
   const r = await db(tx).examAttempt.updateMany({
     where: { id, status: "DANG_LAM" },

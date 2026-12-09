@@ -1,10 +1,9 @@
 const { z } = require("zod");
 
-// Message riêng cho trường không được phép gửi (vd: usedCount)
 const unknownKeysError = (issue) =>
     issue.code === "unrecognized_keys"
         ? `Không được gửi các trường: ${issue.keys.join(", ")}`
-        : undefined; // các lỗi khác dùng message mặc định
+        : undefined;
 
 const base = z.object({
     code: z
@@ -28,7 +27,6 @@ const base = z.object({
     { error: unknownKeysError }
 );
 
-// usedCount không có trong schema nên client không thể tự gửi lên (strict sẽ báo lỗi)
 const createCouponSchema = base.strict();
 const updateCouponSchema = base.partial().strict();
 

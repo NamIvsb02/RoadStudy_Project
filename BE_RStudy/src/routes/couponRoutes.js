@@ -13,7 +13,6 @@ const {
 
 router.use(authenticate);
 
-// Học viên (và admin để test) kiểm tra mã trước khi thanh toán
 router.post("/validate", authorize("STUDENT", "ADMINISTRATOR"), validate(validateCouponSchema), controller.validate);
 
 router.use(requirePermission(PERMISSIONS.QUAN_LY_MA_GIAM_GIA));

@@ -1,6 +1,5 @@
 const { z } = require("zod");
 
-// Message rõ ràng khi client gửi trường không được phép (vd: status, isCorrect sai chỗ...)
 const unknownKeysError = (issue) => (issue.code === "unrecognized_keys" ? `Không được gửi các trường: ${issue.keys.join(", ")}` : undefined);
 
 const strictObject = (shape) => z.object(shape, { error: unknownKeysError }).strict();

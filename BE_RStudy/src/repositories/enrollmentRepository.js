@@ -6,7 +6,7 @@ const PENDING_REFUND = ["CHO_XU_LY", "CHO_HOAN_TIEN"];
 
 const registrationInclude = {
     course: { select: { id: true, courseName: true, coverImageUrl: true, price: true } },
-    invoices: true, // mỗi đơn đăng ký chỉ có 1 hóa đơn
+    invoices: true,
 };
 
 const findStudentByAccountId = (accountId) =>
@@ -15,8 +15,6 @@ const findStudentByAccountId = (accountId) =>
 const findCourseById = (id) =>
     prisma.course.findUnique({ where: { id }, select: { id: true, courseName: true, price: true, status: true } });
 
-// Ghi lại chính giá trị cũ để khóa hàng học viên trong transaction:
-// hai lần đăng ký đồng thời của cùng học viên sẽ chạy lần lượt, không tạo trùng đơn.
 const lockStudent = (tx, student) =>
     tx.student.updateMany({ where: { id: student.id }, data: { joinedAt: student.joinedAt } });
 
@@ -27,7 +25,6 @@ const findRegistrations = (studentId, courseId, tx) =>
         orderBy: { registeredAt: "desc" },
     });
 
-// Yêu cầu hoàn tiền chưa giải quyết của học viên cho khóa này (chặn đăng ký lại)
 const countPendingRefundByCourse = (studentId, courseId, tx) =>
     db(tx).supportRequest.count({
         where: { studentId, status: { in: PENDING_REFUND }, registration: { courseId } },

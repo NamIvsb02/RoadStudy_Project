@@ -49,7 +49,6 @@ const assertCategoryUsable = async (categoryId) => {
 const createByTeacher = async (accountId, data) => {
   const teacher = await getTeacherOrThrow(accountId);
   await assertCategoryUsable(data.categoryId);
-  // teacherId lấy từ tài khoản đăng nhập, status luôn là BAN_NHAP (không nhận từ client)
   return courseRepository.create({
     ...data,
     teacherId: teacher.id,
@@ -77,7 +76,6 @@ const getMyById = async (accountId, id) => {
   return getOwnCourseOrThrow(id, teacher.id);
 };
 
-// Cùng tập trạng thái được tính là "đang học" như bình luận và đánh giá
 const LEARNING_REGISTRATION = [RegistrationStatus.DA_THANH_TOAN, RegistrationStatus.HOAN_THANH];
 
 const getMyStudents = async (accountId, id, { q, ...pg }) => {
@@ -97,7 +95,6 @@ const getMyStudents = async (accountId, id, { q, ...pg }) => {
   };
 };
 
-// Quy tắc chung khi sửa khóa học, áp dụng cho cả giáo viên và admin
 const applyUpdate = async (course, data) => {
   const { id } = course;
   if (data.categoryId !== undefined && data.categoryId !== course.categoryId) {
@@ -108,7 +105,6 @@ const applyUpdate = async (course, data) => {
   const end = data.endDate ?? course.endDate;
   if (end <= start) throw new AppError("Ngày kết thúc phải sau ngày bắt đầu", 400);
 
-  // Khóa đã có học viên thì không đổi học phí và thời gian học (gửi lại đúng giá trị cũ vẫn được)
   const priceChanged = data.price !== undefined && !new Prisma.Decimal(data.price).toDecimalPlaces(2).equals(course.price);
   const startChanged = data.startDate !== undefined && data.startDate.getTime() !== course.startDate.getTime();
   const endChanged = data.endDate !== undefined && data.endDate.getTime() !== course.endDate.getTime();
@@ -128,7 +124,6 @@ const updateByTeacher = async (accountId, id, data) => {
   return applyUpdate(course, data);
 };
 
-// Admin có QUAN_LY_KHOA_HOC sửa được mọi khóa, kể cả đang chờ duyệt (để sửa lỗi nhỏ trước khi duyệt); khóa đã kết thúc là trạng thái cuối nên không sửa
 const updateByAdmin = async (id, data) => {
   const course = await getAdminById(id);
   if (course.status === CourseStatus.DA_KET_THUC) {
@@ -194,7 +189,6 @@ const changeStatusByAdmin = async (id, toStatus, reason) => {
     throw new AppError(`Không thể chuyển khóa học từ ${course.status} sang ${toStatus}`, 409);
   }
 
-  // Khi mở đăng ký: giáo viên phải đã được duyệt và danh mục phải đang hiển thị
   if (toStatus === CourseStatus.DANG_MO) {
     if (course.teacher.approvalStatus !== ApprovalStatus.DA_DUYET) {
       throw new AppError("Giáo viên phụ trách chưa được duyệt, không thể mở khóa học", 409);
@@ -225,7 +219,6 @@ const attachRating = (course, stats) => {
   };
 };
 
-// Cache cho khách xem (dữ liệu giống nhau với mọi người). Tìm kiếm theo từ khóa không cache: số khóa khác nhau không giới hạn
 const getPublicList = (params) => (params.q ? loadPublicList(params) : cache.getOrSet("course:list", params, () => loadPublicList(params)));
 
 const loadPublicList = async ({ q, categoryId, teacherId, minPrice, maxPrice, sort, ...pg }) => {
@@ -246,7 +239,6 @@ const loadPublicList = async ({ q, categoryId, teacherId, minPrice, maxPrice, so
   };
 };
 
-// Khóa chưa mở, đã ngưng/kết thúc hoặc thuộc danh mục ẩn đều trả 404 như không tồn tại
 const getPublicById = (id) => cache.getOrSet("course:detail", { id }, () => loadPublicById(id));
 
 const loadPublicById = async (id) => {
@@ -259,7 +251,6 @@ const loadPublicById = async (id) => {
 const approve = (id) => changeStatusByAdmin(id, CourseStatus.DA_PHE_DUYET);
 const reject = (id, reason) => changeStatusByAdmin(id, CourseStatus.BAN_NHAP, reason);
 
-// Ảnh bìa được lưu ngay khi tải lên; nếu giáo viên bỏ form không lưu khóa học thì ảnh trở thành file thừa (chưa có công cụ dọn tự động)
 const uploadCover = (file) => storage.save(file, "covers");
 
 module.exports = {

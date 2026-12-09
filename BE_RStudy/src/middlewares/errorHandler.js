@@ -5,7 +5,6 @@ const PRISMA_ERROR_MAP = {
   P2002: { status: 409, message: "Dữ liệu đã tồn tại (trùng giá trị duy nhất)" },
   P2003: { status: 400, message: "Dữ liệu tham chiếu không hợp lệ (sai khóa ngoại)" },
   P2025: { status: 404, message: "Không tìm thấy bản ghi" },
-  // Hết kết nối trong pool (P2024) hoặc không bắt đầu được transaction (P2028): DB đang quá tải, thử lại được
   P2024: { status: 503, message: "Hệ thống đang bận, vui lòng thử lại sau ít giây" },
   P2028: { status: 503, message: "Hệ thống đang bận, vui lòng thử lại sau ít giây" },
 };
@@ -22,7 +21,6 @@ module.exports = (err, req, res, next) => {
       return res.status(mapped.status).json(formatResponse(false, null, mapped.message));
     }
   }
-  // Không kết nối được tới database
   if (err instanceof Prisma.PrismaClientInitializationError) {
     res.setHeader("Retry-After", "5");
     console.error(`[${req.id}] Không kết nối được DB:`, err.errorCode || err.message);

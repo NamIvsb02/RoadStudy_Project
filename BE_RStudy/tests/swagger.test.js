@@ -1,6 +1,3 @@
-// Kiểm tra Swagger: route thật, docs/api-spec.md và tài liệu OpenAPI khớp nhau; tài liệu hợp lệ; bật/tắt theo môi trường.
-// Phần 1 không cần server. Phần 2 tự bật server riêng (cổng 5064) vài lần với biến môi trường khác nhau, không đụng DB.
-// Chạy: node tests/swagger.test.js
 const { spawn } = require('child_process');
 const path = require('path');
 const { buildOpenApi, listRoutes, parseSpec, routeKey } = require('../src/docs/openapi');

@@ -8,8 +8,6 @@ let nextId = 0;
 export function LoadingProvider({ children }) {
   const [tasks, setTasks] = useState([]);
 
-  // Mỗi tác vụ được đếm riêng: nhiều tác vụ chạy cùng lúc thì lớp phủ giữ tới khi tác vụ cuối cùng xong (thành công hay lỗi),
-  // nội dung hiển thị theo tác vụ bắt đầu gần nhất. Không có thời gian chờ giả: đóng ngay khi promise kết thúc.
   const run = useCallback(async (task, message = DEFAULT_MESSAGE) => {
     nextId += 1;
     const id = nextId;

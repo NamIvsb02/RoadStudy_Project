@@ -51,7 +51,7 @@ const requirePermission = (...functionNames) => {
     }
     next();
   };
-  middleware.apiDoc = { permissions: functionNames }; // cho Swagger
+  middleware.apiDoc = { permissions: functionNames };
   return middleware;
 };
 

@@ -19,7 +19,6 @@ import CommentSection from "../courseDetail/CommentSection";
 const actionBase =
   "inline-flex h-12 items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-light";
 
-// Nút quay lại dùng khi mở thẳng link (không có trang trước); /my-courses chỉ dành cho học viên nên vai trò khác về trang của mình
 const backTargetFor = (account, courseId) => {
   if (account?.role === ROLES.TEACHER) return { to: ROUTES.TEACHER.COURSES, label: "Quay lại khóa học của tôi" };
   if (account?.role === ROLES.ADMINISTRATOR && hasPermission(account, PERMISSIONS.QUAN_LY_KHOA_HOC)) {

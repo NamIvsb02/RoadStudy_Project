@@ -130,7 +130,6 @@ async function main() {
   r = await call('GET', `/manage/${id}`, { role: ADMIN });
   check('Chi tiết admin có relations', r.status === 200 && r.json?.data?.relations?.courses === 0);
 
-  // Tạo khóa học gắn vào danh mục để thử quy tắc "đã có dữ liệu thì không xóa"
   const stamp = Date.now();
   let account, teacher, course;
   try {

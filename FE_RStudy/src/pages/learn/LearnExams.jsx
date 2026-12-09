@@ -15,8 +15,6 @@ import { formatScore } from "../exam/examFormat";
 const cardClass = "block w-64 shrink-0 snap-start rounded-xl border border-line p-4";
 const linkCardClass = `${cardClass} transition-[background-color,border-color,box-shadow] duration-200 hover:border-primary-200 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-light`;
 
-// Trang làm bài chỉ dành cho học viên (vai trò khác bị ProtectedRoute đẩy về trang chủ của vai trò),
-// nên giáo viên xem bài làm của đề, admin có quyền vào trang quản lý đề thi, admin thiếu quyền chỉ xem thẻ.
 const examLinkFor = (account, examId) => {
   if (account?.role === ROLES.TEACHER) return generatePath(ROUTES.TEACHER.EXAM_SUBMISSIONS, { id: examId });
   if (account?.role === ROLES.ADMINISTRATOR) return hasPermission(account, PERMISSIONS.QUAN_LY_BAI_THI) ? ROUTES.ADMIN.EXAMS : null;

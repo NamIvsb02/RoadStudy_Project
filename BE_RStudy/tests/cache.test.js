@@ -1,7 +1,3 @@
-// Kiểm tra cache Redis cho API công khai: cache-aside, chống bão cache, làm mới theo số phiên bản, Redis lỗi vẫn chạy.
-// Tự bật container Redis tạm (cổng 6393, tự xóa) và server riêng (cổng 5063). Cần Docker.
-// Phần 2 chỉ ĐỌC DB dùng chung, trừ 1 danh mục tạm được tạo, sửa rồi xóa ngay (tên có dấu thời gian).
-// Chạy: node tests/cache.test.js
 const { spawn, execFileSync } = require('child_process');
 const path = require('path');
 
@@ -156,11 +152,11 @@ async function main() {
         check('Ghi Account đổi tên làm mới cache', Number(v2) === Number(v1) + 1, `${v1} -> ${v2}`);
     } finally {
         if (server) await stopServer(server);
-        try { if (tempCategoryId && prisma) await prisma.category.delete({ where: { id: tempCategoryId } }); } catch { /* đã xóa */ }
+        try { if (tempCategoryId && prisma) await prisma.category.delete({ where: { id: tempCategoryId } }); } catch {}
         if (prisma) console.log(`\nDanh mục tạm còn sót: ${await prisma.category.count({ where: { categoryName: `Cache Test ${STAMP}` } })}`);
-        try { docker('rm', '-f', CONTAINER); } catch { /* đã tự xóa */ }
+        try { docker('rm', '-f', CONTAINER); } catch {}
     }
     console.log(`\nKẾT QUẢ: ${passed} đạt, ${failed} lỗi`);
     process.exit(failed ? 1 : 0);
 }
-main().catch((e) => { console.error('Lỗi khi chạy test:', e); try { docker('rm', '-f', CONTAINER); } catch { /* bỏ qua */ } process.exit(1); });
+main().catch((e) => { console.error('Lỗi khi chạy test:', e); try { docker('rm', '-f', CONTAINER); } catch {} process.exit(1); });

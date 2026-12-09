@@ -10,7 +10,6 @@ let failed = 0;
 
 const call = async (method, path, { actor = {}, body } = {}) => {
     const { role, userId } = actor;
-    // Dùng JWT thật (không phụ thuộc DEV_AUTH_BYPASS): sub = id tài khoản, role = vai trò
     const token = role ? signAccessToken({ sub: userId || (role === 'ADMINISTRATOR' ? LEADER_ID : `test-${role}`), role }) : null;
     const res = await fetch(API + path, {
         method,
@@ -41,7 +40,6 @@ const leaksAnswer = (r) => JSON.stringify(r.json).includes('isCorrect');
 const correctOf = (q) => q.options.find((o) => o.isCorrect).id;
 const wrongOf = (q) => q.options.find((o) => !o.isCorrect).id;
 
-// Tạo câu hỏi 3 đáp án, đáp án đúng ở vị trí correctIdx
 const makeQ = (content, score, correctIdx) => ({
     content,
     score,
@@ -54,8 +52,6 @@ async function main() {
     const fx = {};
 
     try {
-        // Dữ liệu nền
-        // Admin mặc định trong test là Leader (có mọi quyền); admin thường (không có quyền) để kiểm tra bị chặn
         const leader = await prisma.account.findUnique({ where: { email: 'leader@roadstudy.vn' } });
         const adminNoPerm = await prisma.account.findUnique({ where: { email: 'admin@roadstudy.vn' } });
         if (!leader || !adminNoPerm) throw new Error('Không thấy tài khoản seed leader@/admin@roadstudy.vn, hãy chạy: npx prisma migrate reset');
@@ -94,10 +90,10 @@ async function main() {
         await prisma.courseRegistration.create({ data: { studentId: fx.s2.student.id, courseId: fx.course.id, status: 'CHO_THANH_TOAN' } });
 
         const ADMIN = { role: 'ADMINISTRATOR' };
-        const T = { role: 'TEACHER', userId: fx.t1.account.id }; // giáo viên phụ trách khóa
-        const T2 = { role: 'TEACHER', userId: fx.t2.account.id }; // giáo viên khác
-        const S = { role: 'STUDENT', userId: fx.s1.account.id }; // học viên đã xác nhận đăng ký
-        const S2 = { role: 'STUDENT', userId: fx.s2.account.id }; // học viên chưa xác nhận
+        const T = { role: 'TEACHER', userId: fx.t1.account.id };
+        const T2 = { role: 'TEACHER', userId: fx.t2.account.id };
+        const S = { role: 'STUDENT', userId: fx.s1.account.id };
+        const S2 = { role: 'STUDENT', userId: fx.s2.account.id };
         const courseId = fx.course.id;
         const examBody = (over = {}) => ({
             courseId, examName: `Đề test ${stamp}`, durationMinutes: 30, passingScore: 5,
@@ -105,7 +101,6 @@ async function main() {
             ...over,
         });
 
-        // Tạo đề
         console.log('[Tạo đề]');
         let r = await call('POST', '/exam', { actor: T, body: examBody() });
         check('Giáo viên tạo đề -> 201', r.status === 201, `status ${r.status} ${r.json?.message}`);
@@ -159,7 +154,6 @@ async function main() {
         check('Admin tạo đề -> 201', r.status === 201, `status ${r.status}`);
         const exam2 = r.json?.data;
 
-        // Học viên chưa thấy đề nháp
         console.log('\n[Đề nháp bị ẩn với học viên]');
         r = await call('GET', `/exam/course/${courseId}`, { actor: S });
         check('Học viên xem danh sách -> 200', r.status === 200, `status ${r.status}`);
@@ -174,7 +168,6 @@ async function main() {
         r = await call('GET', `/exam/course/${courseId}`, { actor: S2 });
         check('Học viên chưa xác nhận đăng ký xem danh sách -> 403', r.status === 403, `status ${r.status}`);
 
-        // Sửa câu hỏi khi còn nháp
         console.log('\n[Quản lý câu hỏi / đáp án khi đề còn nháp]');
         const q2a = exam2.questions[0];
         r = await call('POST', `/exam/${exam2.id}/questions`, { actor: T, body: makeQ('Câu thêm', 3, 1) });
@@ -207,7 +200,6 @@ async function main() {
         r = await call('DELETE', `/exam/questions/${added.id}`, { actor: T });
         check('Xóa câu hỏi -> 200', r.status === 200, `status ${r.status}`);
 
-        // Luồng trạng thái
         console.log('\n[Luồng trạng thái đề thi]');
         r = await call('PATCH', `/exam/${exam1.id}/status`, { actor: T, body: { status: 'DA_PHE_DUYET' } });
         check('Giáo viên tự phê duyệt -> 403', r.status === 403, `status ${r.status}`);
@@ -233,7 +225,6 @@ async function main() {
         r = await call('PATCH', `/exam/${exam3.id}/status`, { actor: ADMIN, body: { status: 'DA_PHE_DUYET' } });
         check('Duyệt đề không còn câu hỏi nào -> 400', r.status === 400, `status ${r.status}`);
 
-        // Học viên xem đề đang mở
         console.log('\n[Học viên xem đề đang mở]');
         r = await call('GET', `/exam/course/${courseId}`, { actor: S });
         const listed = (r.json?.data?.items || []).find((e) => e.id === exam1.id);
@@ -257,7 +248,6 @@ async function main() {
         r = await call('GET', '/exam/khong-ton-tai', { actor: ADMIN });
         check('Xem đề không tồn tại -> 404', r.status === 404, `status ${r.status}`);
 
-        // Làm bài
         console.log('\n[Làm bài và nộp bài]');
         r = await call('POST', '/submission/start', { actor: S2, body: { examId: exam1.id } });
         check('Học viên chưa xác nhận đăng ký làm bài -> 403', r.status === 403, `status ${r.status}`);
@@ -328,7 +318,6 @@ async function main() {
         r = await call('GET', '/submission/me', { actor: T });
         check('Giáo viên xem lịch sử của học viên -> 403', r.status === 403, `status ${r.status}`);
 
-        // Giới hạn 3 lần
         console.log('\n[Giới hạn 3 lần làm bài]');
         r = await call('POST', '/submission/start', { actor: S, body: { examId: exam1.id } });
         check('Lần 2: bắt đầu -> 200, bài mới', r.status === 200 && r.json?.data?.attempt?.id !== a1.id, `status ${r.status}`);
@@ -348,7 +337,6 @@ async function main() {
         r = await call('GET', `/exam/course/${courseId}`, { actor: S });
         check('attemptsUsed = 3', (r.json?.data?.items || []).find((e) => e.id === exam1.id)?.attemptsUsed === 3);
 
-        // Giáo viên xem bài làm
         console.log('\n[Giáo viên / admin xem các bài làm]');
         r = await call('GET', `/submission/exam/${exam1.id}`, { actor: T });
         check('Giáo viên xem danh sách bài làm -> 200, đủ 3 bài', r.status === 200 && r.json?.data?.pagination?.total === 3, `status ${r.status}`);
@@ -360,7 +348,6 @@ async function main() {
         r = await call('GET', `/submission/exam/${exam1.id}`, { actor: S });
         check('Học viên -> 403', r.status === 403, `status ${r.status}`);
 
-        // Hết giờ
         console.log('\n[Hết giờ làm bài]');
         r = await call('POST', '/exam', { actor: T, body: examBody({ examName: `Đề 1 phút ${stamp}`, durationMinutes: 1, passingScore: 5, questions: [makeQ('A', 5, 0), makeQ('B', 5, 1)] }) });
         const exam4 = r.json?.data;
@@ -385,7 +372,6 @@ async function main() {
         r = await call('GET', `/submission/${b2.id}`, { actor: S });
         check('Bài quá hạn được tự động nộp (DA_CHAM, điểm 0.00)', r.json?.data?.status === 'DA_CHAM' && r.json?.data?.score === '0.00', JSON.stringify(r.json?.data?.status));
 
-        // Quy tắc sau khi đã có bài làm
         console.log('\n[Quy tắc khi đề đã có bài làm]');
         r = await call('DELETE', `/exam/${exam1.id}`, { actor: T });
         check('Xóa đề đã có bài làm -> 409', r.status === 409, `status ${r.status}`);
@@ -422,7 +408,6 @@ async function main() {
     } catch (e) {
         check('Chạy test không phát sinh lỗi bất ngờ', false, e.message);
     } finally {
-        // Dọn dữ liệu test theo thứ tự phụ thuộc
         const safe = async (fn) => { try { await fn(); } catch (_) { } };
         if (fx.course) {
             const examWhere = { courseId: fx.course.id };

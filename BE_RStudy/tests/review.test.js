@@ -1,11 +1,7 @@
-// Chạy: node tests/review.test.js   (server phải đang chạy ở terminal khác)
-// Test tự tạo giáo viên/học viên/khóa học/đăng ký tạm bằng Prisma và tự xóa khi xong.
 require('dotenv').config();
 const prisma = require('../src/config/database');
 const { signAccessToken } = require('../src/utils/jwt');
 
-// Token thử nghiệm giống hệt token mà authService.login cấp: sub = mã tài khoản, role = vai trò.
-// Không có role thì không gửi gì (gọi công khai). Thiếu who thì dùng một mã giả (ví dụ quản trị viên).
 const authHeaders = ({ who, role } = {}) =>
   role
     ? { Authorization: `Bearer ${signAccessToken({ sub: who || `test-${role.toLowerCase()}`, role })}` }
@@ -48,7 +44,6 @@ const sameOrder = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 async function main() {
   console.log(`Kiểm tra API Review/Review response tại ${BASE}\n`);
 
-  // Chuẩn bị dữ liệu tạm
   const cat = await prisma.category.create({ data: { categoryName: `Rv cat ${stamp}` } });
   const hiddenCat = await prisma.category.create({
     data: { categoryName: `Rv cat ẩn ${stamp}`, status: 'AN' },
@@ -65,8 +60,8 @@ async function main() {
       },
     });
 
-  const accT1 = await makeAccount('t1', 'TEACHER'); // giáo viên phụ trách
-  const accT2 = await makeAccount('t2', 'TEACHER'); // giáo viên khác
+  const accT1 = await makeAccount('t1', 'TEACHER');
+  const accT2 = await makeAccount('t2', 'TEACHER');
   const accS = {};
   for (const tag of ['s1', 's2', 's3', 's4', 's5', 's6']) accS[tag] = await makeAccount(tag, 'STUDENT');
 
@@ -77,7 +72,6 @@ async function main() {
   const t1 = await makeTeacher(accT1.id);
   const t2 = await makeTeacher(accT2.id);
 
-  // s6 chỉ có tài khoản, không có hồ sơ học viên
   const stu = {};
   for (const tag of ['s1', 's2', 's3', 's4', 's5']) {
     stu[tag] = await prisma.student.create({ data: { accountId: accS[tag].id } });
@@ -108,9 +102,7 @@ async function main() {
   await reg('s3', cOpen.id, 'HOAN_TIEN');
   await reg('s4', cOpen.id, 'HOAN_THANH');
   await reg('s4', cEnded.id, 'HOAN_THANH');
-  // s5: có hồ sơ học viên nhưng chưa đăng ký; s6: không có hồ sơ học viên
 
-  // Đánh giá bị ẩn do vi phạm (tạo thẳng bằng Prisma; admin xử lý ở module Report)
   const violated = await prisma.review.create({
     data: { rating: 1, content: 'Vi phạm', status: 'VI_PHAM', studentId: stu.s3.id, courseId: cOpen.id },
   });
@@ -292,7 +284,6 @@ async function main() {
     const row = await prisma.reviewResponse.findUnique({ where: { id: resp.id } });
     check('Chỉ ẩn, không xóa cứng (status AN trong database)', row?.status === 'AN', row?.status);
   } finally {
-    // Dọn dữ liệu tạm
     try {
       await prisma.reviewResponse.deleteMany({ where: { review: { courseId: { in: courseIds } } } });
       await prisma.review.deleteMany({ where: { courseId: { in: courseIds } } });

@@ -74,14 +74,13 @@ const validBody = (categoryId, extra = {}) => ({
 async function main() {
   console.log(`Kiểm tra API Course tại ${BASE}\n`);
 
-  // Chuẩn bị dữ liệu tạm
   const cat = await prisma.category.create({ data: { categoryName: `Cat test ${stamp}` } });
   const hiddenCat = await prisma.category.create({
     data: { categoryName: `Cat ẩn test ${stamp}`, status: 'AN' },
   });
   const A = await makeTeacher('A', 'DA_DUYET');
   const B = await makeTeacher('B', 'DA_DUYET');
-  const P = await makeTeacher('P', 'CHO_DUYET'); // chưa được duyệt
+  const P = await makeTeacher('P', 'CHO_DUYET');
 
   try {
     let r;
@@ -282,7 +281,6 @@ async function main() {
     r = await call('PATCH', `/${hCourse.id}/status`, { ...ADMIN, body: { status: 'DANG_MO' } });
     check('Mở khóa thuộc danh mục đang ẩn -> 400', r.status === 400, `status ${r.status}`);
   } finally {
-    // Dọn dữ liệu tạm
     try {
       await prisma.course.deleteMany({ where: { categoryId: { in: [cat.id, hiddenCat.id] } } });
       await prisma.teacher.deleteMany({

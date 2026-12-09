@@ -9,7 +9,6 @@ const authenticate = (req, res, next) => {
   return readToken(header, req, next);
 };
 
-// Cho API công khai: không có token thì coi là khách, có token thì phải hợp lệ như authenticate
 const optionalAuthenticate = (req, res, next) => {
   const header = req.headers.authorization;
   if (!header || !header.startsWith("Bearer ")) return next();
@@ -34,7 +33,7 @@ const authorize = (...roles) => {
     }
     next();
   };
-  middleware.apiDoc = { roles }; // cho Swagger
+  middleware.apiDoc = { roles };
   return middleware;
 };
 

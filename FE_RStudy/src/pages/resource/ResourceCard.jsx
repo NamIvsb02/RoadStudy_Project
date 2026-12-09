@@ -7,7 +7,6 @@ export default function ResourceCard({ resource, canDelete = false, onDelete }) 
   const teacherName = resource.uploadedBy?.account?.fullName;
 
   return (
-    // article đứng yên nhận hover, lớp bên trong nâng lên (tránh giật ở mép dưới); bóng ở after: chỉ đổi opacity.
     <article className="group h-full">
       <div className="relative flex h-full flex-col gap-3 rounded-xl border border-line bg-white p-4 transition-[transform,border-color] duration-200 ease-out-soft after:pointer-events-none after:absolute after:-inset-px after:rounded-xl after:opacity-0 after:shadow-card-hover after:transition-opacity after:duration-200 after:ease-out-soft group-hover:border-line-strong group-hover:after:opacity-100 motion-safe:group-hover:-translate-y-0.5">
       <div className="flex items-start gap-3">

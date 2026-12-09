@@ -13,7 +13,6 @@ const refundRequestSchema = strictObject({
     description: z.string().trim().min(1, "Vui lòng nhập lý do yêu cầu hoàn tiền").max(1000, "Tối đa 1000 ký tự"),
 });
 
-// Body có thể bỏ trống khi chấp thuận / hoàn tất
 const refundNoteSchema = strictObject({
     adminNote: z.string().trim().max(1000, "Ghi chú tối đa 1000 ký tự").optional(),
 }).optional();

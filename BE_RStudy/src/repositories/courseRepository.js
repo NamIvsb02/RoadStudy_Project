@@ -1,6 +1,5 @@
 const prisma = require('../config/database');
 
-// Thông tin kèm theo khóa học (không có dữ liệu nhạy cảm như email/passwordHash)
 const courseInclude = {
   category: { select: { id: true, categoryName: true, status: true } },
   teacher: {
@@ -20,7 +19,6 @@ const buildWhere = ({ q, status, categoryId, teacherId }) => ({
   ...(q && { courseName: { contains: q, mode: 'insensitive' } }),
 });
 
-// Tra giáo viên theo tài khoản đăng nhập (đặt tạm ở đây vì teacherRepository thuộc module khác)
 const findTeacherByAccountId = (accountId) =>
   prisma.teacher.findUnique({ where: { accountId } });
 
@@ -39,7 +37,6 @@ const findAndCount = async ({ q, status, categoryId, teacherId, skip, take }) =>
   return { items, total };
 };
 
-// Số đơn còn hiệu lực (đang chờ thanh toán hoặc đã thanh toán) của khóa học
 const countActiveRegistrations = (courseId) =>
   prisma.courseRegistration.count({
     where: { courseId, status: { in: ['CHO_THANH_TOAN', 'DA_THANH_TOAN'] } },
@@ -47,11 +44,9 @@ const countActiveRegistrations = (courseId) =>
 
 const findById = (id) => prisma.course.findUnique({ where: { id }, include: courseInclude });
 
-// Chỉ tìm khóa học thuộc giáo viên này
 const findOwnById = (id, teacherId) =>
   prisma.course.findFirst({ where: { id, teacherId }, include: courseInclude });
 
-// Học viên đang học: đơn đã thanh toán của khóa, tìm theo họ tên hoặc email
 const findStudentsAndCount = async ({ courseId, statuses, q, skip, take }) => {
   const where = {
     courseId,
@@ -108,7 +103,6 @@ const publicBaseWhere = {
   category: { status: 'HOAT_DONG' },
 };
 
-// Chỉ chọn các trường được phép công khai (không có status, email, trạng thái duyệt...)
 const publicListSelect = {
   id: true,
   courseName: true,
@@ -161,7 +155,6 @@ const buildPublicWhere = ({ q, categoryId, teacherId, minPrice, maxPrice }) => {
         ...(maxPrice !== undefined && { lte: maxPrice }),
       },
     }),
-    // Không tìm trong mô tả: mô tả dài dễ khớp nhầm (gõ "toán" ra khóa Hóa vì có cụm "bài toán").
     ...(q && {
       OR: [
         { courseName: { contains: q, mode: 'insensitive' } },

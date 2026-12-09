@@ -1,13 +1,3 @@
-// Integration test cho Cloudinary driver: gọi Cloudinary THẬT và server đang chạy.
-//
-// Chạy (Git Bash), dùng thư mục riêng cho mỗi lần test để dọn sạch mà không đụng file của người khác:
-//   export CLOUDINARY_FOLDER="roadstudy/test-$(date +%s)" STORAGE_DRIVER=cloudinary
-//   PORT=5055 npm run dev        # terminal 1: server đọc cùng biến môi trường ở trên
-//   PORT=5055 node tests/cloudinary.integration.test.js   # terminal 2
-//
-// Cần: STORAGE_DRIVER=cloudinary và 3 biến CLOUDINARY_* trong .env; CLOUDINARY_FOLDER bắt đầu bằng roadstudy/test-.
-// Test tạo dữ liệu tạm trên DB dùng chung (tài khoản, khóa học, hóa đơn có hậu tố thời gian) và xóa trong finally;
-// xóa mọi file trong thư mục CLOUDINARY_FOLDER của lần chạy. Không đụng dữ liệu hay file khác.
 require('dotenv').config({ quiet: true });
 const prisma = require('../src/config/database');
 const storage = require('../src/utils/storage');
@@ -23,7 +13,7 @@ const DOCX_MIN = Buffer.concat([Buffer.from([0x50, 0x4b, 0x03, 0x04]), Buffer.al
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 let passed = 0;
 let failed = 0;
-const bodies = []; // mọi response JSON, để kiểm tra không lộ secret
+const bodies = [];
 
 const check = (name, ok, detail = '') => {
     if (ok) { passed++; console.log(`  PASS  ${name}`); }
@@ -42,7 +32,6 @@ const call = async (method, p, { auth, body, form } = {}) => {
 };
 const formOf = (field, bytes, type, name = 'f') => { const f = new FormData(); f.append(field, new Blob([bytes], { type }), name); return f; };
 const httpStatus = async (url) => (await fetch(url, { redirect: 'manual' })).status;
-// Cloudinary có CDN cache: file vừa xóa có thể còn trả 200 trong vài giây
 const waitGone = async (url, tries = 6) => {
     for (let i = 0; i < tries; i++) {
         const s = await httpStatus(url);
@@ -80,7 +69,6 @@ async function main() {
     let r;
 
     try {
-        // Dữ liệu tạm
         const leader = await prisma.account.findUnique({ where: { email: 'leader@roadstudy.vn' } });
         const LEADER = { id: leader.id, role: 'ADMINISTRATOR' };
         const mkAcc = async (name, role) => {
@@ -107,7 +95,6 @@ async function main() {
         const S1 = await mkStudent('HV Cloud Mot');
         const S2 = await mkStudent('HV Cloud Hai');
 
-        // 1. Upload / remove trực tiếp qua utils/storage
         console.log('[1. Upload và xóa: ảnh công khai, ảnh riêng tư, PDF, DOCX]');
         const pub = await storage.save({ buffer: PNG_1X1, mimetype: 'image/png' }, 'avatars');
         check('Ảnh công khai: URL https trong thư mục test', pub.startsWith('https://res.cloudinary.com/') && pub.includes(`/${folder}/avatars/`), pub);
@@ -130,7 +117,6 @@ async function main() {
         await storage.remove(`https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD_NAME}/image/upload/v1/ngoai-thu-muc/abc.jpg`);
         check('remove file ngoài thư mục môi trường: bỏ qua, không ném lỗi', true);
 
-        // 2. Minh chứng thanh toán: không lộ dù biết URL
         console.log('[2. Minh chứng thanh toán: chỉ xem qua API có kiểm tra quyền]');
         const reg = await prisma.courseRegistration.create({ data: { studentId: S1.student.id, courseId: course.id, status: 'CHO_THANH_TOAN' } });
         const inv = await prisma.invoice.create({ data: { subtotal: 1000000, totalAmount: 1000000, paymentMethod: 'CHUYEN_KHOAN', status: 'CHO_THANH_TOAN', studentId: S1.student.id, registrationId: reg.id } });
@@ -176,7 +162,6 @@ async function main() {
             check(`GET ${path.replace(inv.id, ':id')} không trả URL Cloudinary của minh chứng`, r.status === 200 && !r.text.includes('/image/authenticated/'), `${r.status}`);
         }
 
-        // 3. Đồng thời
         console.log('[3. Đồng thời: nhiều request đổi cùng một ảnh]');
         const C = await mkStudent('HV Cloud Dong Thoi');
         const before = new Set((await listAssets()).map((a) => a.public_id));
@@ -202,7 +187,6 @@ async function main() {
         const newProofs = (await listAssets()).filter((a) => a.public_id.includes('/proofs/') && !beforeProofs.has(a.public_id));
         check('Không để lại minh chứng mồ côi', newProofs.length === 1 && storage.parseCloudinaryUrl(finalProof).publicId === newProofs[0].public_id, `${newProofs.length} file mới`);
 
-        // 4. Sự cố: DB lỗi sau khi upload, xóa trên Cloudinary lỗi
         console.log('[4. Sự cố giữa chừng]');
         const origFind = accountRepository.findByIdSafe;
         const origUpdate = accountRepository.updateAvatarIfCurrent;
@@ -235,7 +219,6 @@ async function main() {
             cloudinary.uploader.destroy = origDestroy;
         }
 
-        // 5. Giới hạn dung lượng
         console.log('[5. Giới hạn dung lượng]');
         const beforeBig = (await listAssets()).length;
         r = await call('POST', '/account/avatar', { auth: S2.auth, form: formOf('avatar', Buffer.concat([PNG_1X1, Buffer.alloc(2 * 1024 * 1024)]), 'image/png') });
@@ -249,7 +232,6 @@ async function main() {
         console.log(`  INFO  8 upload 1,9MB đồng thời xong sau ${Date.now() - t0} ms: ${heavy.map((x) => x.status).join(',')}`);
         check('8 upload 1,9MB đồng thời: không có lỗi 500', heavy.every((x) => x.status !== 500), heavy.map((x) => `${x.status}`).join(','));
 
-        // 6. Secret không xuất hiện trong response
         console.log('[6. API secret không lộ trong response]');
         check('Không response nào chứa CLOUDINARY_API_SECRET', SECRET.length > 0 && bodies.every((b) => !b.includes(SECRET)), `${bodies.length} response`);
         check('Không response nào chứa chuỗi "api_secret"', bodies.every((b) => !/api_secret/i.test(b)));
@@ -264,7 +246,6 @@ async function main() {
         await safe(() => prisma.teacher.deleteMany({ where: { id: { in: fx.teachers } } }));
         await safe(() => prisma.administrator.deleteMany({ where: { id: { in: fx.admins } } }));
         await safe(() => prisma.account.deleteMany({ where: { id: { in: fx.accounts } } }));
-        // Xóa mọi file của lần chạy (chỉ trong thư mục roadstudy/test-*)
         const leftovers = await listAssets().catch(() => []);
         for (const a of leftovers) await safe(() => cloudinary.uploader.destroy(a.public_id, { resource_type: a.resource_type, type: a.type, invalidate: true }));
         const remain = await listAssets().catch(() => [{}]);

@@ -36,8 +36,6 @@ const check = (name, condition, detail = "") => {
   }
 };
 
-// Gọi cả hai API quản lý tài khoản. PATCH dùng id không tồn tại: nếu qua được phân quyền
-// thì trả 404/400 (nghiệp vụ), không hề đổi dữ liệu thật.
 const callBoth = async (actor) => ({
   list: await call("GET", "/account", actor),
   status: await call("PATCH", `/account/${MISSING_ID}/status`, { ...actor, body: { status: "HOAT_DONG" } }),

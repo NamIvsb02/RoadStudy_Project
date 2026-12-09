@@ -17,7 +17,6 @@ const SUGGESTIONS = [
   "Có khóa nào của cô Phương Linh không?",
 ];
 
-// Sau câu trả lời có thẻ khóa học, gợi ý hỏi tiếp về chính các khóa vừa nêu
 const followUpsFor = (message) => {
   const names = (message?.recommendations ?? []).map((item) => item.course.courseName);
   if (message?.senderType !== "AI" || names.length === 0) return [];

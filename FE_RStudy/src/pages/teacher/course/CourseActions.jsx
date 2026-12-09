@@ -3,7 +3,6 @@ import { ROUTES } from "../../../constants/routes";
 import { ACTION_LINK, ACTIONS } from "../../manage/tableStyles";
 import { EDITABLE_STATUSES } from "../../../components/common/courseSchema";
 
-// Chỉ khóa đã mở đăng ký mới có thể có học viên
 const HAS_STUDENTS = ["DANG_MO", "TAM_NGUNG", "DA_KET_THUC"];
 
 const HINTS = {

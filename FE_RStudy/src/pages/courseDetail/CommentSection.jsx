@@ -14,7 +14,6 @@ import CommentItem from './CommentItem';
 
 const PAGE_SIZE = 10;
 
-// Đổi người dùng (đăng nhập/đăng xuất) thì tải lại danh sách để cờ isMine đúng
 export default function CommentSection({ courseId }) {
   const { account } = useAuth();
   return <CommentList key={account?.id ?? 'guest'} courseId={courseId} />;
@@ -26,7 +25,6 @@ function CommentList({ courseId }) {
   const canWrite = account?.role === ROLES.STUDENT || account?.role === ROLES.TEACHER;
   const loggedIn = Boolean(account);
 
-  // Khách cũng xem được bình luận (isMine luôn false khi chưa đăng nhập)
   const request = useCallback(() => commentApi.listByCourse(courseId, { page, limit: PAGE_SIZE }), [courseId, page]);
   const { data, loading, error, reload } = useFetch(request);
 

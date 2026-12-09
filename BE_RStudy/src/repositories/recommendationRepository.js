@@ -13,7 +13,6 @@ const courseSelect = {
   teacher: { select: { id: true, specialization: true, account: { select: { fullName: true } } } },
 };
 
-// Thông tin chi tiết hơn để AI so sánh hoặc trả lời câu hỏi về một khóa (không gồm link lớp, link Drive)
 const detailSelect = {
   ...courseSelect,
   teacher: { select: { id: true, specialization: true, teachingExperience: true, account: { select: { fullName: true } } } },
@@ -29,7 +28,6 @@ const openWhere = (maxPrice, excludeIds = []) => ({
 
 const byPopularity = { registrations: { _count: "desc" } };
 
-// Khóa đang mở khớp từ khóa (tên, mô tả, danh mục, tên giáo viên), trong ngân sách nếu có
 const findCandidates = ({ keywords, maxPrice, excludeIds, limit }) =>
   prisma.course.findMany({
     where: {
@@ -54,7 +52,6 @@ const findByTeacherName = ({ teacherName, maxPrice, excludeIds, limit }) =>
     select: courseSelect,
   });
 
-// Dự phòng khi không khớp từ khóa nào: lấy các khóa đang mở được đăng ký nhiều nhất trong ngân sách
 const findOpenCourses = ({ maxPrice, excludeIds, limit }) =>
   prisma.course.findMany({
     where: openWhere(maxPrice, excludeIds),
@@ -63,7 +60,6 @@ const findOpenCourses = ({ maxPrice, excludeIds, limit }) =>
     select: courseSelect,
   });
 
-// Khóa đang mở có tên chứa chuỗi học viên nhắc tới; nhiều khóa trùng thì lấy khóa nhiều người đăng ký nhất
 const findOpenByName = (name) =>
   prisma.course.findFirst({
     where: { ...openWhere(null), courseName: { contains: name, mode: "insensitive" } },

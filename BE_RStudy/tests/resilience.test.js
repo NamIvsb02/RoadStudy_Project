@@ -1,6 +1,3 @@
-// Kiểm tra khả năng chịu tải: lỗi DB quá tải trả 503, cấu hình pool, đăng ký không chờ gửi email.
-// Phần 1-2 không cần DB hay server. Phần 3 tự bật một server riêng (cổng 5058) có SMTP trỏ vào địa chỉ không phản hồi,
-// tạo 1 tài khoản tạm trên DB và xóa ngay. Chạy: node tests/resilience.test.js
 require('dotenv').config({ quiet: true });
 const { spawn } = require('child_process');
 const { Prisma } = require('@prisma/client');
@@ -70,7 +67,6 @@ async function main() {
     const port = 5058;
     const stamp = Date.now();
     const email = `resilience.${stamp}@example.com`;
-    // SMTP trỏ vào địa chỉ không phản hồi: nếu đăng ký còn chờ email thì sẽ treo ~10 giây (SMTP timeout)
     const server = spawn(process.execPath, ['src/app.js'], {
         cwd: require('path').join(__dirname, '..'),
         env: { ...process.env, PORT: String(port), SMTP_HOST: '10.255.255.1', SMTP_USER: 'x', SMTP_PASS: 'x', STORAGE_DRIVER: 'local' },

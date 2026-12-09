@@ -7,7 +7,6 @@ const { PERMISSIONS } = require("../constants/permissions");
 const { idParamSchema, createCategorySchema, updateCategorySchema, changeStatusSchema } = require("../validators/categoryValidator");
 
 const adminOnly = [authenticate, authorize("ADMINISTRATOR"), requirePermission(PERMISSIONS.QUAN_LY_KHOA_HOC)];
-// Đặt TRƯỚC '/:id' để '/manage' không bị coi là id
 router.get("/manage", ...adminOnly, categoryController.getAdminList);
 router.get("/manage/:id", ...adminOnly, validate(idParamSchema, "params"), categoryController.getAdminById);
 

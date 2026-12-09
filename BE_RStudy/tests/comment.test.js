@@ -41,7 +41,6 @@ const ids = (r) => (r.json?.data?.items || []).map((i) => i.id);
 async function main() {
   console.log(`Kiểm tra API Comment/Reply tại ${BASE}\n`);
 
-  // Chuẩn bị dữ liệu tạm
   const cat = await prisma.category.create({ data: { categoryName: `Cm cat ${stamp}` } });
 
   const makeAccount = (tag, role) =>
@@ -55,8 +54,8 @@ async function main() {
       },
     });
 
-  const accT1 = await makeAccount('t1', 'TEACHER'); // giáo viên phụ trách
-  const accT2 = await makeAccount('t2', 'TEACHER'); // giáo viên khác
+  const accT1 = await makeAccount('t1', 'TEACHER');
+  const accT2 = await makeAccount('t2', 'TEACHER');
   const accS = {};
   for (const tag of ['s1', 's2', 's3', 's4', 's5', 's6']) accS[tag] = await makeAccount(tag, 'STUDENT');
 
@@ -67,7 +66,6 @@ async function main() {
   const t1 = await makeTeacher(accT1.id);
   const t2 = await makeTeacher(accT2.id);
 
-  // s6 chỉ có tài khoản, không có hồ sơ học viên
   const stu = {};
   for (const tag of ['s1', 's2', 's3', 's4', 's5']) {
     stu[tag] = await prisma.student.create({ data: { accountId: accS[tag].id } });
@@ -96,18 +94,15 @@ async function main() {
   await reg('s2', cOpen.id, 'CHO_THANH_TOAN');
   await reg('s3', cOpen.id, 'HOAN_TIEN');
   await reg('s4', cOpen.id, 'HOAN_THANH');
-  // s5: có hồ sơ học viên nhưng chưa đăng ký; s6: không có hồ sơ học viên
 
   const S = (tag) => ({ who: accS[tag].id, role: 'STUDENT' });
   const T = (acc) => ({ who: acc.id, role: 'TEACHER' });
   const ADMIN = { role: 'ADMINISTRATOR' };
   const ok = (content) => ({ body: { content } });
 
-  // Bình luận ẩn do vi phạm (tạo thẳng bằng Prisma, admin sẽ xử lý ở module khác)
   const violated = await prisma.comment.create({
     data: { content: 'Vi phạm', courseId: cOpen.id, commenterAccountId: accS.s1.id, status: 'VI_PHAM' },
   });
-  // Bình luận thuộc khóa nháp
   const draftComment = await prisma.comment.create({
     data: { content: 'Ở khóa nháp', courseId: cDraft.id, commenterAccountId: accT1.id },
   });
@@ -279,7 +274,6 @@ async function main() {
     const row = await prisma.comment.findUnique({ where: { id: cm1.id } });
     check('Chỉ ẩn, không xóa cứng (status AN trong database)', row?.status === 'AN', row?.status);
   } finally {
-    // Dọn dữ liệu tạm
     try {
       await prisma.reply.deleteMany({ where: { comment: { courseId: { in: courseIds } } } });
       await prisma.comment.deleteMany({ where: { courseId: { in: courseIds } } });

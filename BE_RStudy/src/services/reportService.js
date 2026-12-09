@@ -18,7 +18,6 @@ const assertNotFinal = (report) => {
   if (FINAL.includes(report.status)) throw new AppError(FINAL_MESSAGE, 409);
 };
 
-// Trạng thái bị người khác đổi giữa lúc kiểm tra và lúc ghi
 const conflict = () => new AppError("Báo cáo vừa được người khác xử lý, vui lòng tải lại", 409);
 
 const create = async (accountId, { reason, content, reviewId, commentId, replyId }) => {

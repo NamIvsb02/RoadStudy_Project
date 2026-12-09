@@ -6,7 +6,7 @@ const { assertCanManageCourse } = require("./examService");
 const notificationService = require("./notificationService");
 
 const { Decimal } = Prisma;
-const GRACE_MS = 10 * 1000; // cho phép trễ nhẹ do mạng khi lưu/nộp bài
+const GRACE_MS = 10 * 1000;
 
 const deadlineOf = (attempt) => new Date(attempt.startTime.getTime() + attempt.exam.durationMinutes * 60 * 1000);
 const isExpired = (attempt, now = new Date()) => now.getTime() > deadlineOf(attempt).getTime() + GRACE_MS;
@@ -14,7 +14,6 @@ const remainingSeconds = (attempt, now = new Date()) => Math.max(0, Math.floor((
 
 const fixed = (value) => (value == null ? null : new Decimal(value).toFixed(2));
 
-// Chấm theo đáp án đã lưu trên server, đóng bài. Trả false nếu bài đã được đóng bởi request khác.
 async function gradeAndClose(attempt, endTime, tx) {
   const questions = await repo.findQuestionsWithOptions(attempt.examId);
   const chosen = new Map(attempt.details.map((d) => [d.questionId, d.answerOptionId]));
@@ -27,7 +26,6 @@ async function gradeAndClose(attempt, endTime, tx) {
   return repo.closeAttempt(attempt.id, score, endTime, tx);
 }
 
-// Hết giờ mà chưa nộp: tự nộp với các đáp án đã chọn
 async function autoSubmitIfExpired(attempt) {
   if (attempt.status === "DANG_LAM" && isExpired(attempt)) {
     await gradeAndClose(attempt, deadlineOf(attempt));
@@ -55,7 +53,6 @@ function toAttemptDto(attempt, totalScore) {
   return dto;
 }
 
-// Chi tiết từng câu. Học viên: chỉ thấy đáp án ĐÃ CHỌN, không thấy đáp án đúng. Giáo viên/admin: thấy đầy đủ.
 async function buildQuestionDetails(attempt, { staff }) {
   const reveal = staff || attempt.exam.showAnswers;
   const questions = await repo.findQuestionsWithOptions(attempt.examId);
@@ -96,7 +93,6 @@ async function loadOwnAttempt(accountId, attemptId) {
   return attempt;
 }
 
-// Kiểm tra bài còn đang làm và còn thời gian; nếu hết giờ thì tự nộp rồi báo lỗi
 async function assertActive(attempt) {
   if (attempt.status !== "DANG_LAM") throw new AppError("Bài làm đã kết thúc, không thể thay đổi đáp án", 400);
   if (isExpired(attempt)) {
@@ -105,7 +101,6 @@ async function assertActive(attempt) {
   }
 }
 
-// Câu hỏi phải thuộc đề của bài làm, đáp án phải thuộc đúng câu hỏi đó
 async function persistAnswers(attempt, answers, tx) {
   const questions = await repo.findQuestionsWithOptions(attempt.examId);
   const optionsOf = new Map(questions.map((q) => [q.id, new Set(q.options.map((o) => o.id))]));
@@ -116,7 +111,7 @@ async function persistAnswers(attempt, answers, tx) {
     if (a.answerOptionId !== null && !optionsOf.get(a.questionId).has(a.answerOptionId)) {
       throw new AppError("Đáp án không thuộc câu hỏi đã chọn", 400);
     }
-    latest.set(a.questionId, a); // cùng một câu gửi nhiều lần: lấy lần cuối
+    latest.set(a.questionId, a);
   }
   await repo.upsertAnswers(attempt.id, [...latest.values()], tx);
 }
@@ -131,8 +126,6 @@ async function start(accountId, examId) {
     throw new AppError("Bạn cần được xác nhận đăng ký khóa học để làm bài thi", 403);
   }
 
-  // Còn bài đang làm: làm tiếp (không tính thêm lượt). Nếu đã hết giờ thì tự nộp rồi mới xét lượt mới.
-  // Toàn bộ khối này chạy trong khóa để hai request song song không tạo hai bài.
   const attempt = await repo.withStartLock(studentId, examId, async () => {
     let current = await repo.findInProgress(studentId, examId);
     if (current && isExpired(current)) {
@@ -159,7 +152,6 @@ async function start(accountId, examId) {
 async function saveAnswers(accountId, attemptId, answers) {
   const attempt = await loadOwnAttempt(accountId, attemptId);
   await assertActive(attempt);
-  // Khóa bài làm khi ghi: không ghi đè đáp án sau khi bài đã được nộp và chấm bởi request khác
   const saved = await repo.withActiveAttempt(attempt.id, (tx) => persistAnswers(attempt, answers, tx).then(() => true));
   if (!saved) throw new AppError("Bài làm đã được nộp trước đó", 409);
   return { saved: new Set(answers.map((a) => a.questionId)).size, remainingSeconds: remainingSeconds(attempt) };
@@ -172,8 +164,6 @@ async function submit(accountId, attemptId, answers) {
   const now = new Date();
   const expired = isExpired(attempt, now);
 
-  // Lưu đáp án gửi kèm và chấm điểm trong cùng một khóa bài làm: điểm luôn khớp đáp án đã lưu.
-  // Quá hạn thì bỏ qua đáp án gửi kèm, chỉ chấm theo đáp án đã lưu trước đó.
   const closed = await repo.withActiveAttempt(attemptId, async (tx) => {
     if (!expired && answers && answers.length > 0) await persistAnswers(attempt, answers, tx);
     const current = await repo.findAttemptById(attemptId, tx);

@@ -15,7 +15,6 @@ import TeacherShowcase from "./home/TeacherShowcase";
 const loadLatestCourse = () => courseApi.getPublicList({ limit: 1 });
 const SHOWCASE_SIZE = 8;
 
-// Lấy cả danh sách công khai (tối đa 100) để giáo viên được ghim vẫn hiện dù tên đứng sau trong thứ tự A-Z
 const loadTeachers = async () => {
   const res = await teacherApi.getPublicList({ limit: 100 });
   const { items } = res.data;

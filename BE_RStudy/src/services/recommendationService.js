@@ -145,7 +145,6 @@ const ownedLine = (owned) =>
 
 const userBlock = (content) => `Tin nhắn của người dùng:\n"""\n${content}\n"""`;
 
-// Không tin mù quáng vào AI: chỉ nhận index hợp lệ nằm trong danh sách, không trùng
 const pickByIndex = (courses, recommendations, max) => {
   const seen = new Set();
   const items = [];
@@ -167,7 +166,6 @@ async function extractNeed(content, history) {
   return extractionSchema.parse(raw);
 }
 
-// Tìm khóa ứng viên: ưu tiên khóa của giáo viên được nhắc tên, rồi tới khóa khớp từ khóa, cuối cùng là khóa phổ biến
 async function findCandidates(extracted, { maxPrice, excludeIds }) {
   const teacherName = extracted.teacherName?.trim();
   if (teacherName) {
@@ -214,7 +212,6 @@ async function handleRecommend({ content, extracted, owned, maxPrice }) {
   return { text: ranked.reply.trim() || "Mình gợi ý các khóa học sau cho bạn:", items };
 }
 
-// Ngân sách của lộ trình là tổng học phí, nên không lọc từng khóa theo ngân sách; tổng do server tự tính
 async function handleRoadmap({ content, extracted, owned }) {
   const { candidates } = await findCandidates(extracted, { maxPrice: null, excludeIds: owned.map((item) => item.courseId) });
   if (candidates.length === 0) return { text: ROADMAP_NO_MATCH, items: [] };
@@ -268,8 +265,6 @@ async function handleQuestion({ content, extracted }) {
   return { text: answer.reply.trim() || "Bạn xem thông tin chi tiết của khóa học ở thẻ bên dưới nhé.", items: [{ course, reason: null }] };
 }
 
-// Trả về { text, items: [{ course, reason }] }. Ném AiError/ZodError khi dịch vụ AI lỗi hoặc trả sai định dạng.
-// Mỗi tin nhắn gọi AI tối đa 2 lần: một lần phân tích ý định và nhu cầu, một lần tạo câu trả lời.
 async function recommend({ studentId, content, history }) {
   const extracted = await extractNeed(content, history);
   if (extracted.needsClarification) return { text: extracted.clarifyingQuestion || DEFAULT_QUESTION, items: [] };

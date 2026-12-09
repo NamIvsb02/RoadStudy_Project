@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { RotateCcw, SlidersHorizontal } from "lucide-react";
 
-// Khung bộ lọc ở cột trái: desktop luôn mở và dính khi cuộn; mobile thu gọn sau nút "Bộ lọc"
 export default function FilterPanel({ onReset, canReset = true, children }) {
   const [open, setOpen] = useState(false);
 

@@ -38,7 +38,6 @@ async function assertStudentCanAccess(user, courseId) {
   return studentId;
 }
 
-// Câu hỏi/đáp án/điểm chỉ sửa được khi đề ở trạng thái nháp và chưa có bài làm
 function assertContentEditable(exam) {
   if (exam._count.attempts > 0) {
     throw new AppError("Đề thi đã có bài làm, không thể sửa câu hỏi, đáp án hoặc điểm", 409);
@@ -123,7 +122,6 @@ async function getById(user, id) {
     if (course?.learning?.showExams === false) throw new AppError("Đề thi không tồn tại hoặc chưa mở", 404);
     const studentId = await assertStudentCanAccess(user, exam.courseId);
     const used = await repo.countAttemptsByExams(studentId, [exam.id]);
-    // Học viên chỉ xem thông tin đề; câu hỏi chỉ được gửi khi bắt đầu làm bài
     return {
       id: exam.id,
       examName: exam.examName,
@@ -194,7 +192,6 @@ async function remove(user, id) {
   await repo.deleteExam(id);
 }
 
-// Đáp án được quản lý cùng câu hỏi
 async function addQuestion(user, examId, data) {
   const exam = await loadExam(examId);
   await assertCanManageCourse(user, exam.courseId);

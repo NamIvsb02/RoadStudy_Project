@@ -29,7 +29,6 @@ const shortPrice = (value) => {
 };
 const priceLabel = (value) => (value >= PRICE_LIMIT ? `${shortPrice(PRICE_LIMIT)}+` : shortPrice(value));
 
-// Đầu phải kéo hết cỡ nghĩa là không giới hạn trên (không gửi maxPrice)
 const toRange = ({ minPrice, maxPrice }) => [Math.min(Number(minPrice) || 0, PRICE_LIMIT), maxPrice === "" ? PRICE_LIMIT : Math.min(Number(maxPrice), PRICE_LIMIT)];
 const toParams = ([min, max]) => ({ minPrice: min > 0 ? String(min) : "", maxPrice: max < PRICE_LIMIT ? String(max) : "" });
 const sameRange = (a, b) => a[0] === b[0] && a[1] === b[1];
@@ -45,7 +44,6 @@ export default function CourseFilterSidebar({ values, categories = [], onChange,
   const [syncedQ, setSyncedQ] = useState(values.q);
   const [syncedRange, setSyncedRange] = useState(urlRange);
 
-  // URL đổi từ nơi khác (ô tìm kiếm trên header, nút Đặt lại) thì cập nhật ô nhập và thanh kéo theo
   if (values.q !== syncedQ) {
     setSyncedQ(values.q);
     setKeyword(values.q);
@@ -58,7 +56,6 @@ export default function CourseFilterSidebar({ values, categories = [], onChange,
   const debouncedKeyword = useDebouncedValue(keyword, 400);
   const debouncedRange = useDebouncedValue(range, 300);
 
-  // Chỉ ghi lên URL khi người dùng đã ngừng gõ/kéo (giá trị trễ đã bắt kịp giá trị hiện tại), tránh ghi đè thay đổi từ nơi khác
   useEffect(() => {
     if (debouncedKeyword === keyword && debouncedKeyword.trim() !== values.q) onChange({ q: debouncedKeyword.trim() });
   }, [debouncedKeyword, keyword, values.q, onChange]);

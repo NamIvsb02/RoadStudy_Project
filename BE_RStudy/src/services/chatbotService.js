@@ -22,9 +22,6 @@ async function loadOwnConversation(studentId, id) {
     return conversation;
 }
 
-// Không gửi conversationId thì tạo cuộc trò chuyện mới.
-// Mỗi học viên chỉ có một tin được xử lý (chờ AI) tại một thời điểm: tin thứ hai bị từ chối ngay, không chạm DB,
-// nên gửi dồn không làm cạn pool kết nối. Chỉ đúng với một instance; khóa DB trong withStudentLock là lớp dự phòng.
 async function sendMessage(accountId, payload) {
     const studentId = await requireStudentId(accountId);
     if (inFlight.has(studentId)) throw new AppError(TOO_FAST_TEXT, 429);
@@ -40,7 +37,6 @@ async function processMessage(studentId, { conversationId, content }) {
     const existing = conversationId ? await loadOwnConversation(studentId, conversationId) : null;
     const history = existing ? await repo.findRecentMessages(existing.id, HISTORY_LIMIT) : [];
 
-    // Kiểm tra hạn mức và lưu tin nhắn trong cùng một khóa: gửi dồn nhiều tin cùng lúc không lọt qua giới hạn
     const saved = await repo.withStudentLock(studentId, async (tx) => {
         const now = Date.now();
         if ((await repo.countRecentStudentMessages(studentId, new Date(now - 60 * 1000), tx)) >= MAX_MESSAGES_PER_MINUTE) {

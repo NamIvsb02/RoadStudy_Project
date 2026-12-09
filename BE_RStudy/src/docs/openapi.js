@@ -1,9 +1,3 @@
-// Sinh tài liệu OpenAPI 3.1 cho Swagger UI từ ba nguồn có sẵn, không có bản sao nào để lệch:
-//  1. Route thật: đọc router trong src/routes (<module>Routes.js mount ở /api/<module>, theo quy ước trong app.js).
-//  2. Schema: body/params lấy từ validate(schema) gắn trên route (zod -> JSON Schema bằng z.toJSONSchema).
-//     Vai trò, quyền admin, upload, rate limit lấy từ middleware (thuộc tính apiDoc hoặc so khớp hàm).
-//  3. Mô tả: mục "### METHOD /đường-dẫn" trong docs/api-spec.md (nguồn chuẩn về nghiệp vụ, lỗi, ví dụ response).
-// Thêm API mới: viết route + mục trong api-spec.md như cũ, Swagger tự có. tests/swagger.test.js báo lỗi nếu hai bên lệch nhau.
 const fs = require("fs");
 const path = require("path");
 const { z } = require("zod");
@@ -17,13 +11,12 @@ const SPEC_FILE = path.join(__dirname, "..", "..", "docs", "api-spec.md");
 const LIMITERS = new Set(Object.values(limiters));
 const METHODS = ["get", "post", "put", "patch", "delete"];
 
-// 1. Route thật
 const listRoutes = () => {
   const routes = [];
   for (const file of fs.readdirSync(ROUTES_DIR).filter((f) => f.endsWith("Routes.js")).sort()) {
     const moduleName = file.replace(/Routes\.js$/, "");
     const router = require(path.join(ROUTES_DIR, file));
-    const shared = []; // middleware gắn bằng router.use(...), áp dụng cho các route khai báo sau nó
+    const shared = [];
     for (const layer of router.stack) {
       if (!layer.route) {
         shared.push(layer.handle);
@@ -40,13 +33,12 @@ const listRoutes = () => {
 };
 const routeKey = (method, p) => `${method.toUpperCase()} ${p.replace(/\/+$/, "") || "/"}`;
 
-// 3. Mô tả từ api-spec.md
 const parseSpec = () => {
   const result = { intro: "", modules: {}, endpoints: {} };
-  if (!fs.existsSync(SPEC_FILE)) return result; // ví dụ image Docker không chép docs/: Swagger vẫn chạy, chỉ thiếu mô tả
+  if (!fs.existsSync(SPEC_FILE)) return result;
   const lines = fs.readFileSync(SPEC_FILE, "utf8").replace(/\r\n/g, "\n").split("\n");
-  let moduleInfo = null; // { name, description } của mục "## N. Tên (`/api/x`)"
-  let endpoint = null; // { key, lines }
+  let moduleInfo = null;
+  let endpoint = null;
   let intro = false;
   const flush = () => {
     if (endpoint) result.endpoints[endpoint.key] = { ...endpoint, text: endpoint.lines.join("\n").trim() };
@@ -68,7 +60,7 @@ const parseSpec = () => {
       endpoint = { key: routeKey(h3[1], h3[2]), module: moduleInfo, lines: [] };
       continue;
     }
-    if (/^#{1,3} /.test(line) && endpoint) flush(); // mục ### khác (ví dụ "Lỗi thường gặp") thuộc phần mô tả module
+    if (/^#{1,3} /.test(line) && endpoint) flush();
     if (endpoint) endpoint.lines.push(line);
     else if (intro) result.intro += `${line.replace(/^### /, "#### ")}\n`;
     else if (moduleInfo) moduleInfo.description.push(line.replace(/^### /, "#### "));
@@ -77,7 +69,6 @@ const parseSpec = () => {
   return result;
 };
 
-// "- Query: `page`, `limit`, `status` (`A` | `B`)" hoặc bảng ngay sau "- Query:" -> danh sách tham số query
 const parseQuery = (text) => {
   const lines = text.split("\n");
   const at = lines.findIndex((l) => /^- Query:/.test(l));
@@ -88,13 +79,11 @@ const parseQuery = (text) => {
   let m;
   while ((m = re.exec(inline))) {
     const [, name, fixed, note] = m;
-    // Chỉ coi là enum khi ngoặc chỉ gồm các giá trị `A` | `B` (có thể kèm "không bắt buộc"), không phải câu giải thích
     const onlyValues = note && !note.replace(/`[^`]*`|[|,]|không bắt buộc|\s/g, "");
     const values = fixed ? [fixed] : onlyValues ? [...note.matchAll(/`([^`]+)`/g)].map((v) => v[1]) : [];
     params.push({ name, description: note ? note.replace(/`/g, "") : undefined, values });
   }
   if (!params.length) {
-    // dạng bảng: cột đầu là tên tham số (có thể nhiều tên cách nhau bởi dấu phẩy)
     for (const row of lines.slice(at + 1)) {
       if (!row.trim()) {
         if (params.length) break;
@@ -110,7 +99,6 @@ const parseQuery = (text) => {
   return params.filter((p) => !seen.has(p.name) && seen.add(p.name));
 };
 
-// 2. Schema và quyền từ middleware
 const toJsonSchema = (schema) => {
   try {
     const json = z.toJSONSchema(schema, { io: "input", unrepresentable: "any" });
@@ -232,9 +220,8 @@ const buildOpenApi = () => {
       description: 'Bấm **Authorize** và dán access token (không cần chữ "Bearer") để thử API cần đăng nhập. Chi tiết ở `docs/api-spec.md`.',
     },
     servers: [{ url: "/api" }],
-    // Giữ thứ tự nhóm như trong api-spec.md
     tags: [...usedTags]
-      .map(([name]) => ({ name })) // không kèm mô tả nhóm: phần giới thiệu module trong spec quá dài, chỉ làm rối danh sách
+      .map(([name]) => ({ name }))
       .sort((a, b) => moduleOrder(spec, a.name) - moduleOrder(spec, b.name)),
     paths,
     components: {
