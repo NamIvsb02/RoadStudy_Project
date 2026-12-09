@@ -16,7 +16,6 @@ const transporter = hasSmtpConfig
 
 const sendMail = async ({ to, subject, text }) => {
   if (!transporter) {
-    // Không cấu hình SMTP (dev, test): in mail ra console thay vì gửi
     console.log(`[DEV MAIL] To: ${to} | Subject: ${subject}\n${text}`);
     return;
   }

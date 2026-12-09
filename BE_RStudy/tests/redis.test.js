@@ -1,7 +1,3 @@
-// Kiểm tra hạ tầng Redis: tắt được bằng REDIS_URL trống, Redis lỗi/mất giữa chừng không làm hỏng server, tự nối lại.
-// Tự bật server riêng (cổng 5059) và một container Redis tạm (cổng 6391, chỉ nghe 127.0.0.1, tự xóa khi xong).
-// Không đụng DB (chỉ SELECT 1 qua /health/ready) và không đụng container roadstudy-*. Cần Docker cho phần Redis thật.
-// Chạy: node tests/redis.test.js
 require('dotenv').config({ quiet: true });
 const { spawn, execFileSync } = require('child_process');
 const path = require('path');
@@ -113,11 +109,11 @@ async function main() {
             check('Redis chạy lại -> server tự nối lại, redis = "ok"', r.body?.redis === 'ok', JSON.stringify(r));
         } finally {
             if (server) await stopServer(server);
-            try { docker('rm', '-f', CONTAINER); } catch { /* đã tự xóa */ }
+            try { docker('rm', '-f', CONTAINER); } catch {}
         }
     }
 
     console.log(`\nKẾT QUẢ: ${passed} đạt, ${failed} lỗi`);
     process.exit(failed ? 1 : 0);
 }
-main().catch((e) => { console.error('Lỗi khi chạy test:', e); try { docker('rm', '-f', CONTAINER); } catch { /* bỏ qua */ } process.exit(1); });
+main().catch((e) => { console.error('Lỗi khi chạy test:', e); try { docker('rm', '-f', CONTAINER); } catch {} process.exit(1); });

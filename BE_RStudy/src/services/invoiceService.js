@@ -13,7 +13,6 @@ const REFUND_WINDOW_MS = 24 * 60 * 60 * 1000;
 const INVOICE_STATUSES = ["CHO_THANH_TOAN", "DA_THANH_TOAN", "THAT_BAI", "HOAN_TIEN", "DA_HUY"];
 const REFUND_STATUSES = ["CHO_XU_LY", "CHO_HOAN_TIEN", "DA_XU_LY", "TU_CHOI"];
 
-// Ảnh minh chứng là dữ liệu nhạy cảm nên không mở công khai: FE lấy qua API có đăng nhập
 function toInvoiceDto(invoice) {
   const { paymentProofUrl, ...rest } = invoice;
   return {
@@ -25,7 +24,6 @@ function toInvoiceDto(invoice) {
 
 const transferContent = (invoice) => `RS${invoice.id.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
 
-// Thông tin chuyển khoản + link mã QR (VietQR). Cấu hình tài khoản nhận tiền trong .env
 function buildPaymentInfo(invoice) {
   if (!["CHO_THANH_TOAN", "THAT_BAI"].includes(invoice.status)) return null;
   const bankId = process.env.PAYMENT_BANK_ID || null;
@@ -42,12 +40,10 @@ function buildPaymentInfo(invoice) {
   return { bankId, accountNo, accountName, amount: total.toFixed(2), transferContent: content, qrUrl };
 }
 
-// Gửi email chạy nền (không await ở nơi gọi): lỗi hoặc SMTP chậm không làm chậm hay hỏng nghiệp vụ chính
 function notify(email, subject, text) {
   sendMail({ to: email, subject, text }).catch((err) => console.error("Gửi email thất bại:", err.message));
 }
 
-// Hủy đơn + hóa đơn và trả lại lượt mã giảm giá. Gọi TRONG transaction.
 async function cancelRegistrationTx(tx, registration, invoice) {
   const ok = await repo.cancelRegistrationRecords(tx, registration.id, invoice.id);
   if (!ok) throw new AppError("Đơn đăng ký đã thay đổi trạng thái, vui lòng thử lại", 409);
@@ -90,16 +86,12 @@ async function uploadProof(accountId, id, file) {
     throw new AppError("Hóa đơn này không thể gửi minh chứng thanh toán", 400);
   }
 
-  // Lưu ảnh mới -> cập nhật DB -> xóa ảnh cũ: sự cố giữa chừng chỉ để lại file thừa, hóa đơn luôn trỏ tới ảnh còn tồn tại
   const newRef = await storage.save(file, "proofs", { isPrivate: true });
   try {
-    // Gửi lại sau khi bị từ chối: quay về chờ duyệt, xóa lý do cũ.
-    // Chỉ cập nhật khi hóa đơn còn đúng trạng thái: tránh ghi đè khi admin vừa duyệt.
     await prisma.$transaction(async (tx) => {
       if ((await repo.countPendingRefundByRegistration(invoice.registrationId, tx)) > 0) {
         throw new AppError("Đơn đang có yêu cầu hoàn tiền chờ xử lý", 409);
       }
-      // Thêm điều kiện minh chứng cũ (compare-and-set): hai lần gửi cùng lúc thì chỉ một lần thắng, lần kia nhận 409
       const ok = await repo.updateInvoiceIfStatus(
         tx,
         id,
@@ -123,7 +115,6 @@ async function uploadProof(accountId, id, file) {
   return toInvoiceDto(await repo.findInvoiceById(id));
 }
 
-// Trả { file } (lưu local, dùng sendFile) hoặc { buffer, contentType } (lưu Cloudinary)
 async function getProof(user, id) {
   const invoice = await loadInvoiceFor(user, id);
   if (!invoice.paymentProofUrl) throw new AppError("Hóa đơn chưa có minh chứng thanh toán", 404);
@@ -134,7 +125,7 @@ async function listAll(query, { skip, take }) {
   const where = {};
   if (INVOICE_STATUSES.includes(query.status)) where.status = query.status;
   if (query.pending === "true") {
-    where.status = "CHO_THANH_TOAN"; // chờ duyệt: đã có minh chứng
+    where.status = "CHO_THANH_TOAN";
     where.paymentProofUrl = { not: null };
   }
   if (query.q) {
@@ -223,7 +214,6 @@ async function requestRefund(accountId, invoiceId, description) {
   const paid = invoice.status === "DA_THANH_TOAN" && registration.status === "DA_THANH_TOAN";
 
   if (paid) {
-    // Hạn 24 giờ tính tại thời điểm học viên gửi yêu cầu
     if (!invoice.paidAt || Date.now() - invoice.paidAt.getTime() > REFUND_WINDOW_MS) {
       throw new AppError("Đã quá 24 giờ kể từ khi thanh toán, không thể yêu cầu hoàn tiền", 400);
     }
@@ -231,7 +221,6 @@ async function requestRefund(accountId, invoiceId, description) {
     throw new AppError("Hóa đơn này không thể yêu cầu hoàn tiền", 400);
   }
 
-  // Khóa học viên rồi mới đếm và tạo: gửi hai lần liên tiếp chỉ tạo được một yêu cầu
   return prisma.$transaction(async (tx) => {
     await repo.lockStudent(tx, studentId);
     if ((await repo.countPendingRefundByRegistration(invoice.registrationId, tx)) > 0) {
@@ -283,7 +272,6 @@ async function approveRefund(id, adminNote) {
   return toRequestDto(await repo.findSupportRequestById(id));
 }
 
-// Chỉ gọi khi đã hoàn tiền thực tế: lúc này mới chuyển đăng ký + hóa đơn sang HOAN_TIEN
 async function completeRefund(id, adminNote) {
   const request = await loadRequest(id);
   const invoice = request.registration.invoices[0];

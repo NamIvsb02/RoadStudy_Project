@@ -1,5 +1,3 @@
-// Chạy: node tests/course.public.test.js   (server phải đang chạy ở terminal khác)
-// Test tự tạo danh mục/giáo viên/khóa học/đánh giá tạm bằng Prisma và tự xóa khi xong.
 require('dotenv').config();
 const prisma = require('../src/config/database');
 
@@ -40,7 +38,6 @@ const list = (qs) => call('GET', `?q=${KEY}&limit=50${qs ? `&${qs}` : ''}`);
 async function main() {
   console.log(`Kiểm tra API Course công khai tại ${BASE}\n`);
 
-  // Chuẩn bị dữ liệu tạm
   const catA = await prisma.category.create({ data: { categoryName: `Pub A ${stamp}` } });
   const catB = await prisma.category.create({ data: { categoryName: `Pub B ${stamp}` } });
   const catHidden = await prisma.category.create({
@@ -92,7 +89,6 @@ async function main() {
       },
     });
 
-  // 3 khóa công khai
   const c1 = await makeCourse(`Alpha ${stamp}`, { cat: catA.id, teacher: t1.id, price: 100000, start: '2026-12-01' });
   const c2 = await makeCourse(`Beta ${stamp}`, { cat: catA.id, teacher: t1.id, price: 300000, start: '2026-11-15' });
   const c3 = await makeCourse(`Gamma ${stamp}`, {
@@ -102,14 +98,12 @@ async function main() {
     start: '2027-01-10',
     description: `Có từ khóa riêng tukhoamo${stamp}`,
   });
-  // 5 khóa KHÔNG được công khai
   const draft = await makeCourse(`Nhap ${stamp}`, { cat: catA.id, teacher: t1.id, status: 'BAN_NHAP' });
   const waiting = await makeCourse(`Cho ${stamp}`, { cat: catA.id, teacher: t1.id, status: 'CHO_DUYET' });
   const paused = await makeCourse(`Ngung ${stamp}`, { cat: catA.id, teacher: t1.id, status: 'TAM_NGUNG' });
   const ended = await makeCourse(`Xong ${stamp}`, { cat: catA.id, teacher: t1.id, status: 'DA_KET_THUC' });
   const hiddenCat = await makeCourse(`Han ${stamp}`, { cat: catHidden.id, teacher: t1.id, status: 'DANG_MO' });
 
-  // Đánh giá: chỉ review HIEN_THI được tính
   await prisma.review.create({ data: { rating: 4, status: 'HIEN_THI', studentId: s1.id, courseId: c1.id } });
   await prisma.review.create({ data: { rating: 1, status: 'CHO_DUYET', studentId: s2.id, courseId: c1.id } });
 
@@ -128,7 +122,7 @@ async function main() {
     );
     check('Tổng số đúng (3)', r.json?.data?.pagination?.total === 3, String(r.json?.data?.pagination?.total));
 
-    r = await call('GET', `?q=${KEY}&page=1&limit=2`); // không dùng list() vì nó đã tự gắn limit=50
+    r = await call('GET', `?q=${KEY}&page=1&limit=2`);
     check('Phân trang limit=2 -> 2 phần tử, 2 trang', r.json?.data?.items?.length === 2 && r.json?.data?.pagination?.totalPages === 2);
     r = await call('GET', `?q=${KEY}&page=2&limit=2`);
     check('Trang 2 -> còn 1 phần tử', r.json?.data?.items?.length === 1);
@@ -224,7 +218,6 @@ async function main() {
     r = await call('GET', '/mine', { role: 'STUDENT' });
     check('/mine không bị /:id nuốt -> 403', r.status === 403, `status ${r.status}`);
   } finally {
-    // Dọn dữ liệu tạm
     try {
       await prisma.review.deleteMany({ where: { courseId: { in: allCourseIds } } });
       await prisma.course.deleteMany({ where: { id: { in: allCourseIds } } });

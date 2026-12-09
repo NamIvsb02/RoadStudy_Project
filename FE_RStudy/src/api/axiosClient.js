@@ -24,7 +24,6 @@ const refreshTokens = () => {
         return accessToken;
       })
       .catch((err) => {
-        // Tab khác đã refresh xong trước (token trong localStorage đã đổi): dùng token mới, không đăng xuất
         if (tokenStorage.getRefresh() !== sent && tokenStorage.getAccess()) return tokenStorage.getAccess();
         throw err;
       })

@@ -1,7 +1,6 @@
 const multer = require("multer");
 const AppError = require("../utils/AppError");
 
-// Chữ ký (magic bytes) đầu file theo mimetype: mimetype do client gửi nên không đáng tin, phải đối chiếu nội dung thật
 const SIGNATURES = {
   "image/jpeg": (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
   "image/png": (b) => b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
@@ -15,8 +14,6 @@ const hasValidSignature = (file) => {
   return Boolean(matches) && matches(file.buffer.subarray(0, 12));
 };
 
-// Chỉ nhận và kiểm tra file, giữ trong RAM (req.file.buffer). Việc lưu lên đĩa hoặc Cloudinary do service gọi utils/storage
-// sau khi đã kiểm tra quyền và dữ liệu, để request lỗi không để lại file thừa. Dùng cho avatar, ảnh bìa, tài liệu, minh chứng.
 const buildUploader = ({ allowedMimes, maxSizeMB, field }) => {
   const upload = multer({
     storage: multer.memoryStorage(),
@@ -40,7 +37,7 @@ const buildUploader = ({ allowedMimes, maxSizeMB, field }) => {
       return next(err);
     });
   };
-  middleware.apiDoc = { upload: { field, maxSizeMB, types: Object.values(allowedMimes) } }; // cho Swagger
+  middleware.apiDoc = { upload: { field, maxSizeMB, types: Object.values(allowedMimes) } };
   return middleware;
 };
 

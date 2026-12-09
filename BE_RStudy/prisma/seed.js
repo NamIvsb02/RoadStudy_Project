@@ -51,7 +51,6 @@ async function main() {
     );
   }
 
-  // Cấp 2 quyền đầu cho admin thường (để test requirePermission sau này)
   await prisma.permissionAssignment.createMany({
     data: [
       { administratorId: adminAccount.administrator.id, functionId: functions[0].id },

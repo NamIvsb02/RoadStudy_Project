@@ -9,8 +9,6 @@ const COURSES_ITEM = { label: "Khóa học", to: ROUTES.COURSES, icon: Graduatio
 const RESOURCES_ITEM = { label: "Tài liệu", to: ROUTES.RESOURCES, icon: BookOpen };
 const MY_COURSES_ITEM = { label: "Khóa học của tôi", shortLabel: "Của tôi", to: ROUTES.MY_COURSES, icon: BookMarked };
 
-// /exams chỉ dành cho học viên (ProtectedRoute chặn vai trò khác và đẩy về trang chủ của vai trò),
-// nên giáo viên và admin được dẫn tới trang quản lý đề thi của mình; admin thiếu quyền thì ẩn mục.
 const examPathFor = (account) => {
   if (account?.role === ROLES.TEACHER) return ROUTES.TEACHER.EXAMS;
   if (account?.role === ROLES.ADMINISTRATOR) return hasPermission(account, PERMISSIONS.QUAN_LY_BAI_THI) ? ROUTES.ADMIN.EXAMS : null;

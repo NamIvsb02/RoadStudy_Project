@@ -5,7 +5,6 @@ const unknownKeysError = (issue) =>
 
 const strictObject = (shape) => z.object(shape, { error: unknownKeysError }).strict();
 
-// answerOptionId = null nghĩa là bỏ chọn câu đó
 const answerSchema = strictObject({
     questionId: z.string().trim().min(1, "Thiếu questionId"),
     answerOptionId: z.string().trim().min(1).nullable(),
@@ -21,7 +20,6 @@ const saveAnswersSchema = strictObject({
     answers: answersField.min(1, "Cần gửi ít nhất một đáp án"),
 });
 
-// Body có thể bỏ trống khi nộp bài (đáp án đã được lưu trước đó)
 const submitSchema = strictObject({ answers: answersField.optional() }).optional();
 
 module.exports = { startSchema, saveAnswersSchema, submitSchema };

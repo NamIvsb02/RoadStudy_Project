@@ -21,7 +21,6 @@ import LeaderRoute from "../components/LeaderRoute";
 import ExamLayout from "../components/ExamLayout";
 import LoadingState from "../components/common/LoadingState";
 
-// Trang riêng từng vai trò tải theo yêu cầu để bundle đầu nhỏ; trang công khai và đăng nhập giữ import tĩnh
 const ProfilePage = lazy(() => import("../pages/ProfilePage"));
 const TeacherProfilePage = lazy(() => import("../pages/TeacherProfilePage"));
 const ComingSoonPage = lazy(() => import("../pages/manage/ComingSoonPage"));

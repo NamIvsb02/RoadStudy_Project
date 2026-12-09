@@ -1,5 +1,3 @@
-// Thanh kéo hai đầu bằng hai input range chồng lên nhau: giữ hỗ trợ bàn phím và trình đọc màn hình của input gốc.
-// Chỉ núm kéo nhận chuột (pointer-events), phần rãnh trong suốt để hai input không che nhau.
 const thumb =
   "pointer-events-none absolute inset-0 h-11 w-full cursor-pointer appearance-none bg-transparent focus-visible:outline-none " +
   "[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-white " +
@@ -23,7 +21,6 @@ export default function PriceRangeSlider({ min, max, limit, step, onChange, form
         onChange={(event) => onChange([Math.min(Number(event.target.value), max), max])}
         aria-label="Học phí tối thiểu"
         aria-valuetext={formatValue(min)}
-        // Khi núm thấp đẩy sát đầu phải thì đưa lên trên để vẫn kéo ngược lại được
         className={`${thumb} ${min > limit * 0.9 ? "z-10" : ""}`}
       />
       <input

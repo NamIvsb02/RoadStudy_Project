@@ -1,8 +1,7 @@
 const prisma = require("../config/database");
 
-const CONFIRMED_REGISTRATION = ["DA_THANH_TOAN"]; // nhóm chốt: chỉ DA_THANH_TOAN mới được xem đề và làm bài
+const CONFIRMED_REGISTRATION = ["DA_THANH_TOAN"];
 
-// Đề đầy đủ (kèm isCorrect) - CHỈ dùng cho giáo viên/admin
 const fullInclude = {
   questions: {
     orderBy: { questionOrder: "asc" },
@@ -105,7 +104,6 @@ const createQuestion = (examId, q) =>
     include: { options: { orderBy: { id: "asc" } } },
   });
 
-// Thay thế toàn bộ đáp án khi có options (an toàn vì chỉ gọi khi đề chưa có bài làm)
 const updateQuestion = (id, { options, ...fields }) =>
   prisma.$transaction(async (tx) => {
     if (options) {

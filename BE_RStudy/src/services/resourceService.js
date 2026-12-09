@@ -33,7 +33,6 @@ const create = async (accountId, { resourceName, categoryId }, file) => {
     throw new AppError("Danh mục không tồn tại hoặc đang bị ẩn", 400);
   }
 
-  // Lưu file sau khi đã kiểm tra quyền và danh mục; ghi DB lỗi thì xóa file vừa lưu
   const fileUrl = await storage.save(file, "resources");
   try {
     return await resourceRepository.create({ resourceName, categoryId, fileUrl, uploadedByTeacherId: teacher.id });
@@ -43,7 +42,6 @@ const create = async (accountId, { resourceName, categoryId }, file) => {
   }
 };
 
-// Giáo viên chỉ xóa tài liệu của mình; admin xóa được tất cả
 const remove = async (id, user) => {
   const resource = await getExistingOrThrow(id);
   if (user.role === "TEACHER") {

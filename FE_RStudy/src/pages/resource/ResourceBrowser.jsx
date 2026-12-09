@@ -23,7 +23,6 @@ export default function ResourceBrowser({ header, reloadKey = 0, canDelete, onDe
   const [page, setPage] = useState(1);
   const q = useDebouncedValue(keyword.trim(), 400);
 
-  // Đổi từ khóa hoặc danh mục thì về trang 1 (đặt lại ngay trong render khi giá trị lọc thay đổi)
   const [lastFilter, setLastFilter] = useState(`${q}|${categoryId}`);
   if (lastFilter !== `${q}|${categoryId}`) {
     setLastFilter(`${q}|${categoryId}`);
@@ -33,7 +32,6 @@ export default function ResourceBrowser({ header, reloadKey = 0, canDelete, onDe
   const request = useCallback(() => {
     const params = Object.fromEntries(Object.entries({ q, categoryId }).filter(([, value]) => value));
     return resourceApi.getList({ ...params, page, limit: LIMIT });
-    // reloadKey: trang cha tăng giá trị này để tải lại sau khi thêm hoặc xóa tài liệu
   }, [q, categoryId, page, reloadKey]);
   const { data, loading, error } = useFetch(request);
   const items = data?.items ?? [];

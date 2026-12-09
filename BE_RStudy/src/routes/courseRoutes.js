@@ -11,7 +11,6 @@ const { uploadCover } = require("../middlewares/uploadMiddleware");
 const teacherOnly = [authenticate, authorize("TEACHER")];
 const checkCoursePermission = requirePermission(PERMISSIONS.QUAN_LY_KHOA_HOC);
 const adminOnly = [authenticate, authorize("ADMINISTRATOR"), checkCoursePermission];
-// Giáo viên sửa khóa của mình (service kiểm tra sở hữu); admin phải có QUAN_LY_KHOA_HOC
 const adminNeedsPermission = (req, res, next) => (req.user.role === "ADMINISTRATOR" ? checkCoursePermission(req, res, next) : next());
 const courseEditor = [authenticate, authorize("TEACHER", "ADMINISTRATOR"), adminNeedsPermission];
 router.post("/", ...teacherOnly, validate(createCourseSchema), courseController.create);

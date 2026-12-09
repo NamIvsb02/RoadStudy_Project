@@ -1,6 +1,3 @@
-// Kiểm tra lớp lưu trữ file (utils/storage) và thứ tự "lưu mới -> cập nhật DB -> xóa cũ".
-// Phần 1-3 chạy độc lập, không cần server. Phần 4 cần server đang chạy (bỏ qua nếu không có).
-// Phần 5 chỉ chạy khi STORAGE_DRIVER=cloudinary và đủ 3 biến CLOUDINARY_* (gọi Cloudinary thật, tạo rồi xóa file).
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
@@ -28,7 +25,6 @@ async function main() {
     const track = (ref) => { created.push(ref); return ref; };
 
     try {
-        // 1. Phân tích URL Cloudinary
         console.log('[1. parseCloudinaryUrl]');
         const img = storage.parseCloudinaryUrl('https://res.cloudinary.com/demo/image/upload/v1700000000/roadstudy/dev/avatars/abc.jpg');
         check('Ảnh công khai: tách đúng publicId, version, format', img?.publicId === 'roadstudy/dev/avatars/abc' && img.version === '1700000000' && img.format === 'jpg' && img.type === 'upload' && img.resourceType === 'image', JSON.stringify(img));
@@ -41,7 +37,6 @@ async function main() {
         check('Đường dẫn local -> null', storage.parseCloudinaryUrl('/uploads/avatars/a.jpg') === null);
         check('URL không phải Cloudinary -> null', storage.parseCloudinaryUrl('https://evil.example.com/image/upload/v1/a.jpg') === null);
 
-        // 2. Driver local
         console.log('[2. Driver local: lưu, xóa, đường dẫn an toàn]');
         if (storage.driver() === 'local') {
             const pub = track(await storage.save(png(), 'avatars'));
@@ -71,7 +66,6 @@ async function main() {
             console.log('  (bỏ qua: driver không phải local)');
         }
 
-        // 3. Thứ tự lưu mới -> DB -> xóa cũ khi có sự cố
         console.log('[3. Avatar: sự cố giữa chừng không làm mất ảnh đang dùng]');
         if (storage.driver() === 'local') {
             const oldRef = track(await storage.save(png(), 'avatars'));
@@ -80,7 +74,7 @@ async function main() {
             const origUpdate = accountRepository.updateAvatarIfCurrent;
             const countAvatars = () => fs.readdirSync(path.join(storage.UPLOAD_ROOT, 'avatars')).length;
             const before = countAvatars();
-            const db = { avatarUrl: oldRef }; // DB giả, cập nhật kiểu compare-and-set như repository thật
+            const db = { avatarUrl: oldRef };
             try {
                 accountRepository.findByIdSafe = async () => ({ id: user.id, avatarUrl: db.avatarUrl });
                 accountRepository.updateAvatarIfCurrent = async () => { throw new Error('mất kết nối DB'); };
@@ -90,7 +84,6 @@ async function main() {
                 check('DB lỗi: ảnh CŨ vẫn còn', exists(oldRef));
                 check('DB lỗi: ảnh MỚI vừa lưu đã bị xóa (không để file thừa)', countAvatars() === before);
 
-                // Request khác đổi ảnh đúng lúc này: compare-and-set thất bại
                 accountRepository.updateAvatarIfCurrent = async () => false;
                 err = null;
                 await accountService.updateAvatar(user, png()).catch((e) => { err = e; });
@@ -120,7 +113,6 @@ async function main() {
             console.log('  (bỏ qua: driver không phải local)');
         }
 
-        // 4. Qua HTTP (cần server)
         console.log('[4. HTTP: đổi avatar hai lần và xem minh chứng]');
         const alive = await fetch(API.replace(/\/api$/, '') + '/health').then((r) => r.ok).catch(() => false);
         if (!alive) {
@@ -159,7 +151,6 @@ async function main() {
             }
         }
 
-        // 5. Cloudinary thật
         console.log('[5. Cloudinary thật]');
         if (storage.driver() !== 'cloudinary') {
             console.log('  (bỏ qua: cần STORAGE_DRIVER=cloudinary và 3 biến CLOUDINARY_*)');
@@ -177,7 +168,6 @@ async function main() {
             check('Tài liệu: URL raw có đuôi .pdf', /\/raw\/upload\/.*\.pdf$/.test(doc), doc);
             check('Tài liệu tải được', (await fetch(doc)).status === 200);
             for (const ref of [pub, priv3, doc]) await storage.remove(ref);
-            // CDN của Cloudinary có thể còn cache file vừa xóa vài giây: thử lại tối đa ~12 giây
             const retry = async (fn) => { for (let i = 0; i < 6; i++) { if (await fn()) return true; await new Promise((res) => setTimeout(res, 2000)); } return false; };
             check('Sau remove: ảnh công khai 404', await retry(async () => (await fetch(pub)).status === 404));
             let err = null;

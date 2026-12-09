@@ -10,7 +10,6 @@ const buildPagination = ({ page, limit }, total) => ({
   totalPages: Math.ceil(total / limit) || 1,
 });
 
-// Thêm cờ isMine để frontend biết hiện nút Sửa/Xóa
 const withOwnership = (comment, userId) => ({
   ...comment,
   isMine: Boolean(userId) && comment.commenter.id === userId,

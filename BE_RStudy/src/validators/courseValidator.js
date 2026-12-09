@@ -9,7 +9,6 @@ const courseName = z
 
 const description = z.string().trim().min(1, 'Mô tả không được để trống');
 
-// Decimal(12,2): tối đa 9.999.999.999,99
 const price = z.coerce
   .number()
   .min(0, 'Học phí không được âm')
@@ -40,7 +39,6 @@ const createCourseSchema = z
     path: ['endDate'],
   });
 
-// Không có status/teacherId: giáo viên không được tự đổi trạng thái hay người phụ trách
 const updateCourseSchema = z
   .object({
     courseName: courseName.optional(),
@@ -59,7 +57,6 @@ const updateCourseSchema = z
 
 const rejectReason = z.string({ error: 'Vui lòng nhập lý do từ chối' }).trim().min(1, 'Vui lòng nhập lý do từ chối').max(500, 'Lý do tối đa 500 ký tự');
 
-// reason chỉ dùng khi từ chối khóa đang chờ duyệt (CHO_DUYET sang BAN_NHAP); bắt buộc kiểm ở service
 const changeStatusSchema = z.object({
   status: z.enum(Object.values(CourseStatus)),
   reason: rejectReason.optional(),
@@ -67,7 +64,6 @@ const changeStatusSchema = z.object({
 
 const rejectCourseSchema = z.strictObject({ reason: rejectReason });
 
-// Tham số tìm kiếm/lọc/sắp xếp của danh sách công khai (page và limit do getPagination xử lý riêng)
 const PUBLIC_SORT_VALUES = ['newest', 'price_asc', 'price_desc', 'start_soon', 'name'];
 
 const publicListQuerySchema = z

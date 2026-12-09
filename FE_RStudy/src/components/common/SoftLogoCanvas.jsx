@@ -1,16 +1,13 @@
 import { useEffect, useRef } from "react";
 import logoSrc from "../../assets/images/logo-loader.webp";
 
-// Logo như miếng cao su: nghiêng sang phải quanh chân phải chữ R, chỉ vùng góc chạm sàn bị ép rồi đàn hồi trở lại.
-// CSS transform chỉ biến dạng được cả khối, nên vẽ từng điểm ảnh bằng ánh xạ ngược (đích -> nguồn) để uốn cục bộ phần góc,
-// không có đường nối như cách chia lưới tam giác.
 const CYCLE_MS = 1550;
 const LOGO_W = 86;
-const LOGO_H = LOGO_W / (256 / 219); // giữ đúng tỉ lệ ảnh logo-loader.webp
+const LOGO_H = LOGO_W / (256 / 219);
 const CANVAS_W = 150;
 const CANVAS_H = 124;
 const FLOOR_Y = 108;
-const CONTACT_U = 0.895; // chân phải chữ R, đo từ ảnh (điểm đặc ngoài cùng bên phải ở đáy)
+const CONTACT_U = 0.895;
 const TILT = (17 * Math.PI) / 180;
 const ROCK = (1 * Math.PI) / 180;
 const LIFT = 6;
@@ -18,7 +15,6 @@ const SQUASH = LOGO_H * 0.14;
 const RADIUS = LOGO_H * 0.42;
 const SPREAD = 0.55;
 
-// Nạp sẵn một lần khi import để lần đầu hiện loader không bị trống
 const logo = typeof Image === "undefined" ? null : Object.assign(new Image(), { src: logoSrc, decoding: "async" });
 let source = null;
 const getSource = () => {
@@ -38,7 +34,6 @@ const easeOutQuad = (t) => 1 - (1 - t) * (1 - t);
 const easeOutCubic = (t) => 1 - (1 - t) ** 3;
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
-// p trong [0, 1): rơi nghiêng (tăng tốc như trọng lực) -> chạm và ép góc -> đứng dậy; đầu và cuối chu kỳ đều vận tốc 0 nên lặp liền mạch
 const poseAt = (p) => {
   let theta;
   let lift;
@@ -60,7 +55,7 @@ const poseAt = (p) => {
     if (q < 0.2) squash = easeOutCubic(q / 0.2);
     else {
       const r = (q - 0.2) / 0.8;
-      squash = (1 - r) ** 1.6 * Math.cos(r * 1.5 * Math.PI); // dao động tắt dần, có nảy nhẹ ra ngoài
+      squash = (1 - r) ** 1.6 * Math.cos(r * 1.5 * Math.PI);
     }
   }
   return { theta, lift, squash };
@@ -68,12 +63,11 @@ const poseAt = (p) => {
 
 const contactLocalX = CONTACT_U * LOGO_W - LOGO_W / 2;
 const contactLocalY = LOGO_H / 2;
-const contactWorldX = CANVAS_W / 2 + contactLocalX; // xoay quanh điểm chạm nên điểm này không trượt ngang
+const contactWorldX = CANVAS_W / 2 + contactLocalX;
 
 const placement = ({ theta, lift, squash }) => {
   const cos = Math.cos(theta);
   const sin = Math.sin(theta);
-  // Vật cứng lún xuống đúng bằng độ ép, phần biến dạng đẩy góc ngược lên nên góc luôn nằm trên mặt sàn
   const cx = contactWorldX - (contactLocalX * cos - contactLocalY * sin);
   const cy = FLOOR_Y - (contactLocalX * sin + contactLocalY * cos) - (lift - SQUASH * squash);
   return { cos, sin, cx, cy };
@@ -104,7 +98,6 @@ const renderLogo = (image, dpr, pose) => {
       if (amount !== 0) {
         const d = Math.hypot(lx - contactLocalX, ly - contactLocalY);
         if (d < RADIUS) {
-          // Nghịch đảo bậc một của trường dịch chuyển: lấy màu tại điểm trước khi bị đẩy (lên trên và tỏa ngang)
           const w = (1 - (d / RADIUS) ** 2) ** 2;
           rx = x - SPREAD * amount * w * ((x - contactWorldX) / RADIUS) - cx;
           ry = y + amount * w - cy;
@@ -119,7 +112,6 @@ const renderLogo = (image, dpr, pose) => {
       const iy = Math.floor(v);
       const fx = u - ix;
       const fy = v - iy;
-      // Nội suy song tuyến trên màu đã nhân alpha để viền không bị sẫm
       let r = 0;
       let g = 0;
       let b = 0;

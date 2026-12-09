@@ -1,7 +1,3 @@
-// Chạy: node tests/course.students.test.js   (server phải đang chạy ở terminal khác)
-// Kiểm tra GET /course/mine/:id/students: giáo viên chỉ xem học viên đã thanh toán của khóa mình,
-// không lộ số điện thoại, cùng các nhánh 400/401/403/404.
-// Test tự tạo dữ liệu tạm bằng Prisma và tự xóa khi xong.
 require('dotenv').config();
 const crypto = require('crypto');
 const prisma = require('../src/config/database');

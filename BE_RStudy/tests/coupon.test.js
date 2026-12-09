@@ -6,7 +6,7 @@ const { signAccessToken } = require('../src/utils/jwt');
 const BASE = process.env.BASE_URL || `http://localhost:${process.env.PORT || 5000}/api/coupon`;
 const ADMIN = 'ADMINISTRATOR';
 const STUDENT = 'STUDENT';
-const prefix = `TEST_${Date.now()}`; // mọi mã test đều bắt đầu bằng prefix này để dọn dữ liệu
+const prefix = `TEST_${Date.now()}`;
 const COURSE_PRICE = 1000000;
 
 let LEADER_ID = null;
@@ -14,7 +14,6 @@ let passed = 0;
 let failed = 0;
 
 const call = async (method, path, { role, userId, body } = {}) => {
-    // Dùng JWT thật (không phụ thuộc DEV_AUTH_BYPASS): sub = id tài khoản, role = vai trò
     const token = role ? signAccessToken({ sub: userId || (role === 'ADMINISTRATOR' ? LEADER_ID : `test-${role}`), role }) : null;
     const res = await fetch(BASE + path, {
         method,
@@ -46,12 +45,10 @@ const valid = { startDate: '2026-01-01T00:00:00Z', endDate: '2030-12-31T23:59:59
 
 async function main() {
     console.log(`Kiểm tra API Coupon tại ${BASE}\n`);
-    const fx = {}; // dữ liệu nền (category, giáo viên, học viên, khóa học, đăng ký) để test áp mã
+    const fx = {};
     const invoiceIds = [];
 
     try {
-        // Dữ liệu nền
-        // Admin mặc định trong test là Leader (có mọi quyền); admin thường (không có quyền) để kiểm tra bị chặn
         const leader = await prisma.account.findUnique({ where: { email: 'leader@roadstudy.vn' } });
         const adminNoPerm = await prisma.account.findUnique({ where: { email: 'admin@roadstudy.vn' } });
         if (!leader || !adminNoPerm) throw new Error('Không thấy tài khoản seed leader@/admin@roadstudy.vn, hãy chạy: npx prisma migrate reset');
@@ -90,7 +87,6 @@ async function main() {
             return inv;
         };
 
-        // Tạo mới
         console.log('[Tạo mới]');
         const codeA = `${prefix}_A`;
         let r = await call('POST', '', { role: ADMIN, body: { code: codeA.toLowerCase(), discountPercentage: 10, ...valid } });
@@ -138,7 +134,6 @@ async function main() {
         r = await call('POST', '', { role: ADMIN, userId: adminNoPerm.id, body: { code: `${prefix}_X8`, discountPercentage: 5, ...valid } });
         check('Admin thường (không có QUAN_LY_MA_GIAM_GIA) tạo mã -> 403', r.status === 403, `status ${r.status}`);
 
-        // Xem
         console.log('\n[Xem danh sách / chi tiết]');
         r = await call('GET', `?q=${prefix}`, { role: ADMIN });
         check('Danh sách -> 200', r.status === 200, `status ${r.status}`);
@@ -160,7 +155,6 @@ async function main() {
         r = await call('GET', '', { role: STUDENT });
         check('Học viên xem danh sách -> 403', r.status === 403, `status ${r.status}`);
 
-        // Sửa
         console.log('\n[Sửa]');
         r = await call('PUT', `/${idA}`, { role: ADMIN, body: { usageLimit: 5 } });
         check('Sửa usageLimit -> 200', r.status === 200 && r.json?.data?.usageLimit === 5, `status ${r.status}`);
@@ -189,7 +183,6 @@ async function main() {
         r = await call('PUT', `/${idA}`, { role: STUDENT, body: { usageLimit: 3 } });
         check('Học viên sửa -> 403', r.status === 403, `status ${r.status}`);
 
-        // Trạng thái
         console.log('\n[Tạm ngưng / kích hoạt]');
         r = await call('PATCH', `/${idA}/status`, { role: ADMIN, body: { status: 'TAM_NGUNG' } });
         check('Tạm ngưng -> 200', r.status === 200 && r.json?.data?.status === 'TAM_NGUNG', `status ${r.status}`);
@@ -203,7 +196,6 @@ async function main() {
         r = await call('PATCH', `/${idA}/status`, { role: ADMIN, body: { status: 'HOAT_DONG' } });
         check('Kích hoạt lại -> 200', r.status === 200, `status ${r.status}`);
 
-        // Validate
         console.log('\n[Validate mã]');
         r = await call('POST', '/validate', { role: STUDENT, body: { code: codeA.toLowerCase() } });
         check('Validate không courseId -> 200', r.status === 200, `status ${r.status}`);
@@ -245,7 +237,6 @@ async function main() {
         r = await call('POST', '/validate', { body: { code: codeA } });
         check('Không gửi token -> 401', r.status === 401, `status ${r.status}`);
 
-        // Mỗi học viên dùng 1 lần
         console.log('\n[Mỗi học viên chỉ dùng mỗi mã 1 lần]');
         const codeS = `${prefix}_S`;
         r = await call('POST', '', { role: ADMIN, body: { code: codeS, discountPercentage: 10, ...valid, usageLimit: 100 } });
@@ -275,7 +266,6 @@ async function main() {
         r = await call('DELETE', `/${idS}`, { role: ADMIN });
         check('Xóa mã đã có hóa đơn (usedCount = 0) -> 409', r.status === 409, `status ${r.status}`);
 
-        // Lượt dùng
         console.log('\n[Lượt dùng / usedCount]');
         const codeC = `${prefix}_C`;
         r = await call('POST', '', { role: ADMIN, body: { code: codeC, discountPercentage: 10, ...valid, usageLimit: 2 } });
@@ -320,7 +310,6 @@ async function main() {
         check('5 request đồng thời, usageLimit = 1 -> chỉ 1 thành công', results.filter((x) => x.status === 'fulfilled').length === 1);
         check('usedCount không vượt usageLimit', row.usedCount === 1, row.usedCount);
 
-        // Xóa
         console.log('\n[Xóa]');
         r = await call('DELETE', `/${idB}`, { role: STUDENT });
         check('Học viên xóa -> 403', r.status === 403, `status ${r.status}`);
@@ -336,7 +325,6 @@ async function main() {
     } catch (e) {
         check('Chạy test không phát sinh lỗi bất ngờ', false, e.message);
     } finally {
-        // Dọn dữ liệu test (thứ tự: hóa đơn -> mã -> đăng ký -> khóa học -> ...)
         const safe = async (fn) => { try { await fn(); } catch (_) { } };
         await safe(() => prisma.invoice.deleteMany({ where: { id: { in: invoiceIds } } }));
         await safe(() => prisma.discountCode.deleteMany({ where: { code: { startsWith: prefix } } }));

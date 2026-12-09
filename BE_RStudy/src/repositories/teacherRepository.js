@@ -51,7 +51,6 @@ const findPublicById = (id) =>
     },
   });
 
-// Giáo viên chưa xác minh email (CHO_XAC_MINH) chưa đến lượt admin duyệt nên không đưa vào danh sách
 const listForAdmin = ({ approvalStatus, search, skip, take }) => {
   const where = { account: { status: { not: "CHO_XAC_MINH" } } };
   if (approvalStatus) where.approvalStatus = approvalStatus;

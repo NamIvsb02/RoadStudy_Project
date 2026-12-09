@@ -55,12 +55,10 @@ const findLatestValidOtp = (accountId, purpose) =>
     orderBy: { createdAt: "desc" },
   });
 
-// Bản ghi OTP mới nhất (kể cả đã hết hạn/đã dùng): để tính thời gian chờ gửi lại
 const findLatestOtp = (accountId, purpose) => prisma.otpCode.findFirst({ where: { accountId, purpose }, orderBy: { createdAt: "desc" } });
 
 const incrementOtpAttempts = (id) => prisma.otpCode.update({ where: { id }, data: { attempts: { increment: 1 } } });
 
-// Chỉ dùng được một lần: request song song đến sau nhận false
 const consumeOtp = async (id) => {
   const r = await prisma.otpCode.updateMany({ where: { id, consumedAt: null }, data: { consumedAt: new Date() } });
   return r.count === 1;
@@ -72,7 +70,6 @@ const findValidRefreshToken = (accountId, tokenHash) => prisma.refreshToken.find
 
 const findRefreshTokenByHash = (tokenHash) => prisma.refreshToken.findFirst({ where: { tokenHash, revokedAt: null } });
 
-// Chỉ thu hồi được token còn hiệu lực: request song song đến sau nhận false
 const revokeRefreshToken = async (id) => {
   const r = await prisma.refreshToken.updateMany({ where: { id, revokedAt: null }, data: { revokedAt: new Date() } });
   return r.count === 1;

@@ -1,7 +1,3 @@
-// Tạo access token hợp lệ cho các bài test (không cần đăng nhập qua OTP).
-// authMiddleware chỉ đọc { sub, role } từ token, nên test chỉ cần token có hai trường đó.
-// Cách làm: thử lần lượt các cách tạo token (hàm ký có sẵn của dự án, rồi jsonwebtoken với
-// JWT_ACCESS_SECRET) và chỉ nhận cách nào mà verifyAccessToken của dự án xác nhận đúng sub và role.
 require('dotenv').config();
 const jwtUtil = require('../../src/utils/jwt');
 
@@ -77,8 +73,6 @@ const makeToken = (sub, role) => {
   return token;
 };
 
-// Header đăng nhập cho một lần gọi API. Không có role thì không gửi gì (gọi công khai).
-// who = mã tài khoản (sub); nếu bỏ trống sẽ dùng một mã giả cho vai trò đó (ví dụ quản trị viên).
 const authHeaders = ({ who, role } = {}) =>
   role ? { Authorization: `Bearer ${makeToken(who || `test-${role.toLowerCase()}`, role)}` } : {};
 

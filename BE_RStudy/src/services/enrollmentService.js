@@ -21,7 +21,6 @@ function toDto(registration) {
     return { ...rest, invoice };
 }
 
-// Đăng ký khóa học: đơn + hóa đơn + tăng usedCount nằm trong cùng 1 transaction
 async function create(accountId, { courseId, discountCode }) {
     const student = await requireStudent(accountId);
 
@@ -45,10 +44,8 @@ async function create(accountId, { courseId, discountCode }) {
 
             const oldInvoice = active.invoices[0];
             if (oldInvoice && oldInvoice.status === "CHO_THANH_TOAN") {
-                // Đơn cũ còn chờ thanh toán: trả lại để thanh toán tiếp (không tạo đơn mới)
                 return { created: false, registration: active, invoice: oldInvoice };
             }
-            // Hóa đơn cũ đã bị từ chối: hủy đơn cũ (trả lượt mã giảm giá) rồi tạo đơn mới
             if (oldInvoice) await invoiceService.cancelRegistrationTx(tx, active, oldInvoice);
         }
 
@@ -59,7 +56,7 @@ async function create(accountId, { courseId, discountCode }) {
         if (coupon) {
             ({ discountAmountApplied, totalAmount } = couponService.calculateDiscount(coupon, course.price));
         }
-        const free = totalAmount.isZero(); // khóa miễn phí (hoặc giảm hết): không cần thanh toán
+        const free = totalAmount.isZero();
 
         const registration = await repo.createRegistration(tx, {
             studentId: student.id,
@@ -114,7 +111,6 @@ async function getMine(accountId, id) {
     };
 }
 
-// Hủy đơn khi chưa gửi minh chứng (hoặc hóa đơn đã bị từ chối): hủy trực tiếp, trả lại lượt mã giảm giá
 async function cancel(accountId, id) {
     const student = await requireStudent(accountId);
 

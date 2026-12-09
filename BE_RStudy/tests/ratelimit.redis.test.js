@@ -1,6 +1,3 @@
-// Kiểm tra rate limit dùng Redis: đếm đúng khi đồng thời, dùng chung giữa các instance, sống qua lần khởi động lại server,
-// và tự lùi về bộ đếm RAM khi Redis mất. Tự bật một container Redis tạm (cổng 6392, tự xóa) và server riêng (cổng 5062).
-// Không đụng dữ liệu DB (đăng nhập bằng email không tồn tại). Cần Docker. Chạy: node tests/ratelimit.redis.test.js
 const { spawn, execFileSync } = require('child_process');
 const path = require('path');
 
@@ -117,9 +114,9 @@ async function main() {
         check('Redis mất: vẫn 10 lần 401 rồi 429, không có 5xx', codes2.slice(0, 10).every((c) => c === 401) && codes2[10] === 429, codes2.join(','));
     } finally {
         if (server) await stopServer(server);
-        try { docker('rm', '-f', CONTAINER); } catch { /* đã tự xóa */ }
+        try { docker('rm', '-f', CONTAINER); } catch {}
     }
     console.log(`\nKẾT QUẢ: ${passed} đạt, ${failed} lỗi`);
     process.exit(failed ? 1 : 0);
 }
-main().catch((e) => { console.error('Lỗi khi chạy test:', e); try { docker('rm', '-f', CONTAINER); } catch { /* bỏ qua */ } process.exit(1); });
+main().catch((e) => { console.error('Lỗi khi chạy test:', e); try { docker('rm', '-f', CONTAINER); } catch {} process.exit(1); });

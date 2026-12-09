@@ -6,8 +6,6 @@ function AuthIllustration() {
 
 export default function AuthShell({ welcome, subtitle, title, children }) {
   return (
-    // Cột ảnh dính lại khi cuộn; cột form kéo dài theo nội dung (form đăng ký dài thì cuộn trang, ảnh vẫn đứng yên).
-    // Đường kẻ dọc nằm ở cột form vì cột này luôn cao bằng cả hàng; form ngắn hơn ảnh thì căn giữa theo chiều dọc.
     <div className="mx-auto grid max-w-6xl lg:grid-cols-2">
       <aside className="hidden lg:sticky lg:top-24 lg:flex lg:flex-col lg:gap-8 lg:self-start lg:py-6 lg:pr-12">
         <h2 className="text-headline font-bold text-primary-dark">{welcome}</h2>

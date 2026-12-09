@@ -12,9 +12,8 @@ const { PERMISSIONS } = require("../constants/permissions");
 const OTP_EXPIRES_MINUTES = Number(process.env.OTP_EXPIRES_MINUTES) || 10;
 const OTP_MAX_ATTEMPTS = 5;
 const OTP_RESEND_SECONDS = 60;
-const REFRESH_REUSE_GRACE_MS = 10 * 1000; // hai tab refresh gần như cùng lúc không bị coi là dùng lại token
+const REFRESH_REUSE_GRACE_MS = 10 * 1000;
 
-// Luồng quên mật khẩu: không báo "chờ N giây" để không lộ email nào đã đăng ký
 const sendOtpQuietly = async (accountId, email, purpose) => {
   try {
     await sendOtp(accountId, email, purpose);
@@ -23,7 +22,6 @@ const sendOtpQuietly = async (accountId, email, purpose) => {
   }
 };
 
-// wait=false: chỉ tạo mã trong DB rồi trả về ngay, email gửi nền (lỗi chỉ ghi log). Dùng cho đăng ký, nơi người dùng có nút gửi lại mã.
 const sendOtp = async (accountId, email, purpose, { wait = true } = {}) => {
   const latest = await authRepository.findLatestOtp(accountId, purpose);
   if (latest) {
@@ -67,7 +65,6 @@ const register = async (payload) => {
   return account;
 };
 
-// Kiểm tra mã OTP: tối đa 5 lần sai mỗi mã, mỗi mã chỉ dùng một lần
 const checkOtp = async (accountId, purpose, code) => {
   const otp = await authRepository.findLatestValidOtp(accountId, purpose);
   if (!otp) throw new AppError("Mã xác thực không đúng hoặc đã hết hạn", 400);
@@ -83,7 +80,6 @@ const checkOtp = async (accountId, purpose, code) => {
 
 const verifyEmail = async (email, code) => {
   const account = await authRepository.findByEmail(email);
-  // Email không tồn tại trả cùng lỗi với sai mã: không để dò email nào đã đăng ký
   if (!account || account.status !== "CHO_XAC_MINH") throw new AppError("Mã xác thực không đúng hoặc đã hết hạn", 400);
 
   await checkOtp(account.id, "XAC_MINH_EMAIL", code);
@@ -105,7 +101,6 @@ const resendOtp = async (email, purpose) => {
   if (purpose === "XAC_MINH_EMAIL" && account.status !== "CHO_XAC_MINH") {
     throw new AppError("Tài khoản đã được xác minh trước đó", 400);
   }
-  // Chỉ luồng xác minh email báo thời gian chờ (email vừa đăng ký, đã lộ qua 409 ở register)
   if (purpose === "XAC_MINH_EMAIL") await sendOtp(account.id, account.email, purpose);
   else await sendOtpQuietly(account.id, account.email, purpose);
   return { message: "Mã xác thực đã được gửi tới email" };
@@ -146,7 +141,6 @@ const refreshAccessToken = async (refreshTokenValue) => {
   const tokenHash = sha256(refreshTokenValue);
   const record = await authRepository.findValidRefreshToken(payload.sub, tokenHash);
   if (!record) {
-    // Token đã thu hồi từ lâu mà vẫn bị gửi lại: nghi bị đánh cắp, thu hồi mọi phiên của tài khoản
     const used = await authRepository.findRefreshTokenByHashAnyState(tokenHash);
     if (used && used.revokedAt && Date.now() - used.revokedAt.getTime() > REFRESH_REUSE_GRACE_MS) {
       await authRepository.revokeAllRefreshTokens(used.accountId);
@@ -155,8 +149,6 @@ const refreshAccessToken = async (refreshTokenValue) => {
     throw new AppError("Refresh token không hợp lệ hoặc đã bị thu hồi", 401);
   }
 
-  // Xoay vòng nguyên tử: hai request cùng token thì chỉ một request thành công.
-  // Không thu hồi toàn bộ ở nhánh này để tránh đăng xuất nhầm khi hai tab refresh cùng lúc.
   if (!(await authRepository.revokeRefreshToken(record.id))) {
     throw new AppError("Refresh token không hợp lệ hoặc đã bị thu hồi", 401);
   }

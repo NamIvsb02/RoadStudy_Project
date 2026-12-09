@@ -33,9 +33,6 @@ const updateAvatar = async (user, file) => {
   const current = await accountRepository.findByIdSafe(user.id);
   if (!current) throw new AppError("Không tìm thấy tài khoản", 404);
 
-  // Lưu ảnh mới -> cập nhật DB -> xóa ảnh cũ: sự cố giữa chừng chỉ để lại file thừa, ảnh đang dùng luôn còn.
-  // Cập nhật kiểu compare-and-set: hai request đổi ảnh cùng lúc thì chỉ một request thắng; request thua xóa ảnh
-  // của chính nó và trả 409, nên không có file mồ côi và không request nào xóa nhầm ảnh đang dùng.
   const newUrl = await storage.save(file, "avatars");
   let ok;
   try {

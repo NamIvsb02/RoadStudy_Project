@@ -1,4 +1,3 @@
-// options: [{ value, label, count? }]; mục đầu tiên thường là "Tất cả" với value ""
 export default function FilterRadioList({ name, options, value, onChange, scroll = false }) {
   return (
     <div role="radiogroup" className={`flex flex-col gap-0.5 ${scroll ? "max-h-64 overflow-y-auto pr-1" : ""}`}>

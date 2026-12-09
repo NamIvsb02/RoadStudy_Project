@@ -78,7 +78,6 @@ const changeStatus = async (id, status) => {
   return categoryRepository.update(id, { status });
 };
 
-// Chỉ xóa hẳn khi chưa phát sinh dữ liệu; ngược lại phải ẩn (quy tắc nghiệp vụ SRS)
 const remove = async (id) => {
   await getExistingOrThrow(id);
   const { courses, resources } = await categoryRepository.countRelations(id);

@@ -1,7 +1,3 @@
-// Chạy: node tests/teacher.approval.test.js   (server phải đang chạy ở terminal khác)
-// Kiểm tra duyệt giáo viên: giáo viên chưa xác minh email (CHO_XAC_MINH) không nằm trong danh sách duyệt
-// và gọi thẳng API duyệt cũng bị chặn 409; cùng các nhánh 401/403/404.
-// Test tự tạo dữ liệu tạm bằng Prisma và tự xóa khi xong.
 require('dotenv').config();
 const crypto = require('crypto');
 const prisma = require('../src/config/database');

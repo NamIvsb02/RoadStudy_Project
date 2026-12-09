@@ -9,10 +9,6 @@ class AiError extends Error {
         this.status = status;
     }
 }
-
-// AI_PROVIDER=gemini: Google Gemini (GEMINI_API_KEY, GEMINI_MODEL)
-// AI_PROVIDER=openai: mọi dịch vụ tương thích OpenAI như Groq, OpenRouter, Mistral (AI_API_KEY, AI_BASE_URL, AI_MODEL)
-// Không đặt AI_PROVIDER: tự chọn gemini nếu chỉ có GEMINI_API_KEY, ngược lại dùng openai
 const getConfig = () => ({
     provider: (process.env.AI_PROVIDER || (process.env.GEMINI_API_KEY && !process.env.AI_API_KEY ? "gemini" : "openai")).toLowerCase(),
     timeoutMs: Number(process.env.AI_TIMEOUT_MS) || 20000,
@@ -28,7 +24,6 @@ const getConfig = () => ({
     },
 });
 
-// Thông tin cấu hình đang dùng (không gồm API key), phục vụ tests/ai-check.js
 const describeConfig = () => {
     const config = getConfig();
     const active = config.provider === "gemini" ? config.gemini : config.openai;
@@ -40,7 +35,6 @@ const describeConfig = () => {
     };
 };
 
-// Mô hình đôi khi bọc JSON trong ```json ... ```
 const parseJson = (text) => {
     const cleaned = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
     try {
@@ -68,8 +62,6 @@ const buildOpenAiBody = ({ system, prompt, temperature }, model, { mergeSystem, 
     ...(jsonMode && { response_format: { type: "json_object" } }),
 });
 
-// Một số model miễn phí không nhận vai trò system hoặc response_format (trả HTTP 400):
-// thử lại tối đa 2 lần với cách gửi đơn giản hơn.
 const callOpenAiCompatible = async (request, { apiKey, baseUrl, model, jsonMode }) => {
     if (!apiKey) throw new AiError("Chưa cấu hình AI_API_KEY");
     const attempts = [
@@ -116,7 +108,6 @@ const callGemini = async ({ system, prompt, temperature, signal }, { apiKey, mod
     };
 };
 
-// Gọi mô hình AI và nhận về một object JSON. Mọi lỗi (thiếu key, quá thời gian, HTTP lỗi, sai định dạng) đều ném AiError.
 const generateJson = async ({ system, prompt, temperature = 0.2 }) => {
     const config = getConfig();
     const controller = new AbortController();
@@ -131,13 +122,11 @@ const generateJson = async ({ system, prompt, temperature = 0.2 }) => {
         try {
             result = await call();
         } catch (err) {
-            // Lỗi quá tải tạm thời (vd Gemini 503 "high demand"): thử lại một lần, vẫn trong cùng thời gian chờ
             if (!(err instanceof AiError) || !TRANSIENT_STATUSES.has(err.status)) throw err;
             await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
             result = await call();
         }
         const { text, usage } = result;
-        // Theo dõi chi phí: chỉ ghi số token và thời gian, không ghi nội dung prompt
         console.log(`[AI] provider=${config.provider} model=${(config.provider === "gemini" ? config.gemini : config.openai).model} in=${usage.input ?? "?"} out=${usage.output ?? "?"} ms=${Date.now() - startedAt}`);
         if (!text) throw new AiError("AI không trả về nội dung");
         return parseJson(text);

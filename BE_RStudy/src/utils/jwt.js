@@ -7,7 +7,6 @@ const signRefreshToken = (payload) => jwt.sign(payload, process.env.JWT_REFRESH_
 const verifyAccessToken = (token) => jwt.verify(token, process.env.JWT_ACCESS_SECRET);
 const verifyRefreshToken = (token) => jwt.verify(token, process.env.JWT_REFRESH_SECRET);
 
-// '15m' / '7d' / '30s' -> số mili-giây, dùng để tính expiresAt lưu DB
 const parseDurationToMs = (str) => {
   const match = /^(\d+)([smhd])$/.exec(str);
   if (!match) return 7 * 24 * 60 * 60 * 1000;

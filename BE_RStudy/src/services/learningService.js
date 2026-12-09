@@ -9,7 +9,6 @@ const assertTimes = (start, end) => {
   if (new Date(end).getTime() <= new Date(start).getTime()) throw new AppError("Giờ kết thúc phải sau giờ bắt đầu", 400);
 };
 
-// Học viên phải đã thanh toán (bị hoàn tiền thì mất quyền vào lớp); giáo viên phụ trách và admin xem được
 async function assertCanView(user, courseId) {
   if (user.role === "STUDENT") {
     const studentId = await repo.findStudentIdByAccountId(user.id);

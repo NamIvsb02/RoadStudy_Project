@@ -1,7 +1,3 @@
-// Chạy: node tests/course.admin-edit.test.js   (server phải đang chạy ở terminal khác)
-// Kiểm tra PUT /course/:id cho admin có QUAN_LY_KHOA_HOC: sửa được mọi trạng thái trừ DA_KET_THUC,
-// giữ quy tắc khóa học phí/ngày khi có học viên, báo giáo viên phụ trách; và các nhánh 401/403/404/409.
-// Test tự tạo dữ liệu tạm bằng Prisma và tự xóa khi xong.
 require('dotenv').config();
 const prisma = require('../src/config/database');
 const { authHeaders } = require('./helpers/auth');
